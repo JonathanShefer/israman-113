@@ -13,7 +13,7 @@ def load(f, d):
 def save(f, o):
     json.dump(o, open(S(f), 'w'), separators=(',', ':'), ensure_ascii=False)
 def run(script, arg):
-    env = dict(os.environ, MAX_DAYS='370')
+    env = dict(os.environ, MAX_DAYS='370', TEMPS_CACHE=S('temps.json'))
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'sync', script), str(arg)], capture_output=True, text=True, env=env, timeout=3000)
     lines = [l for l in r.stdout.strip().split('\n') if l.strip()]
     try:

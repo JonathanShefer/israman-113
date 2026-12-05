@@ -7,7 +7,7 @@ Rows use the app's formats (see CLAUDE.md section 4). The API key stays in
 ~/.config/intervals/.env and is never printed. GET requests only.
 Runs on the Mac's /usr/bin/python3 (3.9), standard library only.
 """
-import base64, datetime as dt, json, os, re, sys, urllib.error, urllib.request
+import base64, datetime as dt, json, os, re, sys, time, urllib.error, urllib.request
 
 ENV = os.path.expanduser('~/.config/intervals/.env')
 
@@ -230,10 +230,38 @@ def main():
     # apparent temperature, Tel Aviv, one call for the whole window
     temps = {}
     if any(SPORT[a['type']] in 'RB' and not (a.get('trainer') or a['type'].startswith('Virtual')) for a in acts):
-        w = get('https://api.open-meteo.com/v1/forecast?latitude=32.08&longitude=34.78&hourly=apparent_temperature'
-                '&timezone=Asia%%2FJerusalem&past_days=%d&forecast_days=1' % min(days + 1, 92), auth=False)
+        # weather matters (heat changes HR and pace), so try hard, but never let it stop the sync:
+        # forecast API, then the archive API (separate host and quota), 3 tries each with backoff.
+        # A session that still gets no temperature is retried by the next run (empty fields never overwrite).
+        w = None
+        q = 'latitude=32.08&longitude=34.78&hourly=apparent_temperature&timezone=Asia%2FJerusalem'
+        urls = ['https://api.open-meteo.com/v1/forecast?%s&past_days=%d&forecast_days=1' % (q, min(days + 1, 92)),
+                'https://archive-api.open-meteo.com/v1/archive?%s&start_date=%s&end_date=%s' % (q, old, today)]
+        for u in urls:
+            for wait in (0, 8, 25):
+                time.sleep(wait)
+                try:
+                    w = get(u, auth=False)
+                except SystemExit:
+                    w = None
+                if w and (w.get('hourly') or {}).get('time'):
+                    break
+            if w and (w.get('hourly') or {}).get('time'):
+                break
         h = (w or {}).get('hourly') or {}
-        temps = dict(zip(h.get('time') or [], h.get('apparent_temperature') or []))
+        temps = {k: v for k, v in zip(h.get('time') or [], h.get('apparent_temperature') or []) if v is not None}
+        # hourly cache, so a later run that can't reach the weather API never loses a known temperature
+        cf = os.environ.get('TEMPS_CACHE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '.temps.json')
+        try:
+            cache = json.load(open(cf))
+        except Exception:
+            cache = {}
+        cache.update(temps); temps = cache
+        cut = (today - dt.timedelta(days=120)).isoformat()
+        try:
+            json.dump({k: v for k, v in cache.items() if k >= cut}, open(cf, 'w'), separators=(',', ':'))
+        except Exception:
+            pass
 
     rows, seen, ride_end, laps, strm, kcal = [], set(), None, {}, {}, {}
     for a in acts:
