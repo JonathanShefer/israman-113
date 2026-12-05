@@ -1,20 +1,51 @@
-# Data sources - one source per item, no duplicates (decided 2026-12-05)
+# Data sources and update pipeline (updated 2026-12-05)
 
-| Data | Source | Notes |
-|---|---|---|
-| Sessions (list, type, time, distance, pace, HR, power) | Intervals | Garmin activities are NOT imported - avoids duplicates |
-| Laps, 10s streams (charts and comparisons) | Intervals | |
-| Load and fitness: CTL, ATL, TSB, eFTP, EF, decoupling, zones | Intervals | Its calculations are better than Garmin's |
-| Calories per session | Intervals | Same number Garmin writes into the FIT file |
-| Strength sessions | Intervals if recorded (WeightTraining), else imputed Tue/Fri at 350 kcal | C.skipStr removes a day that did not happen |
-| Total calories per day (total, active, resting) | Garmin (sync/garmin_sync.py, db garmin/*, v1/garmin.json) | Already includes recorded workouts - never add session calories on top, except imputed strength (not on the watch). Today (partial) uses the estimate. Fallback: 2,250 + sessions |
-| Steps, intensity minutes, stress, Body Battery | Garmin | |
-| Sleep (duration, score, stages) | Garmin | Intervals sleep only as fallback |
-| Overnight HRV, HRV status/baseline, resting HR | Garmin | Intervals values only as fallback (they come from Garmin anyway) |
-| Weight, VO2max | Garmin | Fallback Intervals |
+Applies to both: the shareable site (GitHub repo israman-113) and the private coach app (claude.ai artifact, Mac copy ~/Developer/israman-app). Both run the same scripts: sync/intervals_sync.py and sync/garmin_sync.py.
 
-Dedup rules:
-- Session key = "MM-DD HH|sport" from Intervals start_date_local. A key appears once; later inc docs overwrite earlier ones.
-- Daily key = "YYYY-MM-DD". For each field take Garmin if present, else Intervals. Never sum the two.
-- Day calories = Garmin total when present; otherwise base + sessions.
-- Garmin Personal API key lives only on the Mac (~/.config/intervals/garmin.env), created and saved by Jonathan himself.
+## What comes from where - one source per item, no duplicates
+
+| Data | Primary | Fallback | Notes |
+|---|---|---|---|
+| Session list (type, time, distance, pace, HR, power, NP, IF, load) | Intervals API | Garmin Connect activities | Fallback only for sessions Intervals returns empty or not at all (see "Strava gap") |
+| Laps / reps | Intervals (icu_intervals) | none | Garmin-filled sessions have no laps (ROUVY rides are one lap anyway); the app finds reps from the 10s streams |
+| 10s streams (HR, speed, power) for charts and comparisons | Intervals streams | Garmin activity details | |
+| EF, decoupling | Intervals | computed from the Garmin streams, same method (NP/HR for bike; m/min per beat for run; first half vs second half) | |
+| eFTP (rolling) | Intervals | last known Intervals value | |
+| Calories per session | Intervals | Garmin | |
+| Fitness, fatigue, form (CTL, ATL, TSB) | Intervals wellness (daily) | none | Daily values, independent of the session rows. Intervals includes Strava-imported rides in them even when the API hides the ride itself |
+| Strength sessions | Intervals if recorded, else imputed Tue/Fri at 350 kcal | | coach/main skipStr removes a day that did not happen |
+| Day calories (total, active, resting) | Garmin daily summary | 2,250 + sessions | Never add session calories on top, except imputed strength. Today (partial) uses the estimate |
+| Sleep + stages, HRV, resting HR, steps, stress, Body Battery, weight, VO2max | Garmin | Intervals | |
+
+## The Strava gap (found 2026-12-05)
+- Since 2026-11-28 ROUVY rides reach Intervals only through Strava. Strava's API terms make Intervals return them empty (type/name/time null). The Intervals web page still shows them, so a browser read sees them and an API read does not.
+- Fix in code: intervals_sync.py garmin_fill() lists Garmin Connect activities in the same window and adds every session whose start minute has no real Intervals row. Rows are built in the same format; streams come from Garmin details.
+- Optional fix at the source: Intervals settings, Strava section, turn off activity import, so ROUVY uploads directly again (as until 2026-11-26).
+
+## Dates
+- Rows are keyed "MM-DD HH|sport" without a year; the apps assume 2026. intervals_sync.py never pulls before 2026-01-01, and site build.py drops any row dated after today (leftover December 2025 rows had shown up as 25-31.12).
+- Open item: before 2027-01-01 both apps need a year in their keys, or January 2027 rows will be read as January 2026.
+
+## Dedup rules
+- Session key "MM-DD HH|sport". A key appears once; later inc docs overwrite earlier ones (empty fields keep the old value).
+- Garmin fill skips any Garmin activity whose start minute matches an Intervals session.
+- Daily key "YYYY-MM-DD": take Garmin if present, else Intervals. Never sum the two.
+
+## Update pipeline
+
+### Shareable site (https://jonathanshefer.github.io/israman-113/)
+- GitHub Actions workflow .github/workflows/sync.yml, job "sync": runs sync/build.py, which runs both scripts and merges into site/data.json, streams.json, kcal.json, garmin.json, status.json; commits them and deploys Pages.
+- Schedule: GitHub cron (:11 and :41) did not fire on this repo, so job "next" sleeps 26 min and dispatches the next run. Only the newest active run dispatches, so cron and chain never multiply. If the chain ever stops, the cron restarts it, or run it manually: Actions > sync-and-deploy > Run workflow.
+- Secrets: INTERVALS_API_KEY, INTERVALS_ATHLETE_ID, GARMIN_API_KEY (entered by Jonathan).
+- Default window: 10 days of sessions, 3 days of Garmin daily data; at 01 UTC 45 days.
+
+### Private app (claude.ai artifact)
+- On open (at most every 2h) and with the sync button: liveSync runs on the Mac: python3 sync/intervals_sync.py 10 and sync/garmin_sync.py 3 in ~/Developer/israman-app, then writes the db (inc, laps, kcal, streams, garmin/live). Same scripts as the site, so the same Garmin fill.
+- Backup when the Mac is closed: scheduled task 09:00/22:00 reads Intervals in Chrome (the web view does show Strava rides) and writes inc/laps/coach.
+
+## How to check it works
+1. Site: https://jonathanshefer.github.io/israman-113/status.json: "at" should be under ~35 min old; intervals and garmin both [true, null].
+2. Runs: https://github.com/JonathanShefer/israman-113/actions: a run about every 30 min; each run's "next" job ends with "next run dispatched" (or "a newer run is active").
+3. Data: the newest session in data.json (cols.inc doc "gh", acts) should match the latest workout in Garmin Connect.
+4. A workout missing from both: check Garmin Connect first (did the watch/app upload?), then Intervals source (activity "source" field: STRAVA means empty via API, filled from Garmin).
+5. App: the sync button reports the session count; if it fails, run the two scripts on the Mac by hand and read the JSON "error".
