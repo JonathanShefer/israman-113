@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Read-only pull from intervals.icu for the ISRAMAN app's sync button.
+
+Usage: intervals_sync.py [days=10]
+Prints one JSON object: {"ok":true,"acts":[rows],"well":"chunk","from":..,"to":..}
+Rows use the app's formats (see CLAUDE.md section 4). The API key stays in
+~/.config/intervals/.env and is never printed. GET requests only.
+Runs on the Mac's /usr/bin/python3 (3.9), standard library only.
+"""
+import base64, datetime as dt, json, os, re, sys, urllib.error, urllib.request
+
+ENV = os.path.expanduser('~/.config/intervals/.env')
+
+
+def fail(msg):
+    print(json.dumps({'ok': False, 'error': msg}, ensure_ascii=False))
+    sys.exit(1)
+
+
+def conf():
+    c = {}
+    if os.environ.get('INTERVALS_API_KEY') and os.environ.get('INTERVALS_ATHLETE_ID'):
+        return {'INTERVALS_API_KEY': os.environ['INTERVALS_API_KEY'], 'INTERVALS_ATHLETE_ID': os.environ['INTERVALS_ATHLETE_ID']}
+    try:
+        for line in open(ENV):
+            if '=' in line:
+                k, v = line.strip().split('=', 1)
+                c[k] = v
+    except OSError:
+        fail('missing ' + ENV)
+    if not c.get('INTERVALS_API_KEY') or not c.get('INTERVALS_ATHLETE_ID'):
+        fail('missing key or athlete id in ' + ENV)
+    return c
+
+
+C = None
+
+
+def streams10(aid):
+    """10-second bins of HR, speed (cm/s) and watts, for the comparison charts. Never fails the sync."""
+    global C
+    C = C or conf()
+    try:
+        u = 'https://intervals.icu/api/v1/activity/%s/streams.json?types=time,heartrate,velocity_smooth,watts' % aid
+        h = {'User-Agent': 'israman-sync/1.0', 'Accept': 'application/json',
+             'Authorization': 'Basic ' + base64.b64encode(('API_KEY:' + C['INTERVALS_API_KEY']).encode()).decode()}
+        S = json.load(urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=25))
+    except Exception:
+        return None
+    d = {s.get('type'): s.get('data') for s in S if isinstance(s, dict)}
+    t = d.get('time') or []
+    if not t:
+        return None
+    n = int(t[-1] // 10) + 1
+    out = {}
+    for k, o, m in (('heartrate', 'h', 1), ('velocity_smooth', 'v', 100), ('watts', 'w', 1)):
+        arr = d.get(k)
+        if not arr:
+            continue
+        acc = [[0.0, 0] for _ in range(n)]
+        for i, tt in enumerate(t):
+            v = arr[i] if i < len(arr) else None
+            if v is not None:
+                b = acc[int(tt // 10)]
+                b[0] += v
+                b[1] += 1
+        out[o] = [int(round(s / c * m)) if c else None for s, c in acc]
+    return out or None
+
+
+def get(url, auth=True):
+    global C
+    h = {'User-Agent': 'israman-sync/1.0', 'Accept': 'application/json'}
+    if auth:
+        C = C or conf()
+        h['Authorization'] = 'Basic ' + base64.b64encode(('API_KEY:' + C['INTERVALS_API_KEY']).encode()).decode()
+    try:
+        return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=25))
+    except urllib.error.HTTPError as e:
+        fail('HTTP %s from %s' % (e.code, url.split('?')[0].split('/api/')[0]))
+    except Exception as e:  # network down, timeout
+        fail('network: %s' % type(e).__name__)
+
+
+def api(path, root=False, **q):
+    global C
+    C = C or conf()
+    base = 'https://intervals.icu/api/v1/' + ('' if root else 'athlete/%s/' % C['INTERVALS_ATHLETE_ID'])
+    return get(base + path + ('?' + '&'.join('%s=%s' % kv for kv in q.items()) if q else ''))
+
+
+SPORT = {'Run': 'R', 'VirtualRun': 'R', 'TrailRun': 'R', 'Ride': 'B', 'VirtualRide': 'B', 'GravelRide': 'B',
+         'MountainBikeRide': 'B', 'Swim': 'S', 'OpenWaterSwim': 'S', 'WeightTraining': 'W'}
+
+
+def num(x, d=0):
+    if x is None:
+        return ''
+    v = round(float(x), d)
+    return str(int(v)) if d == 0 else ('%.*f' % (d, v))
+
+
+def rint(x):
+    return int(x + 0.5)
+
+
+def z12(z):
+    if not z or not sum(z):
+        return None
+    return rint((z[0] + z[1]) * 100.0 / sum(z))
+
+
+def hard(z):
+    return bool(z) and sum(z) > 0 and sum(z[3:5]) * 1.0 / sum(z) > 0.45
+
+
+def cat(sp, a, mins, IF, z, prev_ride_end):
+    n = (a.get('name') or '').lower()
+    has = lambda *ws: any(w in n for w in ws)
+    if sp == 'W':
+        return 'strength'
+    if sp == 'S':
+        if mins >= 45:
+            return 'swim_long'
+        zz = z12(z)
+        return 'swim_int' if zz is not None and zz < 80 else 'swim_easy'
+    if sp == 'R':
+        start = dt.datetime.fromisoformat(a['start_date_local'])
+        if prev_ride_end and dt.timedelta(0) <= start - prev_ride_end <= dt.timedelta(minutes=45):
+            return 'brick'
+        if has('race', 'מבחן', 'תחרות', 'מרוץ', 'test'):
+            return 'race'
+        if has('interval', 'אינטרוול', 'פארטלק', 'fartlek', 'חזרות') or re.search(r'\d+\s*[x×]\s*\d+', n):
+            return 'intervals'
+        if has('tempo', 'טמפו'):
+            return 'tempo'
+        fast = (IF or 0) >= 0.88 or hard(z)
+        if mins >= 80 or (a.get('distance') or 0) >= 15000:
+            return 'long_fast' if fast else 'long'
+        if mins < 35 and (IF or 0) < 0.75:
+            return 'recovery'
+        return 'grey' if fast else 'easy'
+    # bike
+    if has('ftp', 'ramp test'):
+        return 'ftp'
+    if has('israman', 'ישראמן', 'נטפים', 'eilat', 'אילת'):
+        return 'sim'
+    if has('vo2', 'firestarter'):
+        return 'vo2'
+    if has('threshold', 'סף') or (IF or 0) >= 0.85:
+        return 'thr'
+    if mins >= 110:
+        return 'long_int' if (IF or 0) >= 0.72 else 'long_ride'
+    if (IF or 0) >= 0.74:
+        return 'ss'
+    return 'endur'
+
+
+def main():
+    days = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 10
+    days = max(1, min(days, int(os.environ.get('MAX_DAYS', '60'))))
+    today = dt.date.today()
+    old = today - dt.timedelta(days=days)
+    acts = api('activities', oldest=old, newest=today)
+    acts = [a for a in acts if a.get('type') in SPORT and (a.get('moving_time') or 0) >= 480]
+    acts.sort(key=lambda a: a['start_date_local'])
+
+    # apparent temperature, Tel Aviv, one call for the whole window
+    temps = {}
+    if any(SPORT[a['type']] in 'RB' and not (a.get('trainer') or a['type'].startswith('Virtual')) for a in acts):
+        w = get('https://api.open-meteo.com/v1/forecast?latitude=32.08&longitude=34.78&hourly=apparent_temperature'
+                '&timezone=Asia%%2FJerusalem&past_days=%d&forecast_days=1' % min(days + 1, 92), auth=False)
+        h = (w or {}).get('hourly') or {}
+        temps = dict(zip(h.get('time') or [], h.get('apparent_temperature') or []))
+
+    rows, seen, ride_end, laps, strm, kcal = [], set(), None, {}, {}, {}
+    for a in acts:
+        sp = SPORT[a['type']]
+        start = dt.datetime.fromisoformat(a['start_date_local'])
+        key = (a['start_date_local'], a.get('moving_time'))
+        if key in seen:
+            continue
+        seen.add(key)
+        mins = rint((a.get('moving_time') or 0) / 60.0)
+        virt = 1 if (a.get('trainer') or a['type'].startswith('Virtual')) else 0
+        ef = dc = None
+        d = {}
+        if sp in 'RBS':
+            d = api('activity/%s' % a['id'], root=True, intervals='true') or {}
+            ef, dc = d.get('icu_efficiency_factor'), d.get('decoupling')
+            # laps / intervals: T sec,m,speed cm/s,hr,maxhr,cad,watts
+            iv = [x for x in (d.get('icu_intervals') or []) if x.get('type') == 'WORK' or (x.get('elapsed_time') or 0) >= 30][:40]
+            laps[start.strftime('%m-%d %H') + '|' + sp] = ';'.join(
+                ('W' if x.get('type') == 'WORK' else 'R') + ','.join([
+                    str(x.get('elapsed_time') or 0), str(rint(x.get('distance') or 0)), str(rint((x.get('average_speed') or 0) * 100)),
+                    num(x.get('average_heartrate')) if x.get('average_heartrate') else '', num(x.get('max_heartrate')) if x.get('max_heartrate') else '',
+                    str(rint(x['average_cadence'])) if x.get('average_cadence') else '', num(x.get('average_watts')) if x.get('average_watts') else ''])
+                for x in iv)
+            if (d.get('calories') or a.get('calories')):
+                kcal[start.strftime('%m-%d %H') + '|' + sp] = int(d.get('calories') or a.get('calories'))
+            s10 = streams10(a['id'])
+            if s10:
+                strm[start.strftime('%m-%d %H') + '|' + sp] = s10
+            a = dict(a, **{k: v for k, v in d.items() if v is not None and a.get(k) is None})
+        IF = a.get('icu_intensity')
+        IF = IF / 100.0 if IF is not None else None
+        z = a.get('icu_hr_zone_times')
+        spd = a.get('average_speed') or 0
+        pace = ''
+        if spd > 0 and sp == 'R':
+            pace = str(rint(1000 / spd))
+        elif spd > 0 and sp == 'S':
+            pace = str(rint(100 / spd))
+        tp = ''
+        if sp in 'RB' and not virt:
+            mid = start + dt.timedelta(seconds=(a.get('elapsed_time') or a.get('moving_time') or 0) / 2.0)
+            mid = (mid + dt.timedelta(minutes=30)).replace(minute=0, second=0)
+            t = temps.get(mid.strftime('%Y-%m-%dT%H:00'))
+            tp = num(t, 1) if t is not None else ''
+        km = (a.get('distance') or 0) / 1000.0
+        f = [start.strftime('%m-%d %H'), sp, str(virt), cat(sp, a, mins, IF, z, ride_end), (a.get('name') or '').replace('|', '/'),
+             str(mins), num(km, 1) if km else '', num(a.get('total_elevation_gain')) if sp in 'RB' else '',
+             num(a.get('icu_training_load')), num(a.get('average_heartrate')), pace,
+             num(a.get('icu_weighted_avg_watts')) if sp == 'B' else '', num(IF, 2) if IF is not None else '',
+             num(ef, 2) if ef is not None else '', num(dc, 1) if dc is not None else '', tp,
+             str(z12(z)) if z12(z) is not None else '', num(a.get('icu_rolling_ftp')) if sp == 'B' else '']
+        rows.append('|'.join(f))
+        if sp == 'B':
+            ride_end = start + dt.timedelta(seconds=a.get('elapsed_time') or a.get('moving_time') or 0)
+
+    well = []
+    for w in api('wellness', oldest=old, newest=today):
+        wt = w.get('weight')
+        sl = w.get('sleepSecs')
+        well.append('|'.join([w['id'][5:], num(w.get('ctl'), 1), num(w.get('atl'), 1), num(w.get('hrv')),
+                              num(w.get('restingHR')), num(sl / 3600.0, 1) if sl else '', num(w.get('sleepScore')),
+                              num(wt) if wt and wt >= 70 else '', num(w.get('vo2max'))]))
+    print(json.dumps({'ok': True, 'acts': rows, 'well': ';'.join(well), 'laps': laps, 'streams': strm, 'kcal': kcal, 'from': str(old), 'to': str(today)},
+                     ensure_ascii=False))
+
+
+main()

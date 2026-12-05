@@ -1,0 +1,75 @@
+"""Cloud sync for the shareable site. Runs in GitHub Actions (or locally).
+Pulls Intervals (sessions, laps, 10s streams, calories, wellness) and Garmin (daily data)
+and merges them into site/*.json. Sources and dedup rules: SOURCES.md.
+Env: INTERVALS_API_KEY, INTERVALS_ATHLETE_ID, GARMIN_API_KEY, DAYS (default 10), GDAYS (default 3)."""
+import datetime as dt, json, os, subprocess, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+S = lambda *p: os.path.join(ROOT, 'site', *p)
+def load(f, d):
+    try:
+        return json.load(open(S(f)))
+    except Exception:
+        return d
+def save(f, o):
+    json.dump(o, open(S(f), 'w'), separators=(',', ':'), ensure_ascii=False)
+def run(script, arg):
+    env = dict(os.environ, MAX_DAYS='370')
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'sync', script), str(arg)], capture_output=True, text=True, env=env, timeout=3000)
+    lines = [l for l in r.stdout.strip().split('\n') if l.strip()]
+    try:
+        return json.loads(lines[-1])
+    except Exception:
+        return {'ok': False, 'error': (r.stderr or r.stdout)[-300:]}
+def key(row):
+    f = row.split('|')
+    return f[0] + '|' + f[1]
+def merge_row(old, new):
+    a, b = old.split('|'), new.split('|')
+    n = max(len(a), len(b))
+    a += [''] * (n - len(a)); b += [''] * (n - len(b))
+    return '|'.join(y if y != '' else x for x, y in zip(a, b))
+def main():
+    rep = {'at': dt.datetime.utcnow().isoformat() + 'Z'}
+    snap = load('data.json', {'docs': {}, 'cols': {}})
+    cols = snap.setdefault('cols', {})
+    # ---- Intervals ----
+    o = run('intervals_sync.py', int(os.environ.get('DAYS', '10')))
+    rep['intervals'] = o.get('ok'), o.get('error')
+    if o.get('ok'):
+        inc = cols.setdefault('inc', [])
+        gh = next((d for d in inc if d.get('id') == 'gh'), None)
+        if not gh:
+            gh = {'id': 'gh', 'data': {'acts': [], 'well': []}}; inc.append(gh)
+        acts = {key(r): r for r in gh['data'].get('acts', [])}
+        for r in o.get('acts', []):
+            k = key(r); acts[k] = merge_row(acts[k], r) if k in acts else r
+        gh['data']['acts'] = sorted(acts.values())
+        gh['data']['date'] = dt.date.today().isoformat()
+        if o.get('well'):
+            gh['data']['well'] = [w for w in gh['data'].get('well', []) if w] + [o['well']]
+            gh['data']['well'] = gh['data']['well'][-30:]
+        rep['acts'] = len(o.get('acts', []))
+        lp = cols.setdefault('laps', [])
+        gl = next((d for d in lp if d.get('id') == 'gh'), None)
+        if not gl:
+            gl = {'id': 'gh', 'data': {'rows': []}}; lp.append(gl)
+        L = {r.split('#')[0]: r for r in gl['data']['rows'] if '#' in r}
+        for k, v in (o.get('laps') or {}).items():
+            L[k] = k + '#' + v
+        gl['data']['rows'] = sorted(L.values())
+        st = load('streams.json', {'b': 10, 's': {}})
+        st['s'].update(o.get('streams') or {}); save('streams.json', st)
+        kc = load('kcal.json', {}); kc.update(o.get('kcal') or {}); save('kcal.json', kc)
+    # ---- Garmin ----
+    if os.environ.get('GARMIN_API_KEY') or os.path.exists(os.path.expanduser('~/.config/intervals/garmin.env')):
+        g = run('garmin_sync.py', int(os.environ.get('GDAYS', '3')))
+        rep['garmin'] = g.get('ok'), g.get('error')
+        if g.get('ok'):
+            gj = load('garmin.json', {'ok': True, 'd': {}}); gj.setdefault('d', {}).update(g.get('d') or {}); save('garmin.json', gj)
+            rep['gdays'] = len(g.get('d') or {})
+    snap['at'] = rep['at']
+    save('data.json', snap)
+    save('status.json', rep)
+    print(json.dumps(rep, ensure_ascii=False))
+if __name__ == '__main__':
+    main()
