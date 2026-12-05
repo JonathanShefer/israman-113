@@ -1,0 +1,49 @@
+name: sync-and-deploy
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Intervals days to pull (use 340 once for a full backfill)'
+        default: '10'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pull Intervals and Garmin
+        env:
+          INTERVALS_API_KEY: ${{ secrets.INTERVALS_API_KEY }}
+          INTERVALS_ATHLETE_ID: ${{ secrets.INTERVALS_ATHLETE_ID }}
+          GARMIN_API_KEY: ${{ secrets.GARMIN_API_KEY }}
+          DAYS: ${{ github.event.inputs.days || '10' }}
+          GDAYS: '3'
+        run: |
+          H=$(date -u +%H)
+          if [ "$H" = "01" ] && [ -z "${{ github.event.inputs.days }}" ]; then export DAYS=45; fi
+          python sync/build.py
+      - name: Commit data
+        run: |
+          git config user.name "israman-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/*.json
+          git diff --cached --quiet || git commit -m "data sync $(date -u +%FT%TZ)"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
