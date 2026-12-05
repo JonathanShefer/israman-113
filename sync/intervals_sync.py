@@ -155,6 +155,64 @@ def cat(sp, a, mins, IF, z, prev_ride_end):
         return 'ss'
     return 'endur'
 
+GTYPE = {'virtual_ride': 'VirtualRide', 'indoor_cycling': 'VirtualRide', 'cycling': 'Ride', 'road_biking': 'Ride',
+         'gravel_cycling': 'GravelRide', 'mountain_biking': 'MountainBikeRide', 'running': 'Run', 'treadmill_running': 'VirtualRun',
+         'trail_running': 'TrailRun', 'lap_swimming': 'Swim', 'open_water_swimming': 'OpenWaterSwim', 'strength_training': 'WeightTraining'}
+
+
+def garmin_fill(old, today, have):
+    """Sessions Intervals can't return (Strava-only imports come back empty): take them from Garmin Connect.
+    Returns Intervals-shaped dicts tagged _g=(token, activityId). Never fails the sync."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import garmin_sync as G
+        tok = G.token()
+        L = G.get(tok, '/activitylist-service/activities/search/activities?startDate=%s&endDate=%s&limit=200' % (old, today)) or []
+    except (Exception, SystemExit):
+        return []
+    out = []
+    for g in L:
+        t = GTYPE.get((g.get('activityType') or {}).get('typeKey'))
+        st = (g.get('startTimeLocal') or '').replace(' ', 'T')
+        if not t or not st or st[:16] in have or (g.get('movingDuration') or g.get('duration') or 0) < 480:
+            continue
+        z = [g.get('hrTimeInZone_%d' % i) or 0 for i in range(1, 6)]
+        IF = g.get('intensityFactor')
+        out.append({'type': t, 'start_date_local': st, 'name': g.get('activityName') or '',
+                    'moving_time': g.get('movingDuration') or g.get('duration'), 'elapsed_time': g.get('duration'),
+                    'trainer': t.startswith('Virtual'), 'distance': g.get('distance'), 'total_elevation_gain': g.get('elevationGain'),
+                    'icu_training_load': g.get('trainingStressScore') or g.get('activityTrainingLoad'),
+                    'average_heartrate': g.get('averageHR'), 'average_speed': g.get('averageSpeed'),
+                    'icu_weighted_avg_watts': g.get('normPower'), 'icu_intensity': IF * 100 if IF else None,
+                    'icu_hr_zone_times': z if sum(z) else None, 'calories': g.get('calories'), '_g': (tok, g.get('activityId'))})
+    return out
+
+
+def garmin_streams(tok, aid, dur):
+    try:
+        import garmin_sync as G
+        d = G.get(tok, '/activity-service/activity/%s/details?maxChartSize=%d' % (aid, int((dur or 0) / 10) + 20)) or {}
+        ix = {m['key']: m['metricsIndex'] for m in d.get('metricDescriptors') or []}
+        rows = [r.get('metrics') for r in d.get('activityDetailMetrics') or []]
+        if not rows or 'sumDuration' not in ix:
+            return None
+        n = int(max(r[ix['sumDuration']] or 0 for r in rows) // 10) + 1
+        out = {}
+        for k, o, m in (('directHeartRate', 'h', 1), ('directSpeed', 'v', 100), ('directPower', 'w', 1)):
+            if k not in ix:
+                continue
+            acc = [[0.0, 0] for _ in range(n)]
+            for r in rows:
+                v, tt = r[ix[k]], r[ix['sumDuration']]
+                if v is not None and tt is not None:
+                    b = acc[int(tt // 10)]; b[0] += v * m; b[1] += 1
+            arr = [rint(a / c) if c else None for a, c in acc]
+            if any(x for x in arr):
+                out[o] = arr
+        return out or None
+    except Exception:
+        return None
+
 
 def main():
     days = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 10
@@ -165,6 +223,8 @@ def main():
     old = max(old, dt.date(2026, 1, 1))
     acts = api('activities', oldest=old, newest=today)
     acts = [a for a in acts if a.get('type') in SPORT and (a.get('moving_time') or 0) >= 480]
+    ftp_last = next((a.get('icu_rolling_ftp') for a in sorted(acts, key=lambda a: a['start_date_local'], reverse=True) if a.get('icu_rolling_ftp')), None)
+    acts += garmin_fill(old, today, {a['start_date_local'][:16] for a in acts})
     acts.sort(key=lambda a: a['start_date_local'])
 
     # apparent temperature, Tel Aviv, one call for the whole window
@@ -187,7 +247,16 @@ def main():
         virt = 1 if (a.get('trainer') or a['type'].startswith('Virtual')) else 0
         ef = dc = None
         d = {}
-        if sp in 'RBS':
+        if a.get('_g'):
+            tok, gid = a['_g']
+            if a.get('calories'):
+                kcal[start.strftime('%m-%d %H') + '|' + sp] = int(a['calories'])
+            s10 = garmin_streams(tok, gid, a.get('elapsed_time'))
+            if s10:
+                strm[start.strftime('%m-%d %H') + '|' + sp] = s10
+            if sp == 'B' and ftp_last:
+                a['icu_rolling_ftp'] = ftp_last
+        elif sp in 'RBS':
             d = api('activity/%s' % a['id'], root=True, intervals='true') or {}
             ef, dc = d.get('icu_efficiency_factor'), d.get('decoupling')
             # laps / intervals: T sec,m,speed cm/s,hr,maxhr,cad,watts
