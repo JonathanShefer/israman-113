@@ -28,6 +28,20 @@ def merge_row(old, new):
     n = max(len(a), len(b))
     a += [''] * (n - len(a)); b += [''] * (n - len(b))
     return '|'.join(y if y != '' else x for x, y in zip(a, b))
+def purge(snap, st, kc):
+    # rows are keyed MM-DD without a year: anything after today is last year's data, drop it
+    t = dt.date.today().strftime('%m-%d')
+    fut = lambda k: k[:5].replace('_', '-') > t
+    for c in ('inc', 'laps'):
+        for d in snap.get('cols', {}).get(c, []):
+            if d.get('id') != 'gh':
+                continue
+            x = d['data']
+            if 'acts' in x: x['acts'] = [r for r in x['acts'] if not fut(r)]
+            if 'rows' in x: x['rows'] = [r for r in x['rows'] if not fut(r)]
+            if 'well' in x: x['well'] = [w for w in (';'.join(e for e in s.split(';') if not fut(e)) for s in x['well']) if w]
+    for k in [k for k in st.get('s', {}) if fut(k)]: del st['s'][k]
+    for k in [k for k in kc if fut(k)]: del kc[k]
 def main():
     rep = {'at': dt.datetime.utcnow().isoformat() + 'Z'}
     snap = load('data.json', {'docs': {}, 'cols': {}})
@@ -67,6 +81,8 @@ def main():
         if g.get('ok'):
             gj = load('garmin.json', {'ok': True, 'd': {}}); gj.setdefault('d', {}).update(g.get('d') or {}); save('garmin.json', gj)
             rep['gdays'] = len(g.get('d') or {})
+    st = load('streams.json', {'b': 10, 's': {}}); kc = load('kcal.json', {})
+    purge(snap, st, kc); save('streams.json', st); save('kcal.json', kc)
     snap['at'] = rep['at']
     save('data.json', snap)
     save('status.json', rep)

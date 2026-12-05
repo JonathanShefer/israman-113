@@ -161,6 +161,8 @@ def main():
     days = max(1, min(days, int(os.environ.get('MAX_DAYS', '60'))))
     today = dt.date.today()
     old = today - dt.timedelta(days=days)
+    # the app stores MM-DD and assumes the current season year; never pull last year's December
+    old = max(old, dt.date(2026, 1, 1))
     acts = api('activities', oldest=old, newest=today)
     acts = [a for a in acts if a.get('type') in SPORT and (a.get('moving_time') or 0) >= 480]
     acts.sort(key=lambda a: a['start_date_local'])
