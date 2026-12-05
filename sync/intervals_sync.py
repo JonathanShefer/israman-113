@@ -254,6 +254,16 @@ def main():
             s10 = garmin_streams(tok, gid, a.get('elapsed_time'))
             if s10:
                 strm[start.strftime('%m-%d %H') + '|' + sp] = s10
+                # EF and decoupling like Intervals: output (W, or m/min) per beat, first half vs second half
+                h, o = s10.get('h') or [], (s10.get('w') if sp == 'B' else [v * 0.6 if v else v for v in s10.get('v') or []]) or []
+                pr = [(x, y) for x, y in zip(o, h) if x and y]
+                if len(pr) > 20:
+                    ef = sum(x for x, _ in pr) / sum(y for _, y in pr)
+                    if sp == 'B' and a.get('icu_weighted_avg_watts') and a.get('average_heartrate'):
+                        ef = a['icu_weighted_avg_watts'] / a['average_heartrate']
+                    m = len(pr) // 2
+                    r1 = sum(x for x, _ in pr[:m]) / sum(y for _, y in pr[:m]); r2 = sum(x for x, _ in pr[m:]) / sum(y for _, y in pr[m:])
+                    dc = (r1 - r2) / r1 * 100 if r1 else None
             if sp == 'B' and ftp_last:
                 a['icu_rolling_ftp'] = ftp_last
         elif sp in 'RBS':
