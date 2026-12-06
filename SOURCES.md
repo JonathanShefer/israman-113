@@ -49,3 +49,10 @@ Applies to both: the shareable site (GitHub repo israman-113) and the private co
 3. Data: the newest session in data.json (cols.inc doc "gh", acts) should match the latest workout in Garmin Connect.
 4. A workout missing from both: check Garmin Connect first (did the watch/app upload?), then Intervals source (activity "source" field: STRAVA means empty via API, filled from Garmin).
 5. App: the sync button reports the session count; if it fails, run the two scripts on the Mac by hand and read the JSON "error".
+
+## Manual sleep fixes (added 2026-12-06)
+- When the watch gets a night wrong, Jonathan tells Claude or the coach chat ("I slept 6.5"). The fix lives in two places that always agree:
+  - Intervals.icu wellness for that day: sleepSecs = the real value, comment contains "sleep fix", day locked (so Garmin does not overwrite it).
+  - App db doc fix/main {sleep:{YYYY-MM-DD:hours}, pending:{...}}; on the site, data.json docs["fix/main"].
+- A fixed day beats Garmin's sleep everywhere (KPIs, charts, 7-day average, coach context). Sleep stages for that night are hidden.
+- Flow: coach tool set_sleep writes fix/main and, from the Mac app, pushes to Intervals at once (otherwise at the next Mac sync, pending). intervals_sync.py reports days with the "sleep fix" comment as "fix"; build.py copies them into data.json, and the app's liveSync into fix/main. So a fix made on either side reaches the other within one sync.
