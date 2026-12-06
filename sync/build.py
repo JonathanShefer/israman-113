@@ -63,6 +63,10 @@ def main():
             gh['data']['well'] = [w for w in gh['data'].get('well', []) if w] + [o['well']]
             gh['data']['well'] = gh['data']['well'][-30:]
         rep['acts'] = len(o.get('acts', []))
+        if o.get('fix'):
+            fx = snap.setdefault('docs', {}).setdefault('fix/main', {'sleep': {}})
+            fx.setdefault('sleep', {}).update({d: v['sleepH'] for d, v in o['fix'].items()})
+            rep['fix'] = len(o['fix'])
         lp = cols.setdefault('laps', [])
         gl = next((d for d in lp if d.get('id') == 'gh'), None)
         if not gl:

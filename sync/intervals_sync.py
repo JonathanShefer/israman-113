@@ -338,13 +338,16 @@ def main():
             ride_end = start + dt.timedelta(seconds=a.get('elapsed_time') or a.get('moving_time') or 0)
 
     well = []
+    fix = {}  # manual sleep corrections: wellness comment contains "sleep fix" -> this sleep wins over Garmin
     for w in api('wellness', oldest=old, newest=today):
         wt = w.get('weight')
         sl = w.get('sleepSecs')
+        if sl and 'sleep fix' in (w.get('comments') or '').lower():
+            fix[w['id']] = {'sleepH': round(sl / 3600.0, 2)}
         well.append('|'.join([w['id'][5:], num(w.get('ctl'), 1), num(w.get('atl'), 1), num(w.get('hrv')),
                               num(w.get('restingHR')), num(sl / 3600.0, 1) if sl else '', num(w.get('sleepScore')),
                               num(wt) if wt and wt >= 70 else '', num(w.get('vo2max'))]))
-    print(json.dumps({'ok': True, 'acts': rows, 'well': ';'.join(well), 'laps': laps, 'streams': strm, 'kcal': kcal, 'from': str(old), 'to': str(today)},
+    print(json.dumps({'ok': True, 'acts': rows, 'well': ';'.join(well), 'laps': laps, 'streams': strm, 'kcal': kcal, 'fix': fix, 'from': str(old), 'to': str(today)},
                      ensure_ascii=False))
 
 
