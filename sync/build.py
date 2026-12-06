@@ -46,6 +46,21 @@ def main():
     rep = {'at': dt.datetime.utcnow().isoformat() + 'Z'}
     snap = load('data.json', {'docs': {}, 'cols': {}})
     cols = snap.setdefault('cols', {})
+    # ---- coach app snapshot (site/app.json, uploaded by the scheduled task after each coach update) ----
+    # docs and collections written in the app (coach texts, chat, answers, fuel, stitch, notes, inc, laps, fixes)
+    # replace the site's copies, so the site always shows what the app shows. The cloud's own "gh" rows stay.
+    app = load('app.json', None)
+    if app and app.get('at', '') > snap.get('appAt', ''):
+        docs = snap.setdefault('docs', {})
+        for k, v in (app.get('docs') or {}).items():
+            if k == 'fix/main':
+                fx = docs.setdefault('fix/main', {'sleep': {}}); fx.setdefault('sleep', {}).update((v or {}).get('sleep') or {})
+            else:
+                docs[k] = v
+        for c, lst in (app.get('cols') or {}).items():
+            cols[c] = [d for d in lst if d.get('id') != 'gh'] + [d for d in cols.get(c, []) if d.get('id') == 'gh']
+        snap['appAt'] = app['at']
+        rep['app'] = app['at']
     # ---- Intervals ----
     o = run('intervals_sync.py', int(os.environ.get('DAYS', '10')))
     rep['intervals'] = o.get('ok'), o.get('error')
