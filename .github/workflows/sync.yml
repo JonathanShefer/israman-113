@@ -35,6 +35,10 @@ jobs:
           H=$(date -u +%H)
           if [ "$H" = "01" ] && [ -z "${{ github.event.inputs.days }}" ]; then export DAYS=45; fi
           python sync/build.py
+      - name: Morning readiness push (ntfy)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python sync/morning_notify.py || true
       - name: Commit data
         run: |
           git config user.name "israman-sync"
