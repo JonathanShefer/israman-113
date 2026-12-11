@@ -56,3 +56,4 @@ Applies to both: the shareable site (GitHub repo israman-113) and the private co
   - App db doc fix/main {sleep:{YYYY-MM-DD:hours}, pending:{...}}; on the site, data.json docs["fix/main"].
 - A fixed day beats Garmin's sleep everywhere (KPIs, charts, 7-day average, coach context). Sleep stages for that night are hidden.
 - Flow: coach tool set_sleep writes fix/main and, from the Mac app, pushes to Intervals at once (otherwise at the next Mac sync, pending). intervals_sync.py reports days with the "sleep fix" comment as "fix"; build.py copies them into data.json, and the app's liveSync into fix/main. So a fix made on either side reaches the other within one sync.
+- Mac sync button: /usr/bin/python3 has LibreSSL 2.8.3, Garmin TLS fails, garmin_fill() returns [] silently, so ROUVY rides were missing. The app now runs Homebrew python3 when present (2026-12-11). GitHub Actions is unaffected.
