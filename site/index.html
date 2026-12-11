@@ -370,6 +370,7 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
  </div>
  <div class="wrap">
   <div class="grid g4 kpis" id="kpis"></div>
+  <div class="grid g4" id="kpis2" style="margin-top:14px"></div>
   <div class="grid g21" style="margin-top:16px">
    <div class="card">
     <div class="ph"><div><h2>7 הימים האחרונים מול אותם ימים קודם</h2><p class="small" id="roll-sub"></p></div>
@@ -388,7 +389,6 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
     <p class="small" id="cal-h" style="margin-top:6px"></p>
    </div>
   </div>
-  <div class="grid g4" id="kpis2" style="margin-top:14px"></div>
   <div class="card" style="margin-top:14px"><div class="ph"><div><h2>מדדים נוספים</h2><p class="small">עכשיו מול הממוצע. החצים: שיפור בירוק, ירידה באדום.</p></div></div><div class="scroll"><table class="mtab" id="more-tab"></table></div></div>
  </div>
 </section>
@@ -645,6 +645,7 @@ function readyScore(d){const r=DM[d]||DM[addS(d,-1)];if(!r)return null;const g=G
  if(g.bbHi!=null){if(g.bbHi<40)pen(12,'Body Battery נמוך');else if(g.bbHi<60)pen(4,'Body Battery בינוני')}
  if(r.tsb!=null){if(r.tsb<-30){fL=1;pen(15,'עייפות (TSB)')}else if(r.tsb<-22)pen(5,'TSB נמוך')}
  if(r.acwr!=null){if(r.acwr>1.5){fL=1;pen(10,'ACWR גבוה')}else if(r.acwr>1.3)pen(4,'ACWR גבוה')}
+ {const p=DM[addS(r.date,-3)];if(p&&r.tsb!=null&&p.tsb!=null&&r.tsb-p.tsb>=5&&((r.h7!=null&&p.h7!=null&&r.bs&&p.h7-r.h7>=.5*r.bs)||(r.r7!=null&&p.r7!=null&&r.r7-p.r7>=2)))pen(4,'צורה ▲ אבל הגוף ▼')}
  s=Math.max(0,Math.min(100,Math.round(s)));const two=fH&&fR,nf=fH+fR+fS+fL;if(two)s=Math.min(s,45);else if(nf>=2)s=Math.min(s,54);else if(fS)s=Math.min(s,64);else if(nf)s=Math.min(s,74);
  const lbl=s>=75?'גבוהה':s>=55?'בינונית':'נמוכה',todo=two?'יום-יומיים קלים':s>=75?'אפשר איכות כמתוכנן':s>=55?'כמתוכנן, בלי להוסיף עצימות':'יום קל או מנוחה פעילה';
  return{score:s,lbl,todo,why,miss,two,old:r.date<addS(d,-1)?r.date:null}}
@@ -672,7 +673,7 @@ function home(){
  const stY=gy.stress,st7=gAvg('stress',7,addS(td,-1));
  $('#kpis').innerHTML=[
   k('מוכנות לאימון',rs?rs.score:'','/100',`${ch(rs?rs.lbl:'',rs&&rs.score>=75?'up':rs&&rs.score<55?'dn':'wa')} <span>${T(rs?rs.todo:'')}</span>`,spark([...Array(14)].map((_,i)=>{const r=readyScore(addS(td,i-13));return r?r.score:null}),'var(--ok)'),['HRV, דופק מנוחה, שינה, Body Battery ועומס. '+(rs&&rs.why.length?'היום: '+rs.why.join(', '):'היום הכל בטווח'),'75+ איכות. 55-74 כמתוכנן. מתחת ל-55 קל. HRV נמוך + דופק גבוה יומיים = יום-יומיים קלים']),
-  k('צורה (TSB)',r1(t.tsb),'',`${ch(t.tsb<-30?'עייף מדי':t.tsb<=-10?'בנייה':t.tsb<=5?'מאוזן':'רענן',t.tsb<-30?'dn':t.tsb<=-10?'up':'')} <span>${T('כושר (CTL) '+r1(t.ctl)+' · '+sgn(ramp)+' ב-7 ימים')}</span>`,spark(D42.map(d=>d.tsb),'var(--titanium)'),['צורה (Form) = כושר פחות עייפות. שלילי = עייף מעבודה, חיובי = רענן. הכושר (CTL) הוא ממוצע העומס ב-42 יום, ועלייה בטוחה שלו היא 4-8 בשבוע.','בבנייה -10 עד -30. ביום המרוץ +5 עד +15. מתחת ל -30 לאורך זמן מעלה סיכון.']),
+  k('עומס וצורה (TSB)',r1(t.tsb),'',`${ch(t.tsb<-30?'עייף מדי':t.tsb<=-10?'בנייה':t.tsb<=5?'מאוזן':'רענן',t.tsb<-30?'dn':t.tsb<=-10?'up':'')} ${ramp!=null?ch('ramp '+sgn(ramp),ramp>8?'dn':ramp>=4?'up':''):''} ${t.acwr!=null?ch('ACWR '+t.acwr.toFixed(2),t.acwr>1.5?'dn':t.acwr>1.3?'wa':t.acwr>=.8?'up':''):''}`,spark(D42.map(d=>d.tsb),'var(--titanium)'),['צורה = כושר פחות עייפות. ramp = שינוי הכושר (CTL) ב-7 ימים. ACWR = עייפות חלקי כושר.','צורה: בנייה -10 עד -30, מרוץ +5 עד +15. ramp 4-8. ACWR עד 1.3']),
   k('שינה הלילה',sleepH!=null?hm(sleepH):'','שעות',`${ch(sleepH>=7.5?'ביעד':sleepH<6?'קצרה':'מתחת ל-7:30',sleepH>=7.5?'up':sleepH<6?'dn':'wa')} <span>${T((rem!=null?'REM '+rem+"' · עמוקה "+deep+"'":'')+(sl7!=null?' · ממוצע 7: '+hm(sl7):''))}</span>`,spark([...Array(14)].map((_,i)=>gd(addS(td,i-13)).sleepH??(DM[addS(td,i-13)]||{}).sl),'var(--swim)'),['השינה של הלילה האחרון מהשעון, עם שלבי השינה. REM חשוב ללמידה ולמערכת העצבים, שינה עמוקה להתאוששות השרירים.','יעד 7:30 שעות. REM טוב בערך 90-120 דקות ('+(rem7?'הממוצע שלך '+Math.round(rem7):'')+'), עמוקה 60-100 דקות ('+(deep7?'הממוצע שלך '+Math.round(deep7):'')+').']),
   (()=>k('שריפה ממוצעת ליום',cur7.toLocaleString('en'),'kcal',`${ch(sgn(cur7-prv7),'')} <span>${T('מול 7 ימים קודם · אימונים '+tr+' ליום')}</span>`,spark(DAYS.slice(-22,-1).map(d=>kd(d.date)),'#f0a04b'),['כמה אתה שורף ביום בממוצע ב-7 הימים המלאים האחרונים. כשיש נתון מ-Garmin זה הסך היומי שלו (כולל אימונים). בלי Garmin: בסיס '+kcBase()+' ועוד האימונים, כוח '+kcStr()+'. זה בערך כמה לאכול כדי לשמור על משקל.','בבנייה לאכול בערך כמו השריפה. גירעון של 300-500 ביום רק בשבוע קל ולא בשבועות עומס.']))()].join('');
  $('#kpis2').innerHTML=[
@@ -690,6 +691,7 @@ function home(){
    row('כושר (CTL)',r1(t.ctl),'',r1((DM[addS(e,-28)]||{}).ctl),arr(t.ctl,(DM[addS(e,-28)]||{}).ctl,true),'מול לפני 28 יום'),
    row('עייפות (ATL)',r1(t.atl),'','',''),
    row('ACWR',t.acwr!=null?t.acwr.toFixed(2):'','','','',t.acwr>1.5?'מעל 1.5: קפיצת עומס':'0.8-1.3 בטוח'),
+   (()=>{const mo=x=>{const v=[0,1,2,3,4,5,6].map(i=>{const r=DM[addS(x,-i)];return r?r.L.S+r.L.B+r.L.R+r.L.W:0}),m=avg(v),sd_=sd(v);return sd_?m/sd_:null},m=mo(e),mp=mo(addS(e,-7));return row('מונוטוניות (Foster)',m!=null?m.toFixed(1):'','',mp!=null?'שבוע קודם '+mp.toFixed(1):'','',m>2?'מעל 2: שבוע חד-גוני':'עד 1.5 טוב')})(),
    row('eFTP',eftp?eftp+'W':'','','','',wt&&eftp?(eftp/wt).toFixed(2)+' W/kg · מרוץ '+Math.round(eftp*.75)+'-'+Math.round(eftp*.85)+'W':''),
    row('יעילות ריצה קלה (EF)',ef4!=null?ef4.toFixed(2):'','',efP4!=null?efP4.toFixed(2):'',arr(ef4,efP4,true),'28 ימים מול 28 שלפני'),
    row('יעילות רכיבת סיבולת (EF)',bf4!=null?bf4.toFixed(2):'','',bfP4!=null?bfP4.toFixed(2):'',arr(bf4,bfP4,true),'28 ימים מול 28 שלפני'),
