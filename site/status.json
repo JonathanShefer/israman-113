@@ -1,1 +1,1 @@
-{"at":"2026-12-11T20:03:06.790069Z","intervals":[true,null],"acts":7,"fix":1,"garmin":[true,null],"gdays":3}
+{"at":"2026-12-11T20:30:03.781330Z","app":"2026-12-11T20:10:46Z","intervals":[true,null],"acts":7,"fix":1,"garmin":[false,"token: HTTP Error 504: Gateway Timeout"]}
