@@ -327,7 +327,7 @@ def main():
             t = temps.get(mid.strftime('%Y-%m-%dT%H:00'))
             tp = num(t, 1) if t is not None else ''
         km = (a.get('distance') or 0) / 1000.0
-        f = [start.strftime('%m-%d %H'), sp, str(virt), cat(sp, a, mins, IF, z, ride_end), (a.get('name') or '').replace('|', '/'),
+        f = [start.strftime('%Y-%m-%d %H'), sp, str(virt), cat(sp, a, mins, IF, z, ride_end), (a.get('name') or '').replace('|', '/'),
              str(mins), num(km, 1) if km else '', num(a.get('total_elevation_gain')) if sp in 'RB' else '',
              num(a.get('icu_training_load')), num(a.get('average_heartrate')), pace,
              num(a.get('icu_weighted_avg_watts')) if sp == 'B' else '', num(IF, 2) if IF is not None else '',
@@ -344,7 +344,7 @@ def main():
         sl = w.get('sleepSecs')
         if sl and 'sleep fix' in (w.get('comments') or '').lower():
             fix[w['id']] = {'sleepH': round(sl / 3600.0, 2)}
-        well.append('|'.join([w['id'][5:], num(w.get('ctl'), 1), num(w.get('atl'), 1), num(w.get('hrv')),
+        well.append('|'.join([w['id'], num(w.get('ctl'), 1), num(w.get('atl'), 1), num(w.get('hrv')),
                               num(w.get('restingHR')), num(sl / 3600.0, 1) if sl else '', num(w.get('sleepScore')),
                               num(wt) if wt and wt >= 70 else '', num(w.get('vo2max'))]))
     print(json.dumps({'ok': True, 'acts': rows, 'well': ';'.join(well), 'laps': laps, 'streams': strm, 'kcal': kcal, 'fix': fix, 'from': str(old), 'to': str(today)},

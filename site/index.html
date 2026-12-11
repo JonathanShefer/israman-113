@@ -533,16 +533,21 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 
 /* ---------- data ---------- */
 const effOf=a=>a.sp==='R'&&a.pace&&a.hr?60000/a.pace/a.hr:a.sp==='B'&&a.ef?a.ef:null;
+/* rows may start MM-DD (2026, or the year of their inc doc) or YYYY-MM-DD */
+const fullD=x=>/^\d{4}-/.test(x)?x.slice(0,10):'2026-'+x.slice(0,5);
+const withYr=(r,d)=>{if(!d||!/^\d{4}-\d\d/.test(d))return r;const y=+d.slice(0,4),im=+d.slice(5,7);return r.split(';').map(e=>!e||/^\d{4}-/.test(e)?e:(+e.slice(0,2)>im?y-1:y)+'-'+e).join(';')};
 function parse(acts,well){
- {const m=new Map();acts.forEach(s=>{const f=s.split('|');m.set(f[0]+'|'+f[1],s)});acts=[...m.values()]}
- {const m=new Map();well.flatMap(c=>c.split(';')).filter(Boolean).forEach(s=>m.set(s.split('|')[0],s));well=[...m.values()].map(s=>{const f=s.split('|'),h=FIX['2026-'+f[0]];if(h!=null)f[5]=String(h);return f.join('|')})}
- A=acts.map(s=>{const f=s.split('|');const n=i=>f[i]===''||f[i]==null?null:+f[i];return{date:'2026-'+f[0].slice(0,5),hour:f[0].slice(6),sp:f[1],v:+f[2],cat:f[3],name:f[4],min:n(5)||0,km:n(6),el:n(7),L:n(8)||0,hr:n(9),pace:n(10),np:n(11),IF:n(12),ef:n(13),dc:n(14),tp:n(15),z12:n(16),eftp:n(17)}});
+ {const m=new Map();acts.forEach(s=>{const f=s.split('|');m.set(fullD(f[0])+' '+(f[0].split(' ')[1]||'')+'|'+f[1],s)});acts=[...m.values()]}
+ {const m=new Map();well.flatMap(c=>c.split(';')).filter(Boolean).forEach(s=>m.set(fullD(s.split('|')[0]),s));well=[...m.values()].map(s=>{const f=s.split('|'),h=FIX[fullD(f[0])];if(h!=null)f[5]=String(h);return f.join('|')})}
+ A=acts.map(s=>{const f=s.split('|');const n=i=>f[i]===''||f[i]==null?null:+f[i];return{date:fullD(f[0]),hour:f[0].split(' ')[1]||'',sp:f[1],v:+f[2],cat:f[3],name:f[4],min:n(5)||0,km:n(6),el:n(7),L:n(8)||0,hr:n(9),pace:n(10),np:n(11),IF:n(12),ef:n(13),dc:n(14),tp:n(15),z12:n(16),eftp:n(17)}});
  // strength that is not logged: Tue full body, Fri legs after the run, 60 min each
  const have=new Set(A.filter(a=>a.sp==='W').map(a=>a.date));
  for(let d=STR_FROM;d<=ymd(today);d=addS(d,1)){const w=wd(d);if((w===2||w===5)&&!have.has(d)&&!(d>=INJ[0]&&d<=INJ[1])&&!(C.skipStr||[]).includes(d))A.push({date:d,hour:w===2?'20':'19',sp:'W',v:0,cat:'strength',name:w===2?'כוח פול באדי':'כוח רגליים, אחרי הריצה',min:60,km:null,L:18,imp:true})}
  A.sort((a,b)=>(a.date+a.hour)<(b.date+b.hour)?-1:1);A.forEach((a,i)=>a.id=a.date+'_'+a.hour+'_'+a.sp+'_'+i);
- const rows=well.map(s=>{const f=s.split('|');const n=i=>f[i]===''||f[i]==null?null:+f[i];return{date:'2026-'+f[0],ctl:n(1),atl:n(2),hrv:n(3),rhr:n(4),sl:n(5),ss:n(6),w:n(7),vo2:n(8)}}).sort((a,b)=>a.date<b.date?-1:1);
- DAYS=rows;DM={};rows.forEach(r=>{r.L={S:0,B:0,R:0,W:0};if(r.w!=null&&r.w<70)r.w=null;DM[r.date]=r});
+ const rows=well.map(s=>{const f=s.split('|');const n=i=>f[i]===''||f[i]==null?null:+f[i];return{date:fullD(f[0]),ctl:n(1),atl:n(2),hrv:n(3),rhr:n(4),sl:n(5),ss:n(6),w:n(7),vo2:n(8)}}).sort((a,b)=>a.date<b.date?-1:1);
+ DAYS=rows;DM={};rows.forEach(r=>{r.L={S:0,B:0,R:0,W:0};if(r.w!=null&&r.w<70)r.w=null;DM[r.date]=r;
+  /* Intervals carries Garmin's HRV, resting HR and sleep (plus manual sleep fixes); Garmin only fills a missing day. Today's resting HR is not final */
+  const g=G[r.date];if(g){if(r.hrv==null&&g.hrv!=null)r.hrv=g.hrv;if(r.rhr==null&&g.rhr!=null&&!g.today)r.rhr=g.rhr;if(r.sl==null&&g.sleepH!=null)r.sl=g.sleepH}});
  A.forEach(a=>{const d=DM[a.date];if(d)d.L[a.sp]+=a.L});
  rows.forEach((r,i)=>{const sl=(k,a,b)=>rows.slice(Math.max(0,i-a),i+b).map(x=>x[k]);r.h7=avg(sl('hrv',6,1));const b=sl('hrv',60,0);r.bm=avg(b);r.bs=sd(b);r.r7=avg(sl('rhr',6,1));r.rb=avg(sl('rhr',60,0));r.s7=avg(sl('sl',6,1));r.tsb=r.ctl!=null&&r.atl!=null?r.ctl-r.atl:null;r.acwr=r.ctl?r.atl/r.ctl:null});
  // category stats for anomaly / peak marks
@@ -1159,7 +1164,7 @@ async function load(){const b=$('#sync');b.classList.add('spin');
  try{if(!db)db=VIEW?mkDb(await fetch('data.json',{cache:'no-store'}).then(r=>r.json())):await claude.use('db');if(!db){$('#h-ready').innerHTML='<i></i><span>הנתונים לא זמינים בתצוגה הזאת</span>';return}
   const[a,w,c]=await Promise.all([db.doc('data/acts').get(),db.doc('data/well').get(),db.doc('coach/main').get()]);
   const ad=a&&a.data?a.data():a,wd_=w&&w.data?w.data():w,cd=c&&c.data?c.data():c;if(!ad||!ad.rows){$('#h-ready').innerHTML='<i></i><span>עוד אין נתונים</span>';return}
-  let ia=[],iw=[],up=ad.updated||'',uts=ad.syncedAt||null;const meta=s=>s&&(s.updatedAt||s.updateTime||(s.metadata&&s.metadata.updatedAt));uts=uts||meta(a);try{const inc=await db.collection('inc').get();(inc.docs||[]).map(d=>{const x=d.data?d.data():d;const m=x.syncedAt||meta(d);if(m&&(!uts||String(m)>String(uts)))uts=m;return x}).sort((x,y)=>(x.date||'')<(y.date||'')?-1:1).forEach(x=>{ia=ia.concat(x.acts||[]);iw=iw.concat(x.well||[]);if(x.date&&x.date.slice(0,10)>up)up=x.date.slice(0,10)})}catch(e){}
+  let ia=[],iw=[],up=ad.updated||'',uts=ad.syncedAt||null;const meta=s=>s&&(s.updatedAt||s.updateTime||(s.metadata&&s.metadata.updatedAt));uts=uts||meta(a);try{const inc=await db.collection('inc').get();(inc.docs||[]).map(d=>{const x=d.data?d.data():d;const m=x.syncedAt||meta(d);if(m&&(!uts||String(m)>String(uts)))uts=m;return x}).sort((x,y)=>(x.date||'')<(y.date||'')?-1:1).forEach(x=>{ia=ia.concat((x.acts||[]).map(r=>withYr(r,x.date)));iw=iw.concat((x.well||[]).map(r=>withYr(r,x.date)));if(x.date&&x.date.slice(0,10)>up)up=x.date.slice(0,10)})}catch(e){}
   try{const lp=await db.collection('laps').get();LAPS=readLaps((lp.docs||[]).map(d=>({id:d.id||(d.ref&&d.ref.id)||'',...(d.data?d.data():d)})))}catch(e){}
   try{KC=await fetch('kcal.json',{cache:'no-store'}).then(r=>r.ok?r.json():{})}catch(e){KC={}}try{const kq=await db.collection('kcal').get();(kq.docs||[]).map(d=>d.data?d.data():d).sort((x,y)=>(x.at||'')<(y.at||'')?-1:1).forEach(x=>Object.assign(KC,x.m||{}))}catch(e){}
   G={};try{Object.assign(G,(await fetch('garmin.json',{cache:'no-store'}).then(r=>r.ok?r.json():{})).d||{})}catch(e){}
@@ -1183,8 +1188,8 @@ async function liveSync(){
  let o=null;try{o=JSON.parse(String(r.stdout||'').trim().split('\n').pop())}catch(e){}
  if(!o)throw new Error((r.stderr||'no output').slice(0,80));if(!o.ok)throw new Error(o.error||'error');
  if(o.fix&&Object.keys(o.fix).length){try{const nw={};for(const[d,v]of Object.entries(o.fix))if(FIX[d]!==v.sleepH&&!FIXP[d])nw[d]=v.sleepH;if(Object.keys(nw).length)await saveFix(nw)}catch(e){}}
- const old={};RAWW.forEach(s=>{const f=s.split('|');old[f[0]]=f});
- const well=String(o.well||'').split(';').filter(Boolean).map(s=>{const f=s.split('|'),p=old[f[0]];return p?f.map((v,i)=>v===''&&p[i]!=null?p[i]:v).join('|'):s}).join(';');
+ const old={};RAWW.forEach(s=>{const f=s.split('|');old[fullD(f[0])]=f});
+ const well=String(o.well||'').split(';').filter(Boolean).map(s=>{const f=s.split('|'),p=old[fullD(f[0])];return p?f.map((v,i)=>v===''&&p[i]!=null?p[i]:v).join('|'):s}).join(';');
  const now=new Date(),hh=n=>String(n).padStart(2,'0');
  await db.doc('inc/live').set({date:ymd(now)+'T'+hh(now.getHours())+':'+hh(now.getMinutes()),acts:o.acts||[],well:[well],syncedAt:now.toISOString()});
  if(o.streams)for(const [k,v] of Object.entries(o.streams)){try{await db.doc('streams/'+k.replace(/[^0-9A-Za-z]/g,'_')).set({k,h:v.h||null,v:v.v||null,w:v.w||null,syncedAt:now.toISOString()})}catch(e){}}

@@ -28,10 +28,25 @@ def merge_row(old, new):
     n = max(len(a), len(b))
     a += [''] * (n - len(a)); b += [''] * (n - len(b))
     return '|'.join(y if y != '' else x for x, y in zip(a, b))
+def full(row, ref):
+    # MM-DD rows from before the switch to YYYY-MM-DD: year from ref date (a later month = last year)
+    if row[:4].isdigit() and row[4:5] == '-':
+        return row
+    y, m = int(ref[:4]), int(ref[5:7])
+    return '%d-%s' % (y - 1 if int(row[:2]) > m else y, row)
 def purge(snap, st, kc):
-    # rows are keyed MM-DD without a year: anything after today is last year's data, drop it
-    t = dt.date.today().strftime('%m-%d')
-    fut = lambda k: k[:5].replace('_', '-') > t
+    # YYYY-MM-DD rows: drop only real future dates. MM-DD keys (laps, streams, kcal): a key up to
+    # 180 days ahead is last year's session that would collide with an upcoming one, drop it.
+    td = dt.date.today()
+    def fut(k):
+        k = k.replace('_', '-')
+        if k[:4].isdigit() and k[4:5] == '-':
+            return k[:10] > td.isoformat()
+        try:
+            d = dt.date(td.year, int(k[:2]), int(k[3:5]))
+        except ValueError:
+            return False
+        return 0 < (d - td).days <= 180
     for c in ('inc', 'laps'):
         for d in snap.get('cols', {}).get(c, []):
             if d.get('id') != 'gh':
@@ -69,13 +84,14 @@ def main():
         gh = next((d for d in inc if d.get('id') == 'gh'), None)
         if not gh:
             gh = {'id': 'gh', 'data': {'acts': [], 'well': []}}; inc.append(gh)
-        acts = {key(r): r for r in gh['data'].get('acts', [])}
+        ref = gh['data'].get('date') or dt.date.today().isoformat()
+        acts = {key(full(r, ref)): full(r, ref) for r in gh['data'].get('acts', [])}
         for r in o.get('acts', []):
             k = key(r); acts[k] = merge_row(acts[k], r) if k in acts else r
         gh['data']['acts'] = sorted(acts.values())
         gh['data']['date'] = dt.date.today().isoformat()
         if o.get('well'):
-            gh['data']['well'] = [w for w in gh['data'].get('well', []) if w] + [o['well']]
+            gh['data']['well'] = [';'.join(full(e, ref) for e in w.split(';') if e) for w in gh['data'].get('well', []) if w] + [o['well']]
             gh['data']['well'] = gh['data']['well'][-30:]
         rep['acts'] = len(o.get('acts', []))
         if o.get('fix'):
