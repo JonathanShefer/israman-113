@@ -150,7 +150,7 @@ def hm(h):
     return '%d:%02d' % (m // 60, m % 60)
 
 
-def message(data, garmin, today, last):
+def message(data, garmin, today, last, temp_at=None):
     """The push for today, or None (already sent today, or last night's sleep is not in yet)."""
     d = today.isoformat()
     if last == d or ((garmin or {}).get('d') or {}).get(d, {}).get('sleepH') is None:
@@ -162,10 +162,128 @@ def message(data, garmin, today, last):
         'שינה ' + hm(r['sleep']) if r['sleep'] is not None else '',
         'HRV %d' % round(r['hrv']) if r['hrv'] is not None else '',
         'דופק %d' % round(r['rhr']) if r['rhr'] is not None else '') if x)
-    body = r['todo'] + '\n' + (' · '.join(r['why'][:3]) or 'הכל בטווח') + '\n' + nums
+    DM, _ = days(data, garmin)
+    p = plan(data, today)
+    lines = [r['todo'] + (' · ' + ' · '.join(r['why'][:3]) if r['why'] else ''),
+             plan_line(p, today, low=r['score'] < 55), weather_line(p, temp_at), nums,
+             load_line(DM, today.isoformat()), reminder_line(p)]
     if r['miss']:
-        body += '\nחסר: ' + ', '.join(r['miss'])
-    return {'title': 'מוכנות %d · %s' % (r['score'], r['lbl']), 'body': body, 'score': r['score']}
+        lines.append('חסר: ' + ', '.join(r['miss']))
+    left = (RACE - today).days
+    title = 'מוכנות %d · %s' % (r['score'], r['lbl']) + (' · עוד %d ימים' % left if left > 0 else '')
+    return {'title': title, 'body': '\n'.join(x for x in lines if x), 'score': r['score']}
+
+
+RACE = dt.date(2027, 1, 29)
+SPORT = {'R': 'ריצה', 'B': 'אופניים', 'S': 'שחייה'}
+CAT = {'easy': 'קלה', 'long': 'ארוכה', 'long_fast': 'ארוכה מהירה', 'recovery': 'התאוששות', 'tempo': 'טמפו',
+       'intervals': 'אינטרוולים', 'race': 'מבחן', 'grey': 'מתונה-קשה', 'brick': 'Brick', 'endur': 'סיבולת',
+       'long_ride': 'ארוכה', 'long_int': 'ארוכה בעצימות', 'ss': 'Sweet spot', 'thr': 'סף', 'vo2': 'VO2',
+       'ftp': 'מבחן FTP', 'sim': 'סימולציית נטפים', 'swim_easy': 'קלה', 'swim_int': 'עצימות', 'swim_long': 'ארוכה'}
+HARD = {'intervals', 'tempo', 'long_fast', 'race', 'long_int', 'ss', 'thr', 'vo2', 'ftp', 'sim', 'swim_int', 'grey'}
+
+
+def acts(data):
+    """Session rows (data/acts + inc), one per date+hour+sport, later wins."""
+    docs, cols = data.get('docs') or {}, data.get('cols') or {}
+    rows = list((docs.get('data/acts') or {}).get('rows') or [])
+    for x in sorted((c.get('data') or {} for c in cols.get('inc') or []), key=lambda x: x.get('date') or ''):
+        rows += [with_yr(r, x.get('date')) for r in x.get('acts') or []]
+    m = {}
+    for r in rows:
+        f = r.split('|')
+        if len(f) < 6 or f[1] not in SPORT:
+            continue
+        d, h = full(f[0]), (f[0].split(' ') + [''])[1]
+        try:
+            mins = float(f[5])
+        except ValueError:
+            continue
+        m[d + ' ' + h + '|' + f[1]] = {'date': d, 'hour': int(h) if h.isdigit() else None, 'sp': f[1], 'v': f[2] == '1', 'cat': f[3], 'min': mins}
+    return list(m.values())
+
+
+def plan(data, day):
+    """The fixed week: what Jonathan did on this weekday in the last 8 weeks (a sport seen in 3+ of them)."""
+    past = [(day - dt.timedelta(days=7 * k)).isoformat() for k in range(1, 9)]
+    by = {}
+    for a in acts(data):
+        if a['date'] in past:
+            by.setdefault(a['sp'], []).append(a)
+    out = []
+    for sp, L in by.items():
+        if len({a['date'] for a in L}) < 3:
+            continue
+        mode = lambda xs: max(set(xs), key=xs.count)
+        mins = sorted(a['min'] for a in L)
+        # time of day from the last 3 weeks only (the schedule shifts); ties go to the latest
+        hours = [a['hour'] for a in sorted(L, key=lambda a: a['date'], reverse=True) if a['hour'] is not None][:3]
+        mode_h = lambda xs: max(xs, key=lambda h: (xs.count(h), -xs.index(h)))
+        out.append({'sp': sp, 'cat': mode([a['cat'] for a in L]), 'min': int(round(mins[len(mins) // 2] / 5) * 5),
+                    'hour': mode_h(hours) if hours else None, 'v': sum(a['v'] for a in L) * 2 > len(L)})
+    return sorted(out, key=lambda x: (x['hour'] is None, x['hour'] or 0))
+
+
+def plan_line(p, day, low=False):
+    parts = []
+    for x in p:
+        t = SPORT[x['sp']] + ' ' + CAT.get(x['cat'], x['cat']) + " %d'" % x['min']
+        if x['hour'] is not None:
+            t += ' ב-%02d:00' % x['hour']
+        if low and x['cat'] in HARD:
+            t += ' → קל'
+        parts.append(t)
+    if day.weekday() in (1, 4):
+        parts.append('כוח')
+    return 'היום: ' + (' + '.join(parts) if parts else 'מנוחה')
+
+
+def load_line(DM, d):
+    r = DM.get(d) or DM.get(add(d, -1))
+    if not r:
+        return ''
+    w = []
+    if r['tsb'] is not None and r['tsb'] < -30:
+        w.append('צורה %d: עייף מדי' % round(r['tsb']))
+    if r['acwr'] is not None and r['acwr'] > 1.3:
+        w.append('ACWR %.2f: %s' % (r['acwr'], 'סיכון, להוריד נפח' if r['acwr'] > 1.5 else 'לא להוסיף נפח'))
+    p = DM.get(add(r['date'], -7))
+    if p and r['ctl'] is not None and p['ctl'] is not None and r['ctl'] - p['ctl'] > 8:
+        w.append('ramp +%.1f בשבוע: גבוה' % (r['ctl'] - p['ctl']))
+    return '⚠️ ' + ' · '.join(w) if w else ''
+
+
+def weather_line(p, temp_at):
+    """Feels-like temperature at the usual hour of the first outdoor run or ride."""
+    o = next((x for x in p if not x['v'] and x['sp'] in 'RB' and x['hour'] is not None), None)
+    if not o or not temp_at:
+        return ''
+    try:
+        t = temp_at(o['hour'])
+    except Exception:
+        return ''
+    if t is None:
+        return ''
+    line = '🌡️ %d° מורגש ב-%02d:00' % (round(t), o['hour'])
+    return line + (' · חם: לפי דופק, להרבות שתייה' if t >= 27 else '')
+
+
+def reminder_line(p):
+    r = []
+    if any(x['min'] > 90 for x in p):
+        r.append('🍌 אימון ארוך: 60-90 ג׳ פחמימות לשעה')
+    if any(x['sp'] == 'R' for x in p):
+        r.append('🦵 איך האכילס הבוקר?')
+    return ' · '.join(r)
+
+
+def open_meteo(day):
+    """feels-like temperature by hour, Tel Aviv."""
+    u = ('https://api.open-meteo.com/v1/forecast?latitude=32.08&longitude=34.78&hourly=apparent_temperature'
+         '&timezone=Asia%2FJerusalem&start_date={0}&end_date={0}').format(day.isoformat())
+    h = json.load(urllib.request.urlopen(u, timeout=15))['hourly']
+    T = dict(zip(h['time'], h['apparent_temperature']))
+    return lambda hour: T.get('%sT%02d:00' % (day.isoformat(), hour))
 
 
 def push_payload(m):
@@ -228,7 +346,11 @@ def main():
     except Exception:
         last = None
     data, garmin = json.load(open('site/data.json')), json.load(open('site/garmin.json'))
-    m = message(data, garmin, today, last)
+    try:
+        wx = open_meteo(today)
+    except Exception:
+        wx = None
+    m = message(data, garmin, today, last, wx)
     if not m:
         print('notify: nothing to send'); return
     if deliver(m, S):

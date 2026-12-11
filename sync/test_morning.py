@@ -95,6 +95,70 @@ def test_vapid_key_matches_its_public_key():
     pub = lambda key: key.public_key().public_bytes(S.Encoding.X962, S.PublicFormat.UncompressedPoint)
     assert pub(M.vapid_key(raw)) == pub(k)
 
+
+def weeks_of(sport, virt, cat, mins, hour, day=TODAY, n=8):
+    """One session on the same weekday for n past weeks, as data/acts rows."""
+    return ['%s %02d|%s|%d|%s|x|%d|10|0|50|140|300||0.8|||20|80|' % ((day - dt.timedelta(days=7 * k)).isoformat(), hour, sport, virt, cat, mins)
+            for k in range(1, n + 1)]
+
+
+def acts_data(rows):
+    return {'docs': {'data/acts': {'rows': rows}}, 'cols': {'inc': []}}
+
+
+def test_plan_from_same_weekday():
+    p = M.plan(acts_data(weeks_of('R', 0, 'intervals', 60, 18)), TODAY)
+    line = M.plan_line(p, TODAY)
+    assert 'ריצה' in line and 'אינטרוולים' in line and '18:00' in line and "60'" in line, line
+
+
+def test_plan_ignores_one_off_sessions():
+    p = M.plan(acts_data(weeks_of('B', 1, 'endur', 60, 19, n=1)), TODAY)
+    assert not [x for x in p if x['sp'] == 'B'], p
+
+
+def test_rest_day():
+    sun = dt.date(2026, 12, 13)
+    assert 'מנוחה' in M.plan_line(M.plan(acts_data([]), sun), sun)
+
+
+def test_strength_on_tuesday_and_friday():
+    assert 'כוח' in M.plan_line(M.plan(acts_data([]), TODAY), TODAY)  # 11.12.2026 is a Friday
+
+
+def test_load_line_only_when_out_of_range():
+    data, g = snap()
+    DM, _ = M.days(data, g)
+    assert M.load_line(DM, TODAY.isoformat()) == ''
+    for r in DM.values():
+        r['atl'], r['tsb'], r['acwr'] = 84, -24, 1.4
+    assert 'ACWR 1.40' in M.load_line(DM, TODAY.isoformat())
+
+
+def test_weather_only_for_outdoor_sessions():
+    out = M.plan(acts_data(weeks_of('R', 0, 'easy', 60, 18)), TODAY)
+    assert '28°' in M.weather_line(out, lambda h: 28.4) and 'חם' in M.weather_line(out, lambda h: 28.4)
+    home = M.plan(acts_data(weeks_of('B', 1, 'endur', 60, 19)), TODAY)
+    assert M.weather_line(home, lambda h: 28.4) == ''
+
+
+def test_reminders_long_session_and_run():
+    long_ride = M.plan(acts_data(weeks_of('B', 0, 'long_ride', 150, 8)), TODAY)
+    assert 'פחמימות' in M.reminder_line(long_ride) and 'אכילס' not in M.reminder_line(long_ride)
+    run = M.plan(acts_data(weeks_of('R', 0, 'easy', 60, 18)), TODAY)
+    assert 'אכילס' in M.reminder_line(run)
+
+
+def test_title_has_countdown():
+    m = M.message(*snap(), TODAY, last=None)
+    assert 'עוד 49 ימים' in m['title'], m
+
+
+def test_plan_hour_follows_recent_weeks():
+    rows = weeks_of('R', 0, 'long', 90, 6, n=8)[2:] + weeks_of('R', 0, 'long', 90, 16, n=2)
+    p = M.plan(acts_data(rows), TODAY)
+    assert p[0]['hour'] == 16, p
+
 if __name__ == '__main__':
     bad = 0
     for k, f in list(globals().items()):
