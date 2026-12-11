@@ -1129,6 +1129,8 @@ $('#jump').onclick=()=>{const m=$('#msgs');m.scrollTop=m.scrollHeight};
 $('#f-chat').addEventListener('submit',e=>{e.preventDefault();const t=$('#q').value;$('#q').value='';$('#q').style.height='40px';ask(t)});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#f-chat').requestSubmit()}});
 const QUICK=['איזה אימון יהיה הכי קשה השבוע, ולמה?','כמה פחמימות לקחת ברכיבה של 3 שעות?','איך ההתאוששות שלי השבוע?','מה הכי חשוב לעבוד עליו עד המחנה?'];
+/* the shared site has no Claude behind it: the chat lives in the claude.ai app, so link there instead of a dead input */
+if(VIEW){$('#qr').hidden=true;$('#f-chat').outerHTML='<a class="btn" href="https://claude.ai/artifact/Br6FeyGiAhRBL2fEaqew2d" target="_blank" rel="noopener" style="margin:8px 12px 10px;text-align:center;display:block">לכתוב למאמן ב-Claude</a>'}
 const QR=['האכילס תקין','כאב קל באכילס','מרגיש עייף','ישנתי בעצם ','מה האימון היום?'];
 $('#qr').innerHTML=QR.map(q=>`<button type="button">${esc(q.trim())}</button>`).join('');
 $('#qr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=QR[[...b.parentNode.children].indexOf(b)];if(t.endsWith(' ')){const q=$('#q');q.value=t;q.focus();q.dispatchEvent(new Event('input'))}else ask(t)});
