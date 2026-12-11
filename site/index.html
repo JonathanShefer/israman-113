@@ -315,6 +315,14 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
 .send svg{width:18px;height:18px}.send:disabled{opacity:.4;cursor:default}
 .jump{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(31,35,44,.95);box-shadow:inset 0 0 0 1px var(--edge),0 8px 20px rgba(0,0,0,.5);color:var(--ink);cursor:pointer;display:none}
 .jump.on{display:block}
+/* quick replies above the input, today's greeting, older-days toggle */
+.qr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px clamp(12px,3vw,48px) 0}.qr::-webkit-scrollbar{display:none}
+.qr button{flex:none;white-space:nowrap;padding:7px 13px;border:0;border-radius:999px;background:rgba(243,245,249,.07);box-shadow:inset 0 0 0 1px var(--edge);color:inherit;font:inherit;font-size:13.5px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .1s,background .1s}
+.qr button:active{transform:scale(.96);background:rgba(229,32,46,.18)}
+@media (hover:hover) and (pointer:fine){.qr button:hover{background:rgba(243,245,249,.12)}}
+.older{align-self:center;border:0;background:none;color:var(--ink-2);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 8px}
+.m.hello .md p{margin:0 0 6px}
+@media (pointer:coarse){.cin textarea{font-size:16px}}
 .msgs>.empty{margin:auto;text-align:center;max-width:36ch;padding:0}
 .note{align-self:stretch;max-width:760px;width:100%;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;font-size:13.5px;line-height:1.5;background:rgba(248,113,113,.08);box-shadow:inset 0 0 0 1px rgba(248,113,113,.35)}
 .note .btn.ghost{height:30px;font-size:12.5px}
@@ -322,6 +330,9 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media (max-width:1080px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g21{grid-template-columns:minmax(0,1fr)}.sess{grid-template-columns:minmax(0,1fr)}.sess .facets{position:static}.sess.closed .facets{display:none}}
+@media (max-width:760px){#v-coach .head{padding:calc(var(--bar) + 8px) 0 6px}#v-coach .head p{display:none}#v-coach .head h1{font-size:24px}
+ #v-coach .chatbox{margin:0 calc(-1 * var(--gutter));border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;height:calc(100dvh - var(--bar) - 112px - env(safe-area-inset-bottom,0px));min-height:0;max-height:none}
+ #v-coach .msgs{padding:10px 16px 8px;gap:18px}#v-coach .cin{margin:6px 12px 6px}#v-coach .g2>.card:first-child{display:none}}
 @media (max-width:760px){:root{--gutter:max(16px,env(safe-area-inset-left,0px));--bar:58px}
  .brand small,.ib .t{display:none}.sel{max-width:118px}
  .bar .wrap{gap:10px}#nav{order:3;position:fixed;inset:auto 0 0;justify-content:space-around;background:rgba(22,25,31,.86);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 var(--edge)}
@@ -490,6 +501,7 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
  <div class="card chatbox">
   <div class="msgs" id="msgs"><div class="empty">עוד אין שיחה. אפשר להתחיל משאלה מוכנה למטה.</div></div>
   <button class="jump" id="jump" type="button" aria-label="לסוף השיחה">↓</button>
+  <div class="qr" id="qr" role="group" aria-label="תשובות מהירות"></div>
   <form class="cin" id="f-chat"><textarea id="q" rows="1" placeholder="שאלה למאמן…" aria-label="הודעה למאמן"></textarea><button class="send" type="submit" id="send" aria-label="שליחה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
  </div>
  <div class="grid g2" style="margin-top:14px">
@@ -1081,8 +1093,14 @@ const nearEnd=()=>{const m=$('#msgs');return m.scrollHeight-m.scrollTop-m.client
 function aHTML(text,typing){return`<div class="who"><i></i>המאמן</div><div class="md">${typing&&!text?'<span class="typing"><i></i><i></i><i></i></span>':md(text)}</div>`}
 let NOTE=null;
 function noteHTML(){return NOTE?`<div class="note" role="alert"><span>${T(NOTE.t)}</span>${NOTE.retry?'<button class="btn ghost" type="button" id="retry">לנסות שוב</button>':''}</div>`:''}
-function renderChat(){const m=$('#msgs');const stick=nearEnd();if(!CHAT.length){m.innerHTML=(NOTE?'':'<div class="empty">עוד אין שיחה. אפשר להתחיל משאלה מוכנה למטה.</div>')+noteHTML();return}
- m.innerHTML=CHAT.filter(c=>c.role==='user'||c.text||c.typing).map(c=>c.role==='user'?`<div class="m u" dir="auto">${esc(c.text)}</div>`:`<div class="m a">${aHTML(c.text,c.typing)}</div>`).join('')+noteHTML();m.querySelectorAll('.md').forEach(bidi);if(stick||busy)m.scrollTop=m.scrollHeight;$('#jump').classList.toggle('on',!nearEnd())}
+/* the chat opens on today's thread: a short greeting with today's readiness, older days behind a button */
+let SHOWOLD=false;const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+function helloHTML(){const h=new Date().getHours(),hi=h<12?'בוקר טוב':h<17?'צהריים טובים':'ערב טוב';let r=null;try{r=readyScore(ymd(today))}catch(e){}
+ return`<div class="m a hello"><div class="who"><i></i>המאמן</div><div class="md"><p>${hi}.${r?' <b>'+T('מוכנות '+r.score)+'</b>: '+T(r.todo)+(r.why.length?' · '+T(r.why.slice(0,2).join(' · ')):''):''}</p><p>${T('איך האכילס, ואיך אתה מרגיש? משהו שלא מופיע בנתונים?')}</p></div></div>`}
+function renderChat(){const m=$('#msgs');const stick=nearEnd();const all=CHAT.filter(c=>c.role==='user'||c.text||c.typing),t0=dayStart(),cur=all.filter(c=>(c.ts||0)>=t0),old=all.length-cur.length,list=SHOWOLD?all:cur;
+ const top=old?`<button class="older" id="older" type="button">${SHOWOLD?'להסתיר שיחות קודמות':T('שיחות קודמות ('+old+')')}</button>`:'';
+ if(!list.length){m.innerHTML=top+helloHTML()+noteHTML();return}
+ m.innerHTML=top+(SHOWOLD?'':helloHTML())+list.map(c=>c.role==='user'?`<div class="m u" dir="auto">${esc(c.text)}</div>`:`<div class="m a">${aHTML(c.text,c.typing)}</div>`).join('')+noteHTML();m.querySelectorAll('.md').forEach(bidi);if(stick||busy)m.scrollTop=m.scrollHeight;$('#jump').classList.toggle('on',!nearEnd())}
 function renderQs(){const qs=C.questions||[];$('#qs').innerHTML=qs.length?qs.map(q=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="margin-bottom:6px">${esc(q.q)}</div><textarea data-q="${esc(q.id)}" aria-label="תשובה">${esc(ANS[q.id]||'')}</textarea><button class="btn ghost" data-save="${esc(q.id)}" style="margin-top:6px">שמירת תשובה</button></div>`).join(''):'<div class="empty">אין לי שאלות פתוחות כרגע.</div>'}
 async function sub(path,set,order){if(!db)return;try{let q=db.collection(path);if(order)q=q.orderBy(order);q.onSnapshot(sn=>{set(sn.docs.map(d=>({id:d.id,...d.data()})))})}catch(e){}}
 
@@ -1096,7 +1114,7 @@ let lastQ='';
 async function ask(text){text=String(text||'').trim();if(busy||!text)return;NOTE=null;lastQ=text;
  const sample=await claude.use('sample').catch(()=>null);if(!sample){NOTE={t:'השיחה עם המאמן עובדת רק כשהעמוד פתוח ב-claude.ai בחשבון שלך'};renderChat();return}
  busy=true;$('#send').disabled=true;const um={role:'user',text,ts:Date.now()};CHAT.push(um);
- const hist=CHAT.filter(c=>c.text&&!c.typing).slice(-12).map(c=>({role:c.role,content:c.text}));hist[hist.length-1]={role:'user',content:PROTO+'\n\nחשוב: ענה רק לפי הנתונים למטה ולפי מה שהכלים מחזירים. אם נתון לא קיים שם, כתוב במפורש שאין לך אותו ואל תשער מספרים.\n\nהנתונים העדכניים:\n'+context()+'\n\nהשאלה של יונתן:\n'+text};
+ const hist=CHAT.filter(c=>c.text&&!c.typing&&(c.ts||0)>=dayStart()).slice(-12).map(c=>({role:c.role,content:c.text}));hist[hist.length-1]={role:'user',content:PROTO+'\n\nחשוב: ענה רק לפי הנתונים למטה ולפי מה שהכלים מחזירים. אם נתון לא קיים שם, כתוב במפורש שאין לך אותו ואל תשער מספרים.\n\nהנתונים העדכניים:\n'+context()+'\n\nהשאלה של יונתן:\n'+text};
  const am={role:'assistant',text:'',typing:true,ts:um.ts+1};CHAT.push(am);renderChat();$('#msgs').scrollTop=1e9;const box=$('#msgs').querySelector('.m.a:last-of-type');let rq=0;
  try{const r=await sample(hist,{tools:safeTools(),cache:false,modelTier:'default',onText:({text:t})=>{am.text=t;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const st=nearEnd();if(box&&box.isConnected){box.innerHTML=aHTML(am.text,true);box.querySelectorAll('.md').forEach(bidi)}if(st)$('#msgs').scrollTop=1e9;$('#jump').classList.toggle('on',!nearEnd())})}});
   if(rq)cancelAnimationFrame(rq);const out=String((r&&r.text)||am.text||'').trim();if(!out)throw{code:'empty'};am.text=out;am.typing=false;renderChat();
@@ -1111,6 +1129,10 @@ $('#jump').onclick=()=>{const m=$('#msgs');m.scrollTop=m.scrollHeight};
 $('#f-chat').addEventListener('submit',e=>{e.preventDefault();const t=$('#q').value;$('#q').value='';$('#q').style.height='40px';ask(t)});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#f-chat').requestSubmit()}});
 const QUICK=['איזה אימון יהיה הכי קשה השבוע, ולמה?','כמה פחמימות לקחת ברכיבה של 3 שעות?','איך ההתאוששות שלי השבוע?','מה הכי חשוב לעבוד עליו עד המחנה?'];
+const QR=['האכילס תקין','כאב קל באכילס','מרגיש עייף','ישנתי בעצם ','מה האימון היום?'];
+$('#qr').innerHTML=QR.map(q=>`<button type="button">${esc(q.trim())}</button>`).join('');
+$('#qr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=QR[[...b.parentNode.children].indexOf(b)];if(t.endsWith(' ')){const q=$('#q');q.value=t;q.focus();q.dispatchEvent(new Event('input'))}else ask(t)});
+$('#msgs').addEventListener('click',e=>{if(e.target.closest('#older')){SHOWOLD=!SHOWOLD;renderChat();if(SHOWOLD)$('#msgs').scrollTop=0}});
 $('#quick').innerHTML=QUICK.map(q=>`<button class="chip" type="button">${esc(q)}</button>`).join('');$('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
 $('#qs').addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b||!db)return;const id=b.dataset.save;const v=$(`textarea[data-q="${CSS.escape(id)}"]`).value;try{await db.collection('answers').doc(id).set({a:v,ts:Date.now()});b.textContent='נשמר'}catch(err){b.textContent='השמירה נכשלה'}});
 $('#f-fuel').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;const f={d:$('#ff-d').value,s:$('#ff-s').value,c:$('#ff-c').value,w:$('#ff-w').value,n:$('#ff-n').value,ts:Date.now()};try{await db.collection('fuel').doc('f'+f.ts).set(f);e.target.reset()}catch(err){}});

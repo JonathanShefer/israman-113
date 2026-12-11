@@ -10,8 +10,11 @@ self.addEventListener('push', e => {
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
+  const url = e.notification.data.url;
+  // the morning push opens the coach chat (claude.ai); a link inside the site reuses an open window
+  if (!url.startsWith(self.location.origin)) { e.waitUntil(clients.openWindow(url)); return; }
   e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => {
     for (const c of l) if ('focus' in c) return c.focus();
-    return clients.openWindow(e.notification.data.url);
+    return clients.openWindow(url);
   }));
 });

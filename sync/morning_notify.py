@@ -8,6 +8,7 @@ Env (secrets): NTFY_TOPIC for ntfy; WEBPUSH_SUB + VAPID_PRIVATE for the site's o
 import datetime as dt, json, math, os, sys, urllib.request
 
 SITE = 'https://jonathanshefer.github.io/israman-113/'
+COACH = 'https://claude.ai/artifact/Br6FeyGiAhRBL2fEaqew2d'  # tapping the push opens the coach chat
 
 
 def full(x):
@@ -287,7 +288,7 @@ def open_meteo(day):
 
 
 def push_payload(m):
-    return json.dumps({'title': m['title'], 'body': m['body'], 'url': SITE}, ensure_ascii=False)
+    return json.dumps({'title': m['title'], 'body': m['body'], 'url': COACH}, ensure_ascii=False)
 
 
 def vapid_key(raw):
@@ -317,7 +318,7 @@ def senders():
             urllib.request.urlopen(urllib.request.Request(
                 'https://ntfy.sh/', method='POST', headers={'Content-Type': 'application/json'},
                 data=json.dumps({'topic': topic, 'title': m['title'], 'message': m['body'],
-                                 'priority': 4 if m.get('score', 100) < 55 else 3, 'click': SITE}).encode()), timeout=20).read()
+                                 'priority': 4 if m.get('score', 100) < 55 else 3, 'click': COACH}).encode()), timeout=20).read()
         out.append(ntfy)
     sub, key = os.environ.get('WEBPUSH_SUB', '').strip(), os.environ.get('VAPID_PRIVATE', '').strip()
     if sub and key:
