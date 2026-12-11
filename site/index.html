@@ -348,7 +348,7 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
 @media (max-width:1080px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g21{grid-template-columns:minmax(0,1fr)}.sess{grid-template-columns:minmax(0,1fr)}.sess .facets{position:static}.sess.closed .facets{display:none}}
 @media (max-width:760px){#v-coach .head{padding:calc(var(--bar) + 8px) 0 6px}#v-coach .head p{display:none}#v-coach .head h1{font-size:24px}
  #v-coach .chatbox{margin:0 calc(-1 * var(--gutter));border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;height:calc(100dvh - var(--bar) - 112px - env(safe-area-inset-bottom,0px));min-height:0;max-height:none}
- #v-coach .msgs{padding:10px 16px 8px;gap:18px}#v-coach .cin{margin:6px 12px 6px}#v-coach .g2>.card:first-child{display:none}}
+ #v-coach .msgs{padding:10px 16px 8px;gap:18px}#v-coach .cin{margin:6px 12px 6px}}
 @media (max-width:760px){:root{--gutter:max(16px,env(safe-area-inset-left,0px));--bar:58px}
  .brand small,.ib .t{display:none}.sel{max-width:118px}
  .bar .wrap{gap:10px}#nav{order:3;position:fixed;inset:auto 0 0;justify-content:space-around;background:rgba(22,25,31,.86);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 var(--edge)}
@@ -509,8 +509,9 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
 </div></section>
 
 <section class="view" id="v-recovery"><div class="wrap">
- <div class="head"><h1>התאוששות ותזונה</h1><p id="r-sub"></p></div>
+ <div class="head"><h1>התאוששות ותזונה</h1></div>
  <div class="grid g4" id="r-stats"></div>
+ <div class="card" id="r-ins" style="margin:16px 0"><h2>מה ההתאוששות אומרת</h2><p class="bl" id="r-bl" hidden></p><ul class="clean ins" id="r-list"></ul><p class="small irh">לחיצה על שורה מראה על סמך מה.</p></div>
  <div class="panel"><div class="ph"><h2>HRV</h2><div class="lg"><span><i style="background:var(--mute)"></i>יומי</span><span><i style="background:var(--ok)"></i>ממוצע 7 ימים</span><span><i style="background:var(--p2);height:10px"></i>טווח רגיל (60 יום)</span></div></div><div class="fig" id="c-hrv"></div></div>
  <div class="grid g2">
   <div class="panel"><div class="ph"><h2>דופק מנוחה</h2><div class="lg"><span><i style="background:var(--mute)"></i>יומי</span><span><i style="background:var(--red)"></i>ממוצע 7 ימים</span></div></div><div class="fig sm" id="c-rhr"></div></div>
@@ -537,12 +538,10 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
  <div class="card chatbox">
   <div class="msgs" id="msgs"><div class="empty">עוד אין שיחה. אפשר להתחיל משאלה מוכנה למטה.</div></div>
   <button class="jump" id="jump" type="button" aria-label="לסוף השיחה">↓</button>
-  <div class="qr" id="qr" role="group" aria-label="תשובות מהירות"></div>
   <form class="cin" id="f-chat"><textarea id="q" rows="1" placeholder="שאלה למאמן…" aria-label="הודעה למאמן"></textarea><button class="send" type="submit" id="send" aria-label="שליחה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
  </div>
- <div class="grid g2" style="margin-top:14px">
-  <div class="card"><h2>שאלות מוכנות</h2><div class="chips" id="quick" style="margin-top:10px"></div></div>
-  <div class="card"><h2>שאלות שלי אליך</h2><p class="small">דברים שחסרים לי כדי לאמן אותך טוב יותר. התשובות נשמרות ואני קורא אותן.</p><div id="qs"></div></div>
+ <div style="margin-top:14px">
+  <div class="card" id="qs-card"><h2>שאלות שלי אליך</h2><p class="small">דברים שחסרים לי כדי לאמן אותך טוב יותר. התשובות נשמרות ואני קורא אותן.</p><div id="qs"></div></div>
  </div>
 </div></section>
 </main>
@@ -830,13 +829,16 @@ function insights(RE){const el=$('#a-list');if(!el)return;const e=lastDay(),L=[]
    w:`${RE.length} ריצות קלות וארוכות ב-120 הימים האחרונים. קו מגמה של קצב מול דופק, ושתי הריצות הכי רחוקות ממנו לכל צד. לטובה: ${dt('g')}. לרעה: ${dt('r')}. החריגות לרעה הן בדרך כלל ימים חמים או אחרי לילה קצר`})}
  INS={};L.forEach(x=>INS[x.id]=x);
  // bottom line: the 2 most important phrases, problems first, plus one action
- const sev={dn:30,wa:20,up:10,'':0},top=L.filter(x=>x.b).sort((a,b)=>(sev[b.st]+b.imp)-(sev[a.st]+a.imp)).slice(0,2),act=(top.find(x=>x.act)||L.filter(x=>x.act).sort((a,b)=>(sev[b.st]+b.imp)-(sev[a.st]+a.imp))[0]||{}).act;
- const bl=top.map(x=>x.b).join(', ')+(act?' · '+act:'');const blEl=$('#a-bl');if(blEl){blEl.innerHTML=T(bl);blEl.className='bl '+(top[0]?top[0].st:'');blEl.hidden=!bl}
- const sc={up:'var(--ok)',wa:'var(--warn)',dn:'var(--red)','':'var(--ink-3)'};
- el.innerHTML=L.map((x,i)=>`<li class="ir"><button type="button" class="irb" aria-expanded="false" aria-controls="irw${i}"><span class="irk">${T(x.k)}</span><span class="ira" style="color:${sc[x.st]}" aria-hidden="true">${x.a}</span><span class="irs">${T(x.s)}</span><span class="irc" aria-hidden="true"></span></button><div class="irw" id="irw${i}" hidden><b>על סמך מה:</b> ${T(x.w)}</div></li>`).join('');
- el.onclick=ev=>{const b=ev.target.closest('.irb');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o};
+ renderIns(L,el,$('#a-bl'),'a');
  // one-line conclusion under the matching charts
  [['#k-pmc','ctl'],['#k-vol','vol'],['#k-zone','zone'],['#k-pace','out'],['#k-ef',efSp==='R'?'efR':'efB']].forEach(([s,id])=>{const k=$(s);if(!k)return;const x=INS[id];k.innerHTML=x?T(x.s):'';k.hidden=!x})}
+/* shared 'conclusion rows': one-line bottom line, short rows, tap for 'על סמך מה' (analysis and recovery) */
+function renderIns(L,list,blEl,pre){
+ const sev={dn:30,wa:20,up:10,'':0},top=L.filter(x=>x.b).sort((a,b)=>(sev[b.st]+b.imp)-(sev[a.st]+a.imp)).slice(0,2),act=(top.find(x=>x.act)||L.filter(x=>x.act).sort((a,b)=>(sev[b.st]+b.imp)-(sev[a.st]+a.imp))[0]||{}).act;
+ const bl=top.map(x=>x.b).join(', ')+(act?' · '+act:'');if(blEl){blEl.innerHTML=T(bl);blEl.className='bl '+(top[0]?top[0].st:'');blEl.hidden=!bl}
+ const sc={up:'var(--ok)',wa:'var(--warn)',dn:'var(--red)','':'var(--ink-3)'};
+ list.innerHTML=L.map((x,i)=>`<li class="ir"><button type="button" class="irb" aria-expanded="false" aria-controls="irw${pre}${i}"><span class="irk">${T(x.k)}</span><span class="ira" style="color:${sc[x.st]}" aria-hidden="true">${x.a}</span><span class="irs">${T(x.s)}</span><span class="irc" aria-hidden="true"></span></button><div class="irw" id="irw${pre}${i}" hidden><b>על סמך מה:</b> ${T(x.w)}</div></li>`).join('');
+ list.onclick=ev=>{const b=ev.target.closest('.irb');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o};}
 function analysis(){
  const e=wEnd>lastDay()?lastDay():wEnd;$('#w-end').value=e;const W3=[win(e),win(addS(e,-7)),win(addS(e,-28)),win(addS(e,-56))];
  $('#w-title').innerHTML=T(`${WD[wd(W3[0].s)]} ${fmtD(W3[0].s)} עד ${WD[wd(e)]} ${fmtD(e)}`);
@@ -1126,10 +1128,16 @@ const stat=(v,l,d,cls)=>`<div class="card kpi"><div class="l">${T(l)}</div><div 
 function recovery(){
  const D=DAYS.slice(-42);const x=D.map(d=>d.date);const t=DAYS[DAYS.length-1];const ft=d=>WD[wd(d)]+' '+fmtD(d);const td=ymd(today),gd=d=>G[d]||{},gt=gd(td),gA=(k2,n,end)=>{const v=[...Array(n)].map((_,i)=>gd(addS(end||td,-i))[k2]).filter(v=>v!=null);return v.length?avg(v):null};
  const na=(id,now,av,base)=>{const el=$(id);if(!el)return;const ph=el.closest('.panel').querySelector('.ph');let b=ph.querySelector('.na');if(!b){b=document.createElement('div');b.className='na';ph.insertBefore(b,ph.children[1]||null)}b.innerHTML=`<span>${T('היום')} <b>${now==null?'-':esc(String(now))}</b></span><span>${T('ממוצע 7')} <b>${av==null?'-':esc(String(av))}</b></span>`+(base!=null?`<span>${T('בסיס')} <b>${esc(String(base))}</b></span>`:'')};
- $('#r-sub').innerHTML=T(C.recovery||'');
  const sl14=avg(DAYS.slice(-14).map(d=>d.sl));const lowN=DAYS.slice(-14).filter(d=>d.sl!=null&&d.sl<6).length;
  const hN=gt.hrv??t.hrv,slN=gt.sleepH??t.sl,sl7=gA('sleepH',7)??t.s7,rs=readyScore(td);
  $('#r-stats').innerHTML=[stat(rs?rs.score:'','מוכנות לאימון היום',rs?rs.todo:'',rs&&rs.score>=75?'up':rs&&rs.score<55?'dn':'wa'),stat(hN??'','HRV הלילה','ממוצע 7: '+r1(gt.hrv7??t.h7)+' · בסיס '+r1(t.bm),hN!=null&&t.bm!=null&&hN<t.bm-.5*(t.bs||0)?'wa':'up'),stat(slN!=null?hm(slN):'','שינה הלילה',(gt.rem!=null?'REM '+gt.rem+"' · עמוקה "+gt.deep+"' · ":'')+'ממוצע 7: '+(sl7!=null?hm(sl7):'-'),slN<6?'dn':slN<7?'wa':'up'),stat(t.rhr??'','דופק מנוחה היום','ממוצע 7: '+r1(t.r7)+' · בסיס '+r1(t.rb),t.rhr>=t.rb+5?'dn':t.rhr>=t.rb+3?'wa':'')].join('');
+ {const ar=v=>v>0?'▲':v<0?'▼':'=',L=[],lo=t.bm!=null?t.bm-.5*(t.bs||0):null,hi=t.bm!=null?t.bm+.5*(t.bs||0):null,n14=DAYS.slice(-14).filter(d=>d.sl!=null).length;
+  if(rs)L.push({id:'rdy',imp:6,k:'מוכנות',st:rs.score>=75?'up':rs.score<55?'dn':'wa',a:'',s:`${rs.score}. ${rs.todo}`,b:rs.score>=75?'מוכן לאימון':rs.score<55?'יום קל':'אימון מתון',act:rs.score<55?rs.todo:'',w:`ציון 0-100 מ-HRV, דופק מנוחה, שינה ו-Body Battery של הלילה מול הבסיס האישי.${rs.why&&rs.why.length?' הורד בגלל: '+rs.why.join(', '):' אין הורדות'}`});
+  if(t.h7!=null&&lo!=null){const st=t.h7>=lo?'up':t.h7>=lo-3?'wa':'dn';L.push({id:'hrv',imp:5,k:'HRV',st,a:ar(r1(t.h7-t.bm)),s:`ממוצע 7 ימים ${r1(t.h7)} מול בסיס ${r1(t.bm)}. `+(st==='up'?'בטווח':'מתחת לטווח'),b:st==='up'?'HRV בטווח':'HRV נמוך',act:st==='dn'?'להקל יום-יומיים':'',w:`ממוצע 7 ימים של HRV לילי מול הבסיס של 60 יום. טווח רגיל ${r1(lo)}-${r1(hi)} (פלוס מינוס חצי סטיית תקן). כלל: מתחת לטווח = סימן עייפות. הלילה: ${hN??'-'}`})}
+  if(t.r7!=null&&t.rb!=null){const dd=r1(t.r7-t.rb),st=dd<=3?'up':dd<5?'wa':'dn';L.push({id:'rhr',imp:4,k:'דופק מנוחה',st,a:ar(dd),s:`ממוצע 7 ימים ${r1(t.r7)} מול בסיס ${r1(t.rb)} (${dd>0?'+':''}${dd})`,b:st==='up'?'':'דופק מנוחה גבוה',act:st==='dn'?'להקל יום-יומיים':'',w:`ממוצע 7 ימים מול הבסיס של 60 יום. היום: ${t.rhr??'-'}. כלל: עד 3 מעל הבסיס תקין, 5 ומעלה יומיים = אזהרה`})}
+  if(sl7!=null){const st=sl7>=7?'up':sl7>=6.5?'wa':'dn';L.push({id:'sl',imp:4,k:'שינה',st,a:'',s:`ממוצע 7 ימים ${hm(sl7)}. `+(lowN?`${lowN} לילות מתחת ל-6 ב-14 יום`:'בלי לילות קצרים'),b:st==='up'?'':'שינה קצרה',act:st!=='up'?'ללכת לישון מוקדם יותר':'',w:`ממוצע 7 לילות (Garmin כשיש, אחרת Intervals), ו-${n14} לילות ב-14 יום. כלל: 7 שעות ומעלה טוב, 6.5-7 גבולי, פחות חלש. כמה לילות מתחת ל-6 = דגל אדום`})}
+  if(C.recovery)L.push({id:'coach',imp:0,k:'המאמן',st:'',a:'',s:String(C.recovery).split(/[.!?]\s/)[0],b:'',act:'',w:String(C.recovery)});
+  renderIns(L,$('#r-list'),$('#r-bl'),'r')}
  na('#c-hrv',hN,r1(gt.hrv7??t.h7),r1(t.bm));na('#c-rhr',t.rhr,r1(t.r7),r1(t.rb));na('#c-sleep',slN!=null?hm(slN)+(gt.rem!=null?' (REM '+gt.rem+"', עמוקה "+gt.deep+"')":''):null,sl7!=null?hm(sl7)+(gA('rem',7)!=null?' (REM '+Math.round(gA('rem',7))+"', עמוקה "+Math.round(gA('deep',7))+"')":''):null);
  chart($('#c-hrv'),{x,fx:fmtD,ft,sync:'rec',series:[{type:'band',v:D.map(d=>d.bm!=null&&d.bs?d.bm+.5*d.bs:null),lo:D.map(d=>d.bm!=null&&d.bs?d.bm-.5*d.bs:null),c:'var(--ink)',o:.1},{type:'dot',v:D.map(d=>d.hrv),c:'var(--ink-3)',r:2.5,name:'HRV'},{type:'line',v:D.map(d=>d.h7),c:'var(--ok)',w:2.6,name:'ממוצע 7'},seg14(D.map(d=>d.hrv))].filter(Boolean)});
  chart($('#c-rhr'),{x,fx:fmtD,ft,sync:'rec',series:[{type:'dot',v:D.map(d=>d.rhr),c:'var(--ink-3)',r:2.5,name:'דופק מנוחה'},{type:'line',v:D.map(d=>d.r7),c:'var(--red)',w:2.4,name:'ממוצע 7'},seg14(D.map(d=>d.rhr),null,'var(--warn)')].filter(Boolean)});
@@ -1172,7 +1180,7 @@ function renderChat(){const m=$('#msgs');const stick=nearEnd();const all=CHAT.fi
  const top=old?`<button class="older" id="older" type="button">${SHOWOLD?'להסתיר שיחות קודמות':T('שיחות קודמות ('+old+')')}</button>`:'';
  if(!list.length){m.innerHTML=top+helloHTML()+noteHTML();return}
  m.innerHTML=top+(SHOWOLD?'':helloHTML())+list.map(c=>c.role==='user'?`<div class="m u" dir="auto">${esc(c.text)}</div>`:`<div class="m a">${aHTML(c.text,c.typing)}</div>`).join('')+noteHTML();m.querySelectorAll('.md').forEach(bidi);if(stick||busy)m.scrollTop=m.scrollHeight;$('#jump').classList.toggle('on',!nearEnd())}
-function renderQs(){const qs=C.questions||[];$('#qs').innerHTML=qs.length?qs.map(q=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="margin-bottom:6px">${esc(q.q)}</div><textarea data-q="${esc(q.id)}" aria-label="תשובה">${esc(ANS[q.id]||'')}</textarea><button class="btn ghost" data-save="${esc(q.id)}" style="margin-top:6px">שמירת תשובה</button></div>`).join(''):'<div class="empty">אין לי שאלות פתוחות כרגע.</div>'}
+function renderQs(){const qs=C.questions||[];const qc=$('#qs-card');if(qc)qc.hidden=!qs.length;$('#qs').innerHTML=qs.length?qs.map(q=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="margin-bottom:6px">${esc(q.q)}</div><textarea data-q="${esc(q.id)}" aria-label="תשובה">${esc(ANS[q.id]||'')}</textarea><button class="btn ghost" data-save="${esc(q.id)}" style="margin-top:6px">שמירת תשובה</button></div>`).join(''):'<div class="empty">אין לי שאלות פתוחות כרגע.</div>'}
 async function sub(path,set,order){if(!db)return;try{let q=db.collection(path);if(order)q=q.orderBy(order);q.onSnapshot(sn=>{set(sn.docs.map(d=>({id:d.id,...d.data()})))})}catch(e){}}
 
 const PROTO=`אתה המאמן האישי של יונתן לקראת Challenge ISRAMAN 113 (29.1.2027, אילת: 1.9 שחייה, 90 אופניים עם עליית נטפים 10 ק"מ 650 מ' עד 13%, 21.1 ריצה). עונה בעברית, קצר וברור, בלי תווים שאינם במקלדת (מקף רגיל). כללי עבודה: מצטטים מספרים מהנתונים כמו שהם ולא ממציאים; מגמה לפני נקודה; משווים אימון רק לאימון מאותו סוג ובתנאים דומים (חום, בית מול חוץ); גוף מעל גרף. עומס: ramp בטוח 4-8 נקודות CTL בשבוע; TSB בבנייה -10 עד -30; ACWR עד 1.3 תקין, 1.3-1.5 זהירות, מעל 1.5 סיכון. התאוששות: HRV ממוצע 7 ימים מול בסיס 60 יום; דופק מנוחה גבוה ב-5 יומיים = אזהרה; שני דגלים יחד = יום או יומיים קלים. חום מעלה דופק ומוריד הספק; לא משווים יעילות בין יום חם לקר. 80% זמן קל. ליום המרוץ: IF אופניים 0.75-0.85, ריצה 73-88% מקצב הסף, שחייה CSS+2-6 שנ' ל-100. תזונה: באימון מעל 90 דק' מתרגלים פחמימות כמו במרוץ (60-90 גרם לשעה כנקודת פתיחה, עולים בהדרגה אם הבטן סובלת), נתרן ונוזלים לפי הזעה; מגנזיום וקריאטין כתוספים (קריאטין מעלה מעט משקל מים). היסטוריה: פציעת אכילס קלה אחרי Brick ב-17.10, לשאול על האכילס בכל שאלה על ריצה. יש לו מאמן אנושי, טל, ושחייה עם טל: ההמלצות שלך משלימות את טל ולא מחליפות. סדר ניתוח קבוע: (1) מצב התאוששות היום (HRV 7 ימים מול הטווח, דופק מנוחה, שינה), (2) עומס (CTL, ATL, צורה Form, ramp, ACWR), (3) השוואת 7 הימים האחרונים לאותם 7 ימים שבוע, 4 ו-8 שבועות קודם (השבוע שלו קבוע, לכן לא משווים לפי שבוע בלוח השנה), (4) אימונים בודדים מול אותו סוג באותו יום בשבוע, (5) המלצה אחת או שתיים קונקרטיות. ניתוח אימון בודד: קצב או הספק מול דופק, decoupling (מתחת ל-5% טוב, מעל 10% קשה מדי או חם), IF, טמפרטורה מורגשת, בית מול חוץ. כאב בצד הבטן בקצבים מהירים: עדיין רק מתעדים (קצב, דקה, צד, מה אכל ומתי, נשימה); נשימה עמוקה ונשיפה ארוכה, להאט עד שעובר. דגלים אדומים: כאב באכילס בבוקר או בעלייה, כאב חד, דופק מנוחה גבוה עם HRV נמוך כמה ימים, שינה מתחת ל-6 שעות כמה לילות ברצף. מחנה אילת 24-26.12: חמישי שחייה וריצה, שישי רכיבה ושחייה, שבת רכיבה ו-Brick כסימולציה של המרוץ. כוח: שלישי פול באדי שעה, שישי רגליים שעה אחרי הריצה, לא נרשמים בשעון. יש לך כלי get_laps שמחזיר את ההקפות והאינטרוולים של כל אימון לפי תאריך (מ-1.9 ואילך): השתמש בו לניתוח חזרה אחרי חזרה, למשל עקביות קצב באינטרוולים, דופק בחזרות האחרונות וסחיפה בריצות ארוכות. אם חסר לך מידע, שאל שאלה אחת. אל תתן עצה רפואית: כאב חד או מתמשך = רופא.`;
@@ -1185,7 +1193,8 @@ let lastQ='';
 async function ask(text){text=String(text||'').trim();if(busy||!text)return;NOTE=null;lastQ=text;
  const sample=await claude.use('sample').catch(()=>null);if(!sample){NOTE={t:'השיחה עם המאמן עובדת רק כשהעמוד פתוח ב-claude.ai בחשבון שלך'};renderChat();return}
  busy=true;$('#send').disabled=true;const um={role:'user',text,ts:Date.now()};CHAT.push(um);
- const hist=CHAT.filter(c=>c.text&&!c.typing&&(c.ts||0)>=dayStart()).slice(-12).map(c=>({role:c.role,content:c.text}));hist[hist.length-1]={role:'user',content:PROTO+'\n\nחשוב: ענה רק לפי הנתונים למטה ולפי מה שהכלים מחזירים. אם נתון לא קיים שם, כתוב במפורש שאין לך אותו ואל תשער מספרים.\n\nהנתונים העדכניים:\n'+context()+'\n\nהשאלה של יונתן:\n'+text};
+ const hist=CHAT.filter(c=>c.text&&!c.typing&&(c.ts||0)>=dayStart()).slice(-12).map(c=>({role:c.role,content:c.text}));const mem=(()=>{let o='',n=0;const old=CHAT.filter(c=>c.text&&!c.typing&&(c.ts||0)<dayStart());for(let k=old.length-1;k>=0&&n<9000;k--){const c=old[k],d=new Date(c.ts),l=`[${d.getDate()}.${d.getMonth()+1}] ${c.role==='user'?'יונתן':'המאמן'}: ${String(c.text).replace(/\s+/g,' ').slice(0,c.role==='user'?400:500)}\n`;o=l+o;n+=l.length}return o})();
+ hist[hist.length-1]={role:'user',content:PROTO+(mem?'\n\nזיכרון: מה שיונתן ואתה כתבתם בימים קודמים (מקוצר, הישן למעלה). להשתמש בזה כרקע ולא לחזור עליו:\n'+mem:'')+'\n\nחשוב: ענה רק לפי הנתונים למטה ולפי מה שהכלים מחזירים. אם נתון לא קיים שם, כתוב במפורש שאין לך אותו ואל תשער מספרים.\n\nהנתונים העדכניים:\n'+context()+'\n\nהשאלה של יונתן:\n'+text};
  const am={role:'assistant',text:'',typing:true,ts:um.ts+1};CHAT.push(am);renderChat();$('#msgs').scrollTop=1e9;const box=$('#msgs').querySelector('.m.a:last-of-type');let rq=0;
  try{const r=await sample(hist,{tools:safeTools(),cache:false,modelTier:'default',onText:({text:t})=>{am.text=t;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const st=nearEnd();if(box&&box.isConnected){box.innerHTML=aHTML(am.text,true);box.querySelectorAll('.md').forEach(bidi)}if(st)$('#msgs').scrollTop=1e9;$('#jump').classList.toggle('on',!nearEnd())})}});
   if(rq)cancelAnimationFrame(rq);const out=String((r&&r.text)||am.text||'').trim();if(!out)throw{code:'empty'};am.text=out;am.typing=false;renderChat();
@@ -1199,12 +1208,6 @@ $('#msgs').addEventListener('scroll',()=>$('#jump').classList.toggle('on',!nearE
 $('#jump').onclick=()=>{const m=$('#msgs');m.scrollTop=m.scrollHeight};
 $('#f-chat').addEventListener('submit',e=>{e.preventDefault();const t=$('#q').value;$('#q').value='';$('#q').style.height='40px';ask(t)});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#f-chat').requestSubmit()}});
-const QUICK=['איזה אימון יהיה הכי קשה השבוע, ולמה?','כמה פחמימות לקחת ברכיבה של 3 שעות?','איך ההתאוששות שלי השבוע?','מה הכי חשוב לעבוד עליו עד המחנה?'];
-const QR=['האכילס תקין','כאב קל באכילס','מרגיש עייף','ישנתי בעצם ','מה האימון היום?'];
-$('#qr').innerHTML=QR.map(q=>`<button type="button">${esc(q.trim())}</button>`).join('');
-$('#qr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=QR[[...b.parentNode.children].indexOf(b)];if(t.endsWith(' ')){const q=$('#q');q.value=t;q.focus();q.dispatchEvent(new Event('input'))}else ask(t)});
-$('#msgs').addEventListener('click',e=>{if(e.target.closest('#older')){SHOWOLD=!SHOWOLD;renderChat();if(SHOWOLD)$('#msgs').scrollTop=0}});
-$('#quick').innerHTML=QUICK.map(q=>`<button class="chip" type="button">${esc(q)}</button>`).join('');$('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
 $('#qs').addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b||!db)return;const id=b.dataset.save;const v=$(`textarea[data-q="${CSS.escape(id)}"]`).value;try{await db.collection('answers').doc(id).set({a:v,ts:Date.now()});b.textContent='נשמר'}catch(err){b.textContent='השמירה נכשלה'}});
 $('#f-fuel').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;const f={d:$('#ff-d').value,s:$('#ff-s').value,c:$('#ff-c').value,w:$('#ff-w').value,n:$('#ff-n').value,ts:Date.now()};try{await db.collection('fuel').doc('f'+f.ts).set(f);e.target.reset()}catch(err){}});
 $('#f-st').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;const f={d:$('#fs-d').value,p:$('#fs-p').value,m:$('#fs-m').value,e:$('#fs-e').value,n:$('#fs-n').value,ts:Date.now()};try{await db.collection('stitch').doc('s'+f.ts).set(f);e.target.reset()}catch(err){}});
@@ -1263,7 +1266,7 @@ $('#exp').onclick=async ev=>{if(ev&&ev.shiftKey&&!VIEW&&db){const dl=await claud
 /* ---------- load ---------- */
 const VIEW=true;if(VIEW)document.documentElement.classList.add('viewer');
 /* the shared site has no Claude behind it: the chat lives in the claude.ai app, so link there instead of a dead input (after VIEW exists) */
-if(VIEW){$('#qr').hidden=true;$('#f-chat').outerHTML='<a class="btn" href="https://claude.ai/artifact/Br6FeyGiAhRBL2fEaqew2d" target="_blank" rel="noopener" style="margin:8px 12px 10px;text-align:center;display:block">לכתוב למאמן ב-Claude</a>'}
+if(VIEW){$('#f-chat').outerHTML='<a class="btn" href="https://claude.ai/artifact/Br6FeyGiAhRBL2fEaqew2d" target="_blank" rel="noopener" style="margin:8px 12px 10px;text-align:center;display:block">לכתוב למאמן ב-Claude</a>'}
 const mkDb=S=>{const snap=p=>({docs:(S.cols[p]||[]).map(x=>({id:x.id,data:()=>x.data}))});const doc=p=>({get:async()=>{const d=S.docs[p];return{exists:!!d,id:p.split('/').pop(),data:()=>d}},set:async()=>{},update:async()=>{},delete:async()=>{},onSnapshot(cb){cb({data:()=>S.docs[p]});return()=>{}}});
  const col=p=>({get:async()=>snap(p),orderBy(){return this},where(){return this},limit(){return this},onSnapshot(cb){cb(snap(p));return()=>{}},doc:id=>doc(p+'/'+id)});return{doc,collection:col}};
 /* in the Mac app: write a full snapshot of the data for the shared read-only copy (viewer/) */
