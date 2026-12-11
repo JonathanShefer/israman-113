@@ -167,7 +167,7 @@ details.how bdi,.kx bdi{padding-inline:1px;white-space:nowrap}
 .cells i.x{background:var(--red);box-shadow:0 0 0 1.5px var(--graphite),0 0 0 3px var(--red)}
 .cells i.t{box-shadow:0 0 0 1.5px var(--cyan)}
 .cells i.f{background:transparent;box-shadow:inset 0 0 0 1px rgba(243,245,249,.06)}
-.cells i:hover{outline:1.5px solid var(--ink);outline-offset:1px}
+@media (hover:hover) and (pointer:fine){.cells i:hover{outline:1.5px solid var(--ink);outline-offset:1px}}
 #cal-h{min-height:20px}
 
 /* tables */
@@ -329,6 +329,22 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;z-index:50;padding:10px 16px;border-radius:999px;background:rgba(22,25,31,.92);box-shadow:inset 0 0 0 1px var(--edge);font-size:13.5px;transition:all .35s var(--ease-out)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* analysis insight rows + phone toggles */
+.bl{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(243,245,249,.05);box-shadow:inset 0 0 0 1px var(--edge);font-size:14px;font-weight:600;line-height:1.55;color:var(--ink)}
+.bl.up{background:rgba(74,222,128,.08);box-shadow:inset 0 0 0 1px rgba(74,222,128,.25)}
+.bl.wa{background:rgba(250,204,21,.07);box-shadow:inset 0 0 0 1px rgba(250,204,21,.25)}
+.bl.dn{background:rgba(248,113,113,.08);box-shadow:inset 0 0 0 1px rgba(248,113,113,.25)}
+.ins{gap:0}.ins .ir{margin:0;padding:0;line-height:1.5;border-bottom:1px solid var(--line)}.ins .ir::before{display:none}.ins .ir:last-child{border-bottom:0}
+.irb{all:unset;box-sizing:border-box;display:grid;grid-template-columns:92px 12px minmax(0,1fr) 14px;gap:8px;align-items:baseline;width:100%;min-height:40px;padding:9px 4px;cursor:pointer;font-size:13.5px;line-height:1.5;border-radius:8px;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:background .12s var(--ease-out)}
+.irb:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.irb:active{background:rgba(243,245,249,.06)}
+@media (hover:hover) and (pointer:fine){.irb:hover{background:rgba(243,245,249,.04)}}
+.irk{font-size:12.5px;color:var(--ink-3)}.ira{font-size:10.5px;text-align:center}.irs{color:var(--ink);font-variant-numeric:tabular-nums}
+.irc::before{content:"+";font:600 14px/1 var(--display);color:var(--cyan)}.irb[aria-expanded=true] .irc::before{content:"\2212"}
+.irw{padding:0 4px 10px;padding-inline-start:116px;font-size:12.5px;line-height:1.75;color:var(--ink-2)}.irw b{color:var(--ink);font-weight:600}
+.irh{margin-top:4px;color:var(--ink-3);font-size:12px}
+.concl{margin-top:4px;font-size:13px;line-height:1.5;color:var(--ink)}
+.mtog,.show-sm{display:none}
 @media (max-width:1080px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g21{grid-template-columns:minmax(0,1fr)}.sess{grid-template-columns:minmax(0,1fr)}.sess .facets{position:static}.sess.closed .facets{display:none}}
 @media (max-width:760px){#v-coach .head{padding:calc(var(--bar) + 8px) 0 6px}#v-coach .head p{display:none}#v-coach .head h1{font-size:24px}
  #v-coach .chatbox{margin:0 calc(-1 * var(--gutter));border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;height:calc(100dvh - var(--bar) - 112px - env(safe-area-inset-bottom,0px));min-height:0;max-height:none}
@@ -351,7 +367,24 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
  .chatbox{height:calc(100svh - 250px);min-height:420px}
  .wsum{margin-inline-start:0}.wsum::before{display:none}
  .cvh{display:none}.cvw{grid-template-columns:minmax(0,1fr);gap:4px;margin-bottom:14px}.cday{min-height:0}.cday.e{display:none}.cday .dn::before{content:attr(data-w);color:var(--ink-2);margin-inline-end:6px}
- .hide-sm{display:none}}
+ .hide-sm{display:none}
+ /* phone compact (home + analysis) */
+ .show-sm{display:inline}
+ .grid{gap:10px}#kpis2{margin-top:10px!important}
+ .card,.panel{padding:14px}.panel{margin-top:12px}.ph{margin-bottom:8px;gap:8px 12px}
+ h2{font-size:16.5px}.head{padding:calc(var(--bar) + 14px) 0 10px;gap:4px}.head h1{font-size:28px}.head p{font-size:13px}
+ .kpi{padding:12px 12px 8px}.kpi .v{font-size:26px}.kpi .spark{height:22px;overflow:hidden}
+ .fig{height:170px}.fig.sm{height:150px}.fig.xs{height:105px}#v-analysis .head p{display:none}
+ .mtog{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:40px;margin-top:10px;border:0;border-radius:12px;background:rgba(243,245,249,.06);box-shadow:inset 0 0 0 1px var(--edge);color:var(--ink-2);font:inherit;font-size:13px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:background .12s var(--ease-out)}
+ .mtog::before{content:"+";font:600 14px/1 var(--display);color:var(--cyan)}.mtog[aria-expanded=true]::before{content:"\2212"}
+ .mtog:active{background:rgba(229,32,46,.14)}
+ .pcol:not(.popen){display:none!important}
+ .cal{max-width:250px}.streak .v{font-size:38px}
+ .irb{grid-template-columns:66px 10px minmax(0,1fr) 12px;gap:6px;padding:8px 2px;font-size:13px}.irk{font-size:12px}
+ .irw{padding-inline-start:2px}
+ .bl{font-size:13.5px;padding:9px 11px}
+ details.how{margin-top:4px}details.how summary{min-height:40px}details.how+details.how{margin-top:0}.lg{gap:4px 12px;font-size:12px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -386,16 +419,18 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
  </div>
  <div class="wrap">
   <div class="grid g4 kpis" id="kpis"></div>
-  <div class="grid g4" id="kpis2" style="margin-top:14px"></div>
+  <button class="mtog" type="button" data-for="kpis2" aria-expanded="false" aria-controls="kpis2">עוד 4 מדדים</button>
+  <div class="grid g4 pcol" id="kpis2" style="margin-top:14px"></div>
   <div class="grid g21" style="margin-top:16px">
    <div class="card">
     <div class="ph"><div><h2>7 הימים האחרונים מול אותם ימים קודם</h2><p class="small" id="roll-sub"></p></div>
      <div class="lg"><span><i style="background:var(--cyan)"></i>עכשיו</span><span><i style="background:var(--ink-2)"></i>שבוע לפני</span><span><i style="background:#f0a04b"></i>4 שבועות לפני</span><span><i style="background:#8b7cf6"></i>8 שבועות לפני</span></div></div>
     <div class="fig sm" id="c-roll"></div>
-    <div class="cmp" id="roll-cmp"></div>
+    <button class="mtog" type="button" data-for="roll-cmp" aria-expanded="false" aria-controls="roll-cmp">טבלה לפי ענף</button>
+    <div class="cmp pcol" id="roll-cmp"></div>
    </div>
    <div class="card">
-    <div class="ph"><div><h2>עקביות</h2><p class="small">כל יום בשנה. ירוק: היה אימון. כתום: יום מנוחה מתוכנן.</p></div></div>
+    <div class="ph"><div><h2>עקביות</h2><p class="small"><span class="hide-sm">כל יום בשנה.</span><span class="show-sm">3 החודשים האחרונים.</span> ירוק: היה אימון. כתום: יום מנוחה מתוכנן.</p></div></div>
     <div class="cons">
      <div class="streak"><span class="v num" id="streak">--</span><span class="small" id="streak-l">ימים ברצף בלי לפספס אימון</span></div>
      <div class="small" id="cons-n"></div>
@@ -405,13 +440,13 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
     <p class="small" id="cal-h" style="margin-top:6px"></p>
    </div>
   </div>
-  <div class="card" style="margin-top:14px"><div class="ph"><div><h2>מדדים נוספים</h2><p class="small">עכשיו מול הממוצע. החצים: שיפור בירוק, ירידה באדום.</p></div></div><div class="scroll"><table class="mtab" id="more-tab"></table></div></div>
+  <div class="card" style="margin-top:14px"><div class="ph"><div><h2>מדדים נוספים</h2><p class="small">עכשיו מול הממוצע. החצים: שיפור בירוק, ירידה באדום.</p></div></div><button class="mtog" type="button" data-for="more-wrap" aria-expanded="false" aria-controls="more-wrap">הצג את הטבלה</button><div class="scroll pcol" id="more-wrap"><table class="mtab" id="more-tab"></table></div></div>
  </div>
 </section>
 
 <section class="view" id="v-analysis"><div class="wrap">
  <div class="head"><h1>ניתוח</h1><p>המגמות והמשמעות שלהן. הגרפים לפי התקופה שבחרת למעלה, הריצות החריגות מ-4 החודשים האחרונים.</p></div>
- <div class="card" id="a-ins" style="margin-bottom:16px"><h2>מה המגמות אומרות</h2><ul class="clean ins" id="a-list"></ul></div>
+ <div class="card" id="a-ins" style="margin-bottom:16px"><h2>מה המגמות אומרות</h2><p class="bl" id="a-bl" hidden></p><ul class="clean ins" id="a-list"></ul><p class="small irh">לחיצה על שורה מראה על סמך מה.</p></div>
  <div class="panel">
   <div class="ph"><div><h2 id="w-title">חלון 7 ימים</h2><p class="small" id="w-sub"></p></div>
    <div class="wnav"><button class="ib" id="w-prev" type="button">7 ימים אחורה</button><input type="date" id="w-end" aria-label="היום האחרון בחלון"><button class="ib" id="w-next" type="button">7 ימים קדימה</button></div></div>
@@ -422,7 +457,7 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
   </div>
  </div>
  <div class="panel">
-  <div class="ph"><div><h2>כושר, עייפות וצורה (Form)</h2><p class="small">מעבר עכבר על גרף אחד מסמן את אותו יום בשלושת הגרפים.</p></div>
+  <div class="ph"><div><h2>כושר, עייפות וצורה (Form)</h2><p class="concl" id="k-pmc" hidden></p></div>
    <div class="lg"><span><i style="background:var(--cyan)"></i>כושר (CTL)</span><span><i style="background:var(--titanium)"></i>עייפות (ATL)</span><span><i style="background:var(--ink-3);height:8px;opacity:.5"></i>צורה - Form (TSB)</span></div></div>
   <div class="fig" id="c-pmc"></div>
   <div class="ph" style="margin-top:14px"><div><h3>עומס יומי לפי ענף. הקו המקווקו: ממוצע 14 הימים האחרונים</h3></div><div class="lg"><span><i class="dot" style="background:var(--swim)"></i>שחייה</span><span><i class="dot" style="background:var(--bike)"></i>אופניים</span><span><i class="dot" style="background:var(--run)"></i>ריצה</span><span><i class="dot" style="background:var(--str)"></i>כוח</span></div></div>
@@ -430,25 +465,26 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
   <div class="ph" style="margin-top:14px"><div><h3>HRV, ממוצע 7 ימים מול הטווח הרגיל</h3></div><div class="lg"><span><i style="background:var(--ok)"></i>ממוצע 7</span><span><i class="dash" style="color:#fff"></i>ממוצע 14 יום</span></div></div>
   <div class="fig xs" id="c-hrv7"></div>
   <details class="how"><summary>מה זה אומר</summary><p>HRV הוא השונות בין פעימות הלב בשינה. גבוה ביחס לעצמך = מערכת עצבים רגועה ומוכנה לעומס. הרצועה האפורה היא הטווח הרגיל שלך (בסיס 60 יום, פלוס מינוס חצי סטיית תקן). כמה ימים מתחת לרצועה, ובמיוחד יחד עם דופק מנוחה גבוה, הם סימן לקחת יום או יומיים קלים.</p></details>
-  <details class="how"><summary>מה זה אומר</summary><p><b>כושר - Fitness (CTL):</b> ממוצע משוקלל של העומס היומי (TSS) ב-42 הימים האחרונים, כשהימים האחרונים שוקלים יותר. מראה כמה עבודה הגוף התרגל לסחוב. <br><b>עייפות - Fatigue (ATL):</b> אותו חישוב על 7 ימים. עולה מהר אחרי שבוע עמוס ויורד מהר במנוחה. <br><b>צורה - Form (TSB):</b> הכושר של אתמול פחות העייפות של אתמול. שלילי = עייף מעבודה, חיובי = רענן. בבנייה -10 עד -30, ביום המרוץ +5 עד +15. מתחת ל -30 לאורך זמן מעלה סיכון לפציעה.</p></details>
+  <details class="how"><summary>מה זה אומר</summary><p>מעבר עכבר (או נגיעה) על גרף אחד מסמן את אותו יום בשלושת הגרפים.<br><b>כושר - Fitness (CTL):</b> ממוצע משוקלל של העומס היומי (TSS) ב-42 הימים האחרונים, כשהימים האחרונים שוקלים יותר. מראה כמה עבודה הגוף התרגל לסחוב. <br><b>עייפות - Fatigue (ATL):</b> אותו חישוב על 7 ימים. עולה מהר אחרי שבוע עמוס ויורד מהר במנוחה. <br><b>צורה - Form (TSB):</b> הכושר של אתמול פחות העייפות של אתמול. שלילי = עייף מעבודה, חיובי = רענן. בבנייה -10 עד -30, ביום המרוץ +5 עד +15. מתחת ל -30 לאורך זמן מעלה סיכון לפציעה.</p></details>
  </div>
  <div class="grid g2" style="margin-top:16px">
-  <div class="card"><div class="ph"><div><h2>נפח לפי חלונות של 7 ימים</h2><p class="small">שעות לכל ענף. הכוח כולל את אימוני שלישי ושישי שלא נרשמים.</p></div></div>
+  <div class="card"><div class="ph"><div><h2>נפח לפי חלונות של 7 ימים</h2><p class="concl" id="k-vol" hidden></p></div></div>
    <div class="fig sm" id="c-vol"></div>
-   <div class="lg" style="margin-top:8px"><span><i class="dot" style="background:var(--swim)"></i>שחייה</span><span><i class="dot" style="background:var(--bike)"></i>אופניים</span><span><i class="dot" style="background:var(--run)"></i>ריצה</span><span><i class="dot" style="background:var(--str)"></i>כוח</span></div></div>
-  <div class="card"><div class="ph"><div><h2>חלוקת עצימות</h2><p class="small">אחוז הזמן הקל (אזורים 1-2) בכל חלון. הקו: יעד 80%.</p></div></div>
+   <div class="lg" style="margin-top:8px"><span><i class="dot" style="background:var(--swim)"></i>שחייה</span><span><i class="dot" style="background:var(--bike)"></i>אופניים</span><span><i class="dot" style="background:var(--run)"></i>ריצה</span><span><i class="dot" style="background:var(--str)"></i>כוח</span></div>
+   <details class="how"><summary>מה זה אומר</summary><p>שעות האימון לכל ענף בכל חלון של 7 ימים. הכוח כולל את אימוני שלישי ושישי שלא נרשמים. השורה למעלה משווה את 4 השבועות האחרונים ל-4 שלפני.</p></details></div>
+  <div class="card"><div class="ph"><div><h2>חלוקת עצימות</h2><p class="concl" id="k-zone" hidden></p></div></div>
    <div class="fig sm" id="c-zone"></div>
    <div class="lg" style="margin-top:8px"><span><i class="dot" style="background:var(--cyan-dim)"></i>קל</span><span><i class="dot" style="background:var(--cyan)"></i>בינוני-קשה</span></div>
-   <details class="how"><summary>מה זה אומר</summary><p>אחוז הזמן באזורי דופק 1-2 מכל זמן האימון בכל חלון של 7 ימים. בספורט סיבולת היעד הוא בערך 80% קל ו-20% עצים. מתחת ל-75% לאורך זמן בדרך כלל אומר שהאימונים הקלים יוצאים קשים מדי.</p></details></div>
+   <details class="how"><summary>מה זה אומר</summary><p>הקו: יעד 80%. אחוז הזמן באזורי דופק 1-2 מכל זמן האימון בכל חלון של 7 ימים. בספורט סיבולת היעד הוא בערך 80% קל ו-20% עצים. מתחת ל-75% לאורך זמן בדרך כלל אומר שהאימונים הקלים יוצאים קשים מדי.</p></details></div>
  </div>
  <div class="grid g2" style="margin-top:16px">
-  <div class="card"><div class="ph"><div><h2>ריצה: קצב מול דופק (4 חודשים)</h2><p class="small">ריצות קלות וארוכות. ימינה ולמעלה = מהיר יותר באותו דופק. בהיר = חדש.</p></div><div class="lg"><span><i class="dot" style="background:var(--ok)"></i>חריג לטובה</span><span><i class="dot" style="background:var(--red)"></i>חריג לרעה</span></div></div>
+  <div class="card"><div class="ph"><div><h2>ריצה: קצב מול דופק (4 חודשים)</h2><p class="concl" id="k-pace" hidden></p></div><div class="lg"><span><i class="dot" style="background:var(--ok)"></i>חריג לטובה</span><span><i class="dot" style="background:var(--red)"></i>חריג לרעה</span></div></div>
    <div class="fig sm" id="c-pace"></div>
-   <details class="how"><summary>מה זה אומר</summary><p>כל נקודה היא ריצה קלה או ארוכה. ימינה = דופק נמוך יותר, למעלה = קצב מהיר יותר. ירוק: שתי הריצות שהיו הכי מהירות ביחס לדופק שלהן. אדום: שתי האיטיות ביותר ביחס לדופק, לרוב בגלל חום, עייפות או שינה קצרה.</p></details></div>
-  <div class="card"><div class="ph"><div><h2>יעילות לאורך זמן</h2><p class="small">ריצה: מהירות לכל פעימה. אופניים: הספק מנורמל לכל פעימה. קו: ממוצע של 6 אחרונים.</p></div>
+   <details class="how"><summary>מה זה אומר</summary><p>כל נקודה היא ריצה קלה או ארוכה, בהירה יותר = חדשה יותר. ימינה = דופק נמוך יותר, למעלה = קצב מהיר יותר. ירוק: שתי הריצות שהיו הכי מהירות ביחס לדופק שלהן. אדום: שתי האיטיות ביותר ביחס לדופק, לרוב בגלל חום, עייפות או שינה קצרה.</p></details></div>
+  <div class="card"><div class="ph"><div><h2>יעילות לאורך זמן</h2><p class="concl" id="k-ef" hidden></p></div>
    <div class="chips" id="ef-sw"><button class="on" data-s="R" type="button"><i style="background:var(--run)"></i>ריצה</button><button data-s="B" type="button"><i style="background:var(--bike)"></i>אופניים</button></div></div>
    <div class="fig sm" id="c-ef"></div>
-   <details class="how"><summary>מה זה אומר</summary><p>יעילות (EF) היא כמה מהירות או הספק אתה מוציא על כל פעימת לב. בריצה: מטר לדקה חלקי דופק. באופניים: הספק מנורמל חלקי דופק. קו שעולה = יותר מהירות באותו דופק, כלומר הבסיס האירובי משתפר. בימים חמים היעילות יורדת, אז משווים בתנאים דומים.</p></details></div>
+   <details class="how"><summary>מה זה אומר</summary><p>יעילות (EF) היא כמה מהירות או הספק אתה מוציא על כל פעימת לב. בריצה: מטר לדקה חלקי דופק. באופניים: הספק מנורמל חלקי דופק. הקו הוא ממוצע של 6 האימונים האחרונים. קו שעולה = יותר מהירות באותו דופק, כלומר הבסיס האירובי משתפר. בימים חמים היעילות יורדת, אז משווים בתנאים דומים.</p></details></div>
  </div>
 </div></section>
 
@@ -540,6 +576,7 @@ const r1=x=>x==null||isNaN(x)?'':Math.round(x*10)/10;
 const sgn=(x,f)=>x==null||isNaN(x)?'':(x>0?'+':x<0?'−':'')+(f?f(Math.abs(x)):r1(Math.abs(x)));
 const avg=a=>{a=a.filter(v=>v!=null&&!isNaN(v));return a.length?a.reduce((s,v)=>s+v,0)/a.length:null};
 const sum=a=>a.reduce((s,v)=>s+(v||0),0);
+const PHONE=()=>matchMedia('(max-width:760px)').matches;
 const sd=a=>{a=a.filter(v=>v!=null);const m=avg(a);return a.length>1?Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1)):null};
 const CAT={easy:'ריצה קלה',long:'ריצה ארוכה',long_fast:'ארוכה מהירה',recovery:'התאוששות',tempo:'טמפו',intervals:'אינטרוולים',race:'מבחן/תחרות',grey:'מתונה-קשה',brick:'Brick',endur:'סיבולת',long_ride:'רכיבה ארוכה',long_int:'ארוכה בעצימות',ss:'Sweet spot',thr:'סף',vo2:'VO2',ftp:'מבחן FTP',sim:'סימולציית נטפים',swim_easy:'שחייה קלה',swim_int:'שחייה עם עצימות',swim_long:'שחייה ארוכה',strength:'כוח'};
 const SP={S:'שחייה',B:'אופניים',R:'ריצה',W:'כוח'},SPC={S:'var(--swim)',B:'var(--bike)',R:'var(--run)',W:'var(--str)'},SPS=['S','B','R','W'];
@@ -604,7 +641,7 @@ function chart(el,o){
   let g='';for(let t=Math.ceil(e0/st)*st;t<=e1+1e-9;t+=st){const y=ys(t);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${Math.abs(t)<1e-9&&lo<0?'rgba(243,245,249,.25)':'var(--line)'}"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--ink-3)" font-family="Barlow Condensed,Heebo,sans-serif">${esc(o.fmt?o.fmt(+t.toFixed(6)):(+t.toFixed(Math.min(dec,2))))}</text>`}
   (o.bands||[]).forEach(b=>{const y1=ys(Math.min(b.to,e1)),y2=ys(Math.max(b.from,e0));const a=Math.min(y1,y2),c=Math.max(y1,y2);if(c>a)g+=`<rect x="${pl}" width="${iw}" y="${a}" height="${c-a}" fill="${b.c}" opacity="${b.o||.1}"/>`});
   (o.hlines||[]).forEach(h=>{const y=ys(h.v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${h.c}" stroke-dasharray="4 4" opacity=".8"/>`+(h.t?`<text x="${W-pr-4}" y="${y-5}" text-anchor="end" font-size="10.5" fill="var(--ink-2)">${esc(h.t)}</text>`:'')});
-  const every=Math.max(1,Math.ceil(n/(sm?5:o.xn||9)));o.x.forEach((x,i)=>{if(i%every===0||(o.xlast&&i===n-1))g+=`<text x="${xs(i)}" y="${H-7}" text-anchor="middle" font-size="11" fill="var(--ink-3)" font-family="Barlow Condensed,Heebo,sans-serif">${esc(o.fx?o.fx(x,i):x)}</text>`});
+  const every=Math.max(1,Math.ceil(n/(W<420?4:sm?5:o.xn||9)));o.x.forEach((x,i)=>{if(i%every===0||(o.xlast&&i===n-1))g+=`<text x="${xs(i)}" y="${H-7}" text-anchor="middle" font-size="11" fill="var(--ink-3)" font-family="Barlow Condensed,Heebo,sans-serif">${esc(o.fx?o.fx(x,i):x)}</text>`});
   const base=ys(Math.max(e0,Math.min(0,e1)));
   o.series.forEach(q=>{const c=q.c;
    if(q.type==='band'){let p='';q.v.forEach((v,i)=>{if(v!=null&&q.lo[i]!=null)p+=(p?'L':'M')+xs(i)+' '+ys(v)});for(let i=n-1;i>=0;i--)if(q.v[i]!=null&&q.lo[i]!=null)p+='L'+xs(i)+' '+ys(q.lo[i]);if(p)g+=`<path d="${p}Z" fill="${c}" opacity="${q.o||.14}"/>`}
@@ -688,16 +725,18 @@ function home(){
  const sleepH=gt.sleepH??(t&&t.sl),sl7=gAvg('sleepH',7)??(t&&t.s7),rem=gt.rem,deep=gt.deep,rem7=gAvg('rem',7),deep7=gAvg('deep',7);
  const hrvN=gt.hrv??(t&&t.hrv),hrv7=gt.hrv7??(t&&t.h7);
  const stY=gy.stress,st7=gAvg('stress',7,addS(td,-1));
- $('#kpis').innerHTML=[
+ const K1=[
   k('מוכנות לאימון',rs?rs.score:'','/100',`${ch(rs?rs.lbl:'',rs&&rs.score>=75?'up':rs&&rs.score<55?'dn':'wa')} <span>${T(rs?rs.todo:'')}</span>`,spark([...Array(14)].map((_,i)=>{const r=readyScore(addS(td,i-13));return r?r.score:null}),'var(--ok)'),['HRV, דופק מנוחה, שינה, Body Battery ועומס. '+(rs&&rs.why.length?'היום: '+rs.why.join(', '):'היום הכל בטווח'),'75+ איכות. 55-74 כמתוכנן. מתחת ל-55 קל. HRV נמוך + דופק גבוה יומיים = יום-יומיים קלים']),
   k('עומס וצורה (TSB)',r1(t.tsb),'',`${ch(t.tsb<-30?'עייף מדי':t.tsb<=-10?'בנייה':t.tsb<=5?'מאוזן':'רענן',t.tsb<-30?'dn':t.tsb<=-10?'up':'')} ${ramp!=null?ch('ramp '+sgn(ramp),ramp>8?'dn':ramp>=4?'up':''):''} ${t.acwr!=null?ch('ACWR '+t.acwr.toFixed(2),t.acwr>1.5?'dn':t.acwr>1.3?'wa':t.acwr>=.8?'up':''):''}`,spark(D42.map(d=>d.tsb),'var(--titanium)'),['צורה = כושר פחות עייפות. ramp = שינוי הכושר (CTL) ב-7 ימים. ACWR = עייפות חלקי כושר.','צורה: בנייה -10 עד -30, מרוץ +5 עד +15. ramp 4-8. ACWR עד 1.3']),
   k('שינה הלילה',sleepH!=null?hm(sleepH):'','שעות',`${ch(sleepH>=7.5?'ביעד':sleepH<6?'קצרה':'מתחת ל-7:30',sleepH>=7.5?'up':sleepH<6?'dn':'wa')} <span>${T((rem!=null?'REM '+rem+"' · עמוקה "+deep+"'":'')+(sl7!=null?' · ממוצע 7: '+hm(sl7):''))}</span>`,spark([...Array(14)].map((_,i)=>gd(addS(td,i-13)).sleepH??(DM[addS(td,i-13)]||{}).sl),'var(--swim)'),['השינה של הלילה האחרון מהשעון, עם שלבי השינה. REM חשוב ללמידה ולמערכת העצבים, שינה עמוקה להתאוששות השרירים.','יעד 7:30 שעות. REM טוב בערך 90-120 דקות ('+(rem7?'הממוצע שלך '+Math.round(rem7):'')+'), עמוקה 60-100 דקות ('+(deep7?'הממוצע שלך '+Math.round(deep7):'')+').']),
-  (()=>k('שריפה ממוצעת ליום',cur7.toLocaleString('en'),'kcal',`${ch(sgn(cur7-prv7),'')} <span>${T('מול 7 ימים קודם · אימונים '+tr+' ליום')}</span>`,spark(DAYS.slice(-22,-1).map(d=>kd(d.date)),'#f0a04b'),['כמה אתה שורף ביום בממוצע ב-7 הימים המלאים האחרונים. כשיש נתון מ-Garmin זה הסך היומי שלו (כולל אימונים). בלי Garmin: בסיס '+kcBase()+' ועוד האימונים, כוח '+kcStr()+'. זה בערך כמה לאכול כדי לשמור על משקל.','בבנייה לאכול בערך כמו השריפה. גירעון של 300-500 ביום רק בשבוע קל ולא בשבועות עומס.']))()].join('');
- $('#kpis2').innerHTML=[
+  (()=>k('שריפה ממוצעת ליום',cur7.toLocaleString('en'),'kcal',`${ch(sgn(cur7-prv7),'')} <span>${T('מול 7 ימים קודם · אימונים '+tr+' ליום')}</span>`,spark(DAYS.slice(-22,-1).map(d=>kd(d.date)),'#f0a04b'),['כמה אתה שורף ביום בממוצע ב-7 הימים המלאים האחרונים. כשיש נתון מ-Garmin זה הסך היומי שלו (כולל אימונים). בלי Garmin: בסיס '+kcBase()+' ועוד האימונים, כוח '+kcStr()+'. זה בערך כמה לאכול כדי לשמור על משקל.','בבנייה לאכול בערך כמו השריפה. גירעון של 300-500 ביום רק בשבוע קל ולא בשבועות עומס.']))()];
+ const K2=[
   k('HRV הלילה',hrvN??'','ms',`${(()=>{const lo=hb&&hb[0],h7=t.h7;const st=h7==null||lo==null?'':h7<lo?'מתחת לטווח':h7>hb[1]?'מעל הטווח':'בטווח';return ch(st,st==='מתחת לטווח'?'wa':'up')})()} <span>${T('ממוצע 7: '+r1(hrv7)+' · בסיס '+r1(t.bm))}</span>`,spark(D21.map(d=>d.hrv),'var(--ok)'),['שונות הדופק בשינה בלילה האחרון, מול הממוצע השבועי והבסיס שלך. גבוה ביחס לעצמך = גוף רגוע ומוכן לעומס.',hb?'הטווח הרגיל שלך: '+hb[0]+' עד '+hb[1]+' ms. כמה לילות ברצף מתחת = לשקול יום קל.':'']),
   k('דופק מנוחה היום',t.rhr??'','bpm',`${ch(sgn((t.rhr||0)-t.rb),t.rhr<=t.rb?'up':t.rhr>=t.rb+5?'dn':'wa')} <span>${T('ממוצע 7: '+r1(t.r7)+' · בסיס '+r1(t.rb))}</span>`,spark(D21.map(d=>d.rhr),'var(--red)'),['דופק המנוחה של הבוקר מהשעון. עולה כשהגוף עייף, חולה או אחרי לילה קצר.','הבסיס שלך '+r1(t.rb)+'. 5 פעימות מעל הבסיס יומיים ברצף = אזהרה, כמו לפני פציעת האכילס.']),
   k('נפח 7 ימים',hm(cw.H),'שעות',`${ch(sgn(cw.H-pw.H,v=>hm(Math.abs(v))),cw.H>=pw.H?'up':'wa')} <span>מול 7 הימים שלפני</span>`,spark(rollH.slice(-21),'var(--ink-2)'),['סך שעות האימון ב-7 הימים האחרונים, כולל כוח.','השבוע הכי עמוס השנה: '+hm(Math.max(...wk8))+' שעות. בשבוע קל יורדים בערך 30-40%.']),
-  k('לחץ אתמול',stY??'','',`${ch(stY==null?'':stY<=25?'נמוך':stY<=40?'בינוני':'גבוה',stY!=null&&stY<=25?'up':stY>40?'dn':'wa')} <span>${T(st7!=null?'ממוצע 7: '+Math.round(st7):'')}</span>`,spark([...Array(14)].map((_,i)=>gd(addS(td,i-14)).stress),'#f0a04b'),['רמת הלחץ הממוצעת של Garmin אתמול (0-100), מחושבת מהדופק וה-HRV לאורך היום. כוללת גם לחץ מהלימודים והמילואים, לא רק מאימונים.','מתחת ל-25 נמוך, 26-50 בינוני. ימים ברצף מעל 40 מצטברים כמו עומס אימונים.'])].join('');
+  k('לחץ אתמול',stY??'','',`${ch(stY==null?'':stY<=25?'נמוך':stY<=40?'בינוני':'גבוה',stY!=null&&stY<=25?'up':stY>40?'dn':'wa')} <span>${T(st7!=null?'ממוצע 7: '+Math.round(st7):'')}</span>`,spark([...Array(14)].map((_,i)=>gd(addS(td,i-14)).stress),'#f0a04b'),['רמת הלחץ הממוצעת של Garmin אתמול (0-100), מחושבת מהדופק וה-HRV לאורך היום. כוללת גם לחץ מהלימודים והמילואים, לא רק מאימונים.','מתחת ל-25 נמוך, 26-50 בינוני. ימים ברצף מעל 40 מצטברים כמו עומס אימונים.'])];
+ // phone: 4 key tiles (readiness, TSB, HRV, sleep) first, the rest behind the toggle
+ if(PHONE()){$('#kpis').innerHTML=[K1[0],K1[1],K2[0],K1[2]].join('');$('#kpis2').innerHTML=[K1[3],K2[1],K2[2],K2[3]].join('')}else{$('#kpis').innerHTML=K1.join('');$('#kpis2').innerHTML=K2.join('')}
  if(rs){const sp=$('#h-ready span'),x=[rs.why.slice(0,3).join(' · ')||'הכל בטווח'];if(rs.miss.length)x.push('חסר: '+rs.miss.join(', '));if(rs.old)x.push('נתונים מ-'+fmtD(rs.old));if(sp)sp.innerHTML=`<b>${T('מוכנות '+rs.score+': '+rs.todo)}</b> · `+T(x.join(' · '));$('#h-ready').style.setProperty('--c',rs.score>=75?'var(--ok)':rs.score>=55?'var(--warn)':'var(--red)')}
  {const Rw=d0=>A.filter(a=>a.sp==='R'&&(a.cat==='easy'||a.cat==='long')&&a.eff&&a.date>addS(d0,-28)&&a.date<=d0),Bw=d0=>A.filter(a=>a.sp==='B'&&['endur','long_ride'].includes(a.cat)&&a.eff&&a.date>addS(d0,-28)&&a.date<=d0);
   const row=(n,now,a7,a28,dir,note)=>`<tr><td>${T(n)}</td><td class="num"><b>${now==null||now===''?'-':esc(String(now))}</b></td><td class="num">${a7==null||a7===''?'-':esc(String(a7))}</td><td class="num">${a28==null||a28===''?'-':esc(String(a28))}</td><td>${dir||''}</td><td class="small">${T(note||'')}</td></tr>`;
@@ -735,13 +774,15 @@ function roll(){
   SPS.map(sp=>row(SP[sp],SPC[sp],w=>`<bdi dir="ltr">${hm(w[sp])}</bdi>`)).join('')+row('אימוני איכות','',w=>w.key)+row('זמן קל','',w=>w.z12!=null?Math.round(w.z12)+'%':'');
 }
 function cal(){
- const y0='2026-01-01',e=lastDay();const tr=new Set(A.map(a=>a.date));const start=pd(y0);const lead=start.getDay();
+ // phone: only the last 3 months (this month and the 2 before); desktop: the whole year
+ const e=lastDay(),ph=PHONE(),ed=pd(e),y0=ph?ymd(new Date(ed.getFullYear(),ed.getMonth()-2,1)):'2026-01-01',y1=ph?ymd(new Date(ed.getFullYear(),ed.getMonth()+1,0)):'2026-12-31';const tr=new Set(A.map(a=>a.date));const start=pd(y0);const lead=start.getDay();
  let cells='';let tn=0,rn=0;for(let i=0;i<lead;i++)cells+='<i class="f" style="visibility:hidden"></i>';
- for(let d=y0;d<='2026-12-31';d=addS(d,1)){let c,t;if(d>e){c='f';t='עוד לא'}else if(d===MISS){c='x';t='פספוס מבחירה'}else if(tr.has(d)){c='g';t=A.filter(a=>a.date===d).map(a=>SP[a.sp]).join(', ');tn++}else{c='o';t='מנוחה';rn++}
+ for(let d=y0;d<=y1;d=addS(d,1)){let c,t;if(d>e){c='f';t='עוד לא'}else if(d===MISS){c='x';t='פספוס מבחירה'}else if(tr.has(d)){c='g';t=A.filter(a=>a.date===d).map(a=>SP[a.sp]).join(', ');tn++}else{c='o';t='מנוחה';rn++}
   cells+=`<i class="${c}${d===e?' t':''}" data-t="${esc(WD[wd(d)]+' '+fmtD(d)+': '+t)}"></i>`}
- const mos=['ינו','פבר','מרץ','אפר','מאי','יוני','יולי','אוג','ספט','אוק','נוב','דצמ'];const wk=Math.ceil((lead+365)/7);
- const ml=mos.map((m,i)=>{const d=new Date(2026,i,1);const c=Math.floor((days(start,d)+lead)/7);return`<span style="left:${c/wk*100}%">${m}</span>`}).join('');
+ const mos=['ינו','פבר','מרץ','אפר','מאי','יוני','יולי','אוג','ספט','אוק','נוב','דצמ'];const wk=Math.ceil((lead+days(start,pd(y1))+1)/7);
+ const ml=mos.map((m,i)=>{const d=new Date(start.getFullYear(),i+(ph?start.getMonth():0),1);if(ph&&i>2)return'';const c=Math.floor((days(start,d)+lead)/7);return`<span style="left:${c/wk*100}%">${ph?mos[d.getMonth()]:m}</span>`}).join('');
  $('#cal').innerHTML=`<div></div><div class="mo">${ml}</div><div class="wd">${WS.map((w,i)=>`<span>${i%2?'':w}</span>`).join('')}</div><div class="cells" style="grid-template-columns:repeat(${wk},minmax(0,1fr))">${cells}</div>`;
+ if(ph){tn=0;rn=0;for(let d='2026-01-01';d<=e&&d<='2026-12-31';d=addS(d,1)){if(d===MISS)continue;if(tr.has(d))tn++;else rn++}}
  const st=days(pd(MISS),pd(e));$('#streak').textContent=st;$('#streak-l').innerHTML=T(`ימים ברצף בלי לפספס אימון מתוכנן, מאז ${fmtD(MISS)}`);
  $('#cons-n').innerHTML=`<div>${N(tn)} ימי אימון</div><div>${N(rn)} ימי מנוחה</div><div>${N(1)} פספוס מבחירה</div>`;
  $('#cal').onmouseover=ev=>{const i=ev.target.closest('.cells i');if(i&&i.dataset.t)$('#cal-h').innerHTML=T(i.dataset.t)};
@@ -752,20 +793,50 @@ const P=a=>a.filter(Boolean).map(p=>`<span style="unicode-bidi:isolate">${T(p)}<
 function ss(a){const m=a.sp==='R'&&a.pace?pace(a.pace)+' לק"מ':a.sp==='S'&&a.pace?pace(a.pace)+' ל-100':a.np?a.np+'W':'';return`<div class="ss"><div class="a"><i style="background:${SPC[a.sp]}"></i><span>${T(CAT[a.cat]||a.name)}</span></div><div class="b">${P([a.min+"'",a.km?a.km+' ק"מ':'',m,a.hr?'♥'+a.hr:''])}${a.imp?' <span class="rest">· משוער</span>':''}</div></div>`}
 const ma=(v,n)=>v.map((x,i)=>{const s=v.slice(Math.max(0,i-n+1),i+1).filter(y=>y!=null);return i<n-1||s.length<n/2?null:s.reduce((a,b)=>a+b,0)/s.length});
 const seg14=(v,f,c)=>{const n=v.length,s=v.slice(-14).filter(x=>x!=null);if(!s.length)return null;const m=s.reduce((a,b)=>a+b,0)/s.length;return{type:'line',c:c||'#fff',w:2.4,dash:'6 4',name:'ממוצע 14 יום',v:v.map((x,i)=>i>=n-14?m:null),label:''+(f?f(m):r1(m)),tf:f}};
+let INS={};
 function insights(RE){const el=$('#a-list');if(!el)return;const e=lastDay(),L=[];const t=DM[e]||DAYS[DAYS.length-1],t28=DM[addS(e,-28)];
- const pct=(a,b)=>a!=null&&b?Math.round((a/b-1)*100):null,sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
- if(t&&t28&&t.ctl!=null&&t28.ctl!=null){const d=t.ctl-t28.ctl,w=d/4;L.push(['כושר',`CTL עלה מ-${r1(t28.ctl)} ל-${r1(t.ctl)} בארבעה שבועות (${sg(r1(w))} לשבוע). `+(w>8?'קצב עלייה גבוה, כדאי לשמור על השבוע הקל.':w>=3?'עלייה בריאה, בטווח הבטוח.':w>=0?'שמירה על הכושר, בלי עלייה של ממש.':'הכושר יורד, בדרך כלל בגלל שבוע קל או הפסקה.')+` הצורה כרגע ${r1(t.tsb)}.`])}
- const H=n0=>sum(A.filter(a=>a.date>addS(e,-28*(n0+1))&&a.date<=addS(e,-28*n0)).map(a=>a.min))/60/4;const h0=H(0),h1=H(1);L.push(['נפח',`ממוצע ${hm(h0)} שעות בשבוע בארבעת השבועות האחרונים, מול ${hm(h1)} בארבעה שלפני (${sg(pct(h0,h1)||0)}%).`]);
- const Z=n0=>{const as=A.filter(a=>a.z12!=null&&!a.imp&&a.date>addS(e,-28*(n0+1))&&a.date<=addS(e,-28*n0));const m=sum(as.map(a=>a.min));return m?sum(as.map(a=>a.z12*a.min))/m:null};const z0=Z(0),z1=Z(1);
- if(z0!=null)L.push(['עצימות',`${Math.round(z0)}% מהזמן קל ב-28 הימים האחרונים (${z1!=null?'לפני כן '+Math.round(z1)+'%':''}). `+(z0>=78?'החלוקה טובה, הקל קל באמת.':z0>=70?'קצת יותר מדי זמן בינוני, לשמור על הקלים קלים.':'יותר מדי עצימות, הקלים יוצאים קשים מדי.')]);
- const EF=(sp,cats,n0)=>avg(A.filter(a=>a.sp===sp&&cats.includes(a.cat)&&a.eff&&a.date>addS(e,-28*(n0+1))&&a.date<=addS(e,-28*n0)).map(a=>a.eff));
- const r0=EF('R',['easy','long'],0),r1_=EF('R',['easy','long'],1);if(r0&&r1_){const p=pct(r0,r1_);L.push(['יעילות ריצה',`EF בריצות קלות וארוכות ${r0.toFixed(2)} מול ${r1_.toFixed(2)} בחודש שלפני (${sg(p)}%). `+(p>=2?'אותו דופק קונה יותר מהירות, הבסיס האירובי משתפר.':p<=-2?'ירידה, לבדוק חום, עייפות או שינה.':'יציב.')])}
- const b0=EF('B',['endur','long_ride'],0),b1=EF('B',['endur','long_ride'],1);if(b0&&b1){const p=pct(b0,b1);L.push(['יעילות רכיבה',`EF ברכיבות סיבולת ${b0.toFixed(2)} מול ${b1.toFixed(2)} (${sg(p)}%). `+(p>=2?'יותר וואטים לאותו דופק.':p<=-2?'ירידה, בבית בדרך כלל בגלל חום או מאוורר.':'יציב.')])}
- if(t&&t.h7!=null&&t.bm!=null){const q=t.h7>=t.bm?'מעל ה':t.h7>=t.bm-.5*(t.bs||0)?'מעט מתחת ל':'מתחת ל';L.push(['התאוששות',`HRV שבועי ${r1(t.h7)} ${q}בסיס (${r1(t.bm)}), דופק מנוחה שבועי ${r1(t.r7)} מול בסיס ${r1(t.rb)}. `+(t.h7>=t.bm-.5*(t.bs||0)&&t.r7<=t.rb+3?'הגוף סופג את העומס היטב.':'סימני עייפות, לשקול יום קל נוסף.')])}
- const q=n0=>A.filter(a=>KEY.has(a.cat)&&!a.imp&&a.date>addS(e,-28*(n0+1))&&a.date<=addS(e,-28*n0)).length;L.push(['אימוני איכות',`${q(0)} בארבעת השבועות האחרונים מול ${q(1)} בארבעה שלפני.`]);
- const fl=f=>RE.filter(a=>a.flag===f).map(a=>`${fmtD(a.date)} ${pace(a.pace)} בדופק ${a.hr}${a.tp!=null?' ('+a.tp+'°)':''}`).join(', ');
- if(RE.some(a=>a.flag))L.push(['ריצות חריגות',`ב-4 החודשים האחרונים, לטובה: ${fl('g')||'-'}. לרעה: ${fl('r')||'-'}. החריגות לרעה הן בדרך כלל ימים חמים או אחרי לילה קצר.`]);
- el.innerHTML=L.map(([k2,v])=>`<li><span class="tg">${T(k2)}</span> ${T(v)}</li>`).join('')}
+ const pct=(a,b)=>a!=null&&b?Math.round((a/b-1)*100):null,sg=v=>(v>0?'+':v<0?'-':'')+Math.abs(v),ar=v=>v>0?'▲':v<0?'▼':'=';
+ const s28=n0=>addS(e,-28*(n0+1)+1),e28=n0=>addS(e,-28*n0),rng=n0=>fmtD(s28(n0))+'-'+fmtD(e28(n0)),inW=(a,n0)=>a.date>addS(e,-28*(n0+1))&&a.date<=e28(n0);
+ // item: k label, st status (up ok / wa warn / dn red / '' neutral), a arrow, s short sentence, w "based on what", b bottom-line phrase, act advice, imp weight
+ if(t&&t28&&t.ctl!=null&&t28.ctl!=null){const d=r1(t.ctl-t28.ctl),w=(t.ctl-t28.ctl)/4,vb=d>0?'עלה':d<0?'ירד':'יציב';
+  const st=w>8?'dn':w>=3?'up':w>=0?'':'wa';
+  L.push({id:'ctl',imp:4,k:'כושר',st,a:ar(d),s:`CTL ${vb} ${d?`מ-${r1(t28.ctl)} ל-${r1(t.ctl)}`:`על ${r1(t.ctl)}`} (${sg(r1(w))} לשבוע). `+(w>8?'עלייה מהירה מדי':w>=3?'עלייה בריאה':w>=0?'הכושר נשמר':'ירידה, כנראה שבוע קל'),
+   b:w>8?'הכושר עולה מהר מדי':w>=3?'הכושר עולה בקצב בריא':w>=0?'הכושר נשמר':'הכושר יורד',act:w>8?'לשמור על השבוע הקל':'',
+   w:`CTL ב-${fmtD(e)} מול ${fmtD(addS(e,-28))} (28 יום), חלקי 4 = שינוי לשבוע. כלל: 3-8 לשבוע עלייה בריאה, מעל 8 מהיר מדי, מתחת ל-0 ירידה. הצורה (TSB) היום ${r1(t.tsb)}`})}
+ {const as=n0=>A.filter(a=>inW(a,n0)),H=n0=>sum(as(n0).map(a=>a.min))/60/4,h0=H(0),h1=H(1),p=pct(h0,h1)||0,a0=as(0),imp=a0.filter(a=>a.imp).length;
+  L.push({id:'vol',imp:Math.abs(p)>=15?3:1,k:'נפח',st:'',a:ar(p),s:`${hm(h0)} שעות בשבוע מול ${hm(h1)} בחודש שלפני (${sg(p)}%)`,
+   b:p>=5?`הנפח עלה ב-${p}%`:p<=-5?`הנפח ירד ב-${-p}%`:'הנפח יציב',act:'',
+   w:`סך הדקות של ${a0.length} אימונים ב-${rng(0)} חלקי 4, מול ${as(1).length} אימונים ב-${rng(1)}${imp?`. כולל ${imp} אימוני כוח משוערים`:''}. אין כלל טוב או רע לנפח, רק השוואה`})}
+ const Zs=n0=>A.filter(a=>a.z12!=null&&!a.imp&&inW(a,n0)),Z=n0=>{const as=Zs(n0);const m=sum(as.map(a=>a.min));return m?sum(as.map(a=>a.z12*a.min))/m:null};const z0=Z(0),z1=Z(1);
+ if(z0!=null){const st=z0>=78?'up':z0>=70?'wa':'dn';L.push({id:'zone',imp:3,k:'עצימות',st,a:z1!=null?ar(Math.round(z0)-Math.round(z1)):'',s:`${Math.round(z0)}% מהזמן קל${z1!=null?` (לפני ${Math.round(z1)}%)`:''}. `+(z0>=78?'החלוקה טובה':z0>=70?'קצת יותר מדי בינוני':'יותר מדי עצימות'),
+  b:z0>=78?'הקלים קלים באמת':z0>=70?'יותר מדי זמן בינוני':'הקלים יוצאים קשים מדי',act:z0<78?'לשמור על הקלים קלים':'',
+  w:`אחוז הזמן באזורי דופק 1-2, משוקלל לפי משך, ב-${Zs(0).length} אימונים עם דופק ב-${rng(0)}, מול ${Zs(1).length} ב-${rng(1)}. כלל: 78% ומעלה טוב, 70-77 גבולי, מתחת ל-70 יותר מדי עצימות. יעד בערך 80%`})}
+ const EFs=(sp,cats,n0)=>A.filter(a=>a.sp===sp&&cats.includes(a.cat)&&a.eff&&inW(a,n0)),EF=(sp,cats,n0)=>avg(EFs(sp,cats,n0).map(a=>a.eff));
+ const efItem=(id,k,sp,cats,what,dnTxt)=>{const v0=EF(sp,cats,0),v1=EF(sp,cats,1);if(!v0||!v1)return;const p=pct(v0,v1);
+  L.push({id,imp:2,k,st:p>=2?'up':p<=-2?'wa':'',a:ar(p),s:`EF ${v0.toFixed(2)} מול ${v1.toFixed(2)} (${sg(p)}%). `+(p>=2?'משתפרת':p<=-2?dnTxt:'יציבה'),
+   b:p>=2?`${k} משתפרת`:p<=-2?`${k} יורדת`:'',act:'',
+   w:`EF ממוצע ב-${EFs(sp,cats,0).length} ${what} ב-${rng(0)}, מול ${EFs(sp,cats,1).length} ב-${rng(1)}. כלל: שינוי של 2% ומעלה = מגמה`})};
+ efItem('efR','יעילות ריצה','R',['easy','long'],'ריצות קלות וארוכות','ירידה, לבדוק חום, עייפות או שינה');
+ efItem('efB','יעילות רכיבה','B',['endur','long_ride'],'רכיבות סיבולת','ירידה, בבית בדרך כלל חום או מאוורר');
+ if(t&&t.h7!=null&&t.bm!=null){const lo=t.bm-.5*(t.bs||0),hOk=t.h7>=lo,rOk=t.r7==null||t.rb==null||t.r7<=t.rb+3,ok=hOk&&rOk;
+  L.push({id:'rec',imp:5,k:'התאוששות',st:ok?'up':!hOk&&!rOk?'dn':'wa',a:ar(r1(t.h7-t.bm)),s:`HRV ${r1(t.h7)} מול בסיס ${r1(t.bm)}, דופק ${r1(t.r7)} מול ${r1(t.rb)}. `+(ok?'הגוף סופג טוב':'סימני עייפות'),
+   b:ok?'הגוף סופג טוב':'יש סימני עייפות',act:ok?'':'לשקול יום קל נוסף',
+   w:`HRV ודופק מנוחה ממוצע 7 ימים (עד ${fmtD(t.date||e)}) מול הבסיס של 60 יום. טווח HRV רגיל: ${r1(lo)}-${r1(t.bm+.5*(t.bs||0))} (חצי סטיית תקן). כלל: תקין = HRV לא מתחת לטווח ודופק עד 3 מעל הבסיס`})}
+ {const qa=n0=>A.filter(a=>KEY.has(a.cat)&&!a.imp&&inW(a,n0)),q0=qa(0).length,q1=qa(1).length;
+  L.push({id:'key',imp:1,k:'אימוני איכות',st:'',a:ar(q0-q1),s:`${q0} בחודש האחרון מול ${q1} בחודש שלפני`,b:'',act:'',
+   w:`ספירת אימונים מסוג ${[...KEY].map(c=>CAT[c]).join(', ')} ב-${rng(0)} מול ${rng(1)}. בלי כוח משוער`})}
+ if(RE.some(a=>a.flag)){const fl=f=>RE.filter(a=>a.flag===f),ds=f=>fl(f).map(a=>fmtD(a.date)).join(', ')||'-',dt=f=>fl(f).map(a=>`${fmtD(a.date)} ${pace(a.pace)} בדופק ${a.hr}${a.tp!=null?' ('+a.tp+'°)':''}`).join(', ')||'-';
+  L.push({id:'out',imp:0,k:'ריצות חריגות',st:'',a:'',s:`לטובה: ${ds('g')}. לרעה: ${ds('r')}`,b:'',act:'',
+   w:`${RE.length} ריצות קלות וארוכות ב-120 הימים האחרונים. קו מגמה של קצב מול דופק, ושתי הריצות הכי רחוקות ממנו לכל צד. לטובה: ${dt('g')}. לרעה: ${dt('r')}. החריגות לרעה הן בדרך כלל ימים חמים או אחרי לילה קצר`})}
+ INS={};L.forEach(x=>INS[x.id]=x);
+ // bottom line: the 2 most important phrases, problems first, plus one action
+ const sev={dn:30,wa:20,up:10,'':0},top=L.filter(x=>x.b).sort((a,b)=>(sev[b.st]+b.imp)-(sev[a.st]+a.imp)).slice(0,2),act=(top.find(x=>x.act)||L.filter(x=>x.act).sort((a,b)=>(sev[b.st]+b.imp)-(sev[a.st]+a.imp))[0]||{}).act;
+ const bl=top.map(x=>x.b).join(', ')+(act?' · '+act:'');const blEl=$('#a-bl');if(blEl){blEl.innerHTML=T(bl);blEl.className='bl '+(top[0]?top[0].st:'');blEl.hidden=!bl}
+ const sc={up:'var(--ok)',wa:'var(--warn)',dn:'var(--red)','':'var(--ink-3)'};
+ el.innerHTML=L.map((x,i)=>`<li class="ir"><button type="button" class="irb" aria-expanded="false" aria-controls="irw${i}"><span class="irk">${T(x.k)}</span><span class="ira" style="color:${sc[x.st]}" aria-hidden="true">${x.a}</span><span class="irs">${T(x.s)}</span><span class="irc" aria-hidden="true"></span></button><div class="irw" id="irw${i}" hidden><b>על סמך מה:</b> ${T(x.w)}</div></li>`).join('');
+ el.onclick=ev=>{const b=ev.target.closest('.irb');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o};
+ // one-line conclusion under the matching charts
+ [['#k-pmc','ctl'],['#k-vol','vol'],['#k-zone','zone'],['#k-pace','out'],['#k-ef',efSp==='R'?'efR':'efB']].forEach(([s,id])=>{const k=$(s);if(!k)return;const x=INS[id];k.innerHTML=x?T(x.s):'';k.hidden=!x})}
 function analysis(){
  const e=wEnd>lastDay()?lastDay():wEnd;$('#w-end').value=e;const W3=[win(e),win(addS(e,-7)),win(addS(e,-28)),win(addS(e,-56))];
  $('#w-title').innerHTML=T(`${WD[wd(W3[0].s)]} ${fmtD(W3[0].s)} עד ${WD[wd(e)]} ${fmtD(e)}`);
@@ -1165,7 +1236,7 @@ $('#blk').onchange=e=>{BLK=e.target.value;lim=60;wLim=8;render()};
 $('#w-more').onclick=()=>{const o=$('#w-tab').classList.toggle('open');$('#w-more').textContent=o?'הצג פחות':'הרחב: כל הנתונים'};
 $('#w-prev').onclick=()=>{wEnd=addS(wEnd>lastDay()?lastDay():wEnd,-7);analysis()};$('#w-next').onclick=()=>{wEnd=addS(wEnd,7);if(wEnd>lastDay())wEnd=lastDay();analysis()};
 $('#w-end').onchange=e=>{if(e.target.value){wEnd=e.target.value;analysis()}};
-$('#ef-sw').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;efSp=b.dataset.s;$$('#ef-sw button').forEach(x=>x.classList.toggle('on',x===b));efChart()};
+$('#ef-sw').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;efSp=b.dataset.s;$$('#ef-sw button').forEach(x=>x.classList.toggle('on',x===b));efChart();{const x=INS[efSp==='R'?'efR':'efB'],k=$('#k-ef');if(k){k.innerHTML=x?T(x.s):'';k.hidden=!x}}};
 $('#f-sp').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;F.sp.has(v)?F.sp.delete(v):F.sp.add(v);F.cat.clear();lim=60;facets();sessions()};
 $('#f-cat').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;F.cat.has(v)?F.cat.delete(v):F.cat.add(v);lim=60;facets();sessions()};
 $('#f-env').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;F.env=b.dataset.v;facets();sessions()};
@@ -1180,6 +1251,8 @@ $('#s-more').onclick=()=>{if(sMode==='cal')wLim+=8;else lim+=60;sessions()};
 $('#t-sess').onclick=e=>{const th=e.target.closest('th.s');if(th){const k=th.dataset.k;if(sortK===k)sortAsc=!sortAsc;else{sortK=k;sortAsc=k==='name'||k==='sp'||k==='cat'}sessions();return}const tr=e.target.closest('tr[data-id]');if(tr)openS(tr.dataset.id)};
 $('#t-sess').onkeydown=e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-id]');if(tr)openS(tr.dataset.id)}};
 $('#d-x').onclick=closeS;$('#scrim').onclick=closeS;addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
+document.addEventListener('click',e=>{const m=e.target.closest('.mtog');if(m){const x=document.getElementById(m.dataset.for);if(x){const o=!x.classList.contains('popen');x.classList.toggle('popen',o);m.setAttribute('aria-expanded',o)}return}});
+matchMedia('(max-width:760px)').addEventListener('change',()=>render());
 document.addEventListener('click',e=>{const c=e.target.closest('.kpi');if(c&&c.querySelector('.kx')){c.classList.toggle('open');c.setAttribute('aria-expanded',c.classList.contains('open'))}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('kpi'))e.target.click()});
 $('#exp').onclick=async ev=>{if(ev&&ev.shiftKey&&!VIEW&&db){const dl=await claude.use('downloads');if(dl){try{await dl.save({filename:'israman-data.json',data:JSON.stringify(await buildSnap())});toast('נשמר קובץ נתונים לעותק המשותף')}catch(e){toast('השמירה בוטלה')}}return}const L=(FILT.length&&cur==='sessions'?FILT:A.filter(a=>inBlk(a.date)));const h=['date','weekday','sport','category','name','minutes','km','pace_s','np_w','hr','load','IF','decoupling_pct','app_temp_c','easy_pct','implied'];
