@@ -82,6 +82,19 @@ def test_webpush_payload_has_title_body_url():
     p = json.loads(M.push_payload({'title': 'מוכנות 90', 'body': 'x'}))
     assert p['title'] == 'מוכנות 90' and p['body'] == 'x' and p['url'].startswith('https://'), p
 
+
+def test_vapid_key_matches_its_public_key():
+    try:
+        from cryptography.hazmat.primitives.asymmetric import ec
+        from cryptography.hazmat.primitives import serialization as S
+    except ImportError:
+        return
+    import base64
+    k = ec.generate_private_key(ec.SECP256R1())
+    raw = base64.urlsafe_b64encode(k.private_numbers().private_value.to_bytes(32, 'big')).rstrip(b'=').decode()
+    pub = lambda key: key.public_key().public_bytes(S.Encoding.X962, S.PublicFormat.UncompressedPoint)
+    assert pub(M.vapid_key(raw)) == pub(k)
+
 if __name__ == '__main__':
     bad = 0
     for k, f in list(globals().items()):

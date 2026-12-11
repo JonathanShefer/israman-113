@@ -172,6 +172,14 @@ def push_payload(m):
     return json.dumps({'title': m['title'], 'body': m['body'], 'url': SITE}, ensure_ascii=False)
 
 
+def vapid_key(raw):
+    """VAPID private key from its base64url 32-byte value (py_vapid's from_raw reads it wrong)."""
+    import base64
+    from cryptography.hazmat.primitives.asymmetric import ec
+    n = int.from_bytes(base64.urlsafe_b64decode(raw + '=' * (-len(raw) % 4)), 'big')
+    return ec.derive_private_key(n, ec.SECP256R1())
+
+
 def deliver(m, senders):
     """True when at least one channel took the message."""
     ok = False
@@ -196,10 +204,9 @@ def senders():
     sub, key = os.environ.get('WEBPUSH_SUB', '').strip(), os.environ.get('VAPID_PRIVATE', '').strip()
     if sub and key:
         def webpush(m):
-            import base64
             from pywebpush import webpush as wp
-            from py_vapid import Vapid
-            v = Vapid.from_raw(base64.urlsafe_b64decode(key + '=' * (-len(key) % 4)))
+            from py_vapid import Vapid02
+            v = Vapid02(private_key=vapid_key(key))
             wp(subscription_info=json.loads(sub), data=push_payload(m), vapid_private_key=v,
                vapid_claims={'sub': 'mailto:israman-113@users.noreply.github.com'}, ttl=12 * 3600, headers={'Urgency': 'high'})
         out.append(webpush)
