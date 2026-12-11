@@ -3,7 +3,7 @@
 Wake-up signal: the first sync of the day that finds last night's sleep in site/garmin.json
 (the watch closes the sleep when Jonathan gets up, and the phone uploads it to Garmin).
 The score follows the app's readyScore() rules exactly (app/index.html); keep the two in step.
-Env: NTFY_TOPIC (secret). No topic: does nothing. State: site/notify.json {"last": "YYYY-MM-DD"}.
+Env (secrets): NTFY_TOPIC for ntfy; WEBPUSH_SUB + VAPID_PRIVATE for the site's own push (iPhone home-screen app). None set: does nothing. State: site/notify.json {"last": "YYYY-MM-DD"}.
 """
 import datetime as dt, json, math, os, sys, urllib.request
 
@@ -168,10 +168,48 @@ def message(data, garmin, today, last):
     return {'title': 'מוכנות %d · %s' % (r['score'], r['lbl']), 'body': body, 'score': r['score']}
 
 
-def main():
+def push_payload(m):
+    return json.dumps({'title': m['title'], 'body': m['body'], 'url': SITE}, ensure_ascii=False)
+
+
+def deliver(m, senders):
+    """True when at least one channel took the message."""
+    ok = False
+    for f in senders:
+        try:
+            f(m); ok = True
+        except Exception as e:
+            print('notify: %s failed %s' % (getattr(f, '__name__', 'sender'), type(e).__name__))
+    return ok
+
+
+def senders():
+    out = []
     topic = os.environ.get('NTFY_TOPIC', '').strip()
-    if not topic:
-        print('notify: no NTFY_TOPIC, skipped'); return
+    if topic:
+        def ntfy(m):
+            urllib.request.urlopen(urllib.request.Request(
+                'https://ntfy.sh/', method='POST', headers={'Content-Type': 'application/json'},
+                data=json.dumps({'topic': topic, 'title': m['title'], 'message': m['body'],
+                                 'priority': 4 if m.get('score', 100) < 55 else 3, 'click': SITE}).encode()), timeout=20).read()
+        out.append(ntfy)
+    sub, key = os.environ.get('WEBPUSH_SUB', '').strip(), os.environ.get('VAPID_PRIVATE', '').strip()
+    if sub and key:
+        def webpush(m):
+            import base64
+            from pywebpush import webpush as wp
+            from py_vapid import Vapid
+            v = Vapid.from_raw(base64.urlsafe_b64decode(key + '=' * (-len(key) % 4)))
+            wp(subscription_info=json.loads(sub), data=push_payload(m), vapid_private_key=v,
+               vapid_claims={'sub': 'mailto:israman-113@users.noreply.github.com'}, ttl=12 * 3600, headers={'Urgency': 'high'})
+        out.append(webpush)
+    return out
+
+
+def main():
+    S = senders()
+    if not S:
+        print('notify: no channel configured, skipped'); return
     try:
         from zoneinfo import ZoneInfo
         today = dt.datetime.now(ZoneInfo('Asia/Jerusalem')).date()
@@ -186,15 +224,9 @@ def main():
     m = message(data, garmin, today, last)
     if not m:
         print('notify: nothing to send'); return
-    req = urllib.request.Request('https://ntfy.sh/', method='POST', headers={'Content-Type': 'application/json'},
-                                 data=json.dumps({'topic': topic, 'title': m['title'], 'message': m['body'],
-                                                  'priority': 4 if m['score'] < 55 else 3, 'click': SITE}).encode())
-    try:
-        urllib.request.urlopen(req, timeout=20).read()
-    except Exception as e:
-        print('notify: send failed', type(e).__name__); return
-    json.dump({'last': today.isoformat()}, open(st_path, 'w'))
-    print('notify: sent', m['title'])
+    if deliver(m, S):
+        json.dump({'last': today.isoformat()}, open(st_path, 'w'))
+        print('notify: sent', m['title'])
 
 
 if __name__ == '__main__':

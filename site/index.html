@@ -343,6 +343,11 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
  .hide-sm{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ISRAMAN 113">
+<meta name="theme-color" content="#0d0f13">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -1222,6 +1227,23 @@ route();
 let AUTO=0;async function autoSync(){if(VIEW||Date.now()-AUTO<25*60e3)return;try{DESK=DESK||await claude.use('desktop')}catch(e){}if(!DESK||!DESK.childProcess||!DESK.permissions)return;let st='';try{st=await DESK.permissions.state('full-access')}catch(e){}if(st!=='granted')return;AUTO=Date.now();const b=$('#sync');b.classList.add('spin');try{await liveSync();await load();exportSnap()}catch(e){console.error(e)}finally{b.classList.remove('spin')}}
 setTimeout(autoSync,4000);setInterval(autoSync,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoSync()});
 }
+</script>
+<div id="pushbar" hidden><span id="pushtxt"></span><button id="pushbtn" type="button"></button></div>
+<style>#pushbar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:14px;background:rgba(22,25,31,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px rgba(255,255,255,.08);color:#fff;font:14px Heebo,sans-serif}#pushbar[hidden]{display:none}#pushbtn{flex:none;background:#e5202e;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:600 14px Heebo,sans-serif}</style>
+<script>
+/* home-screen app: service worker + one-time "enable notifications" (iPhone needs the site on the home screen) */
+(()=>{const KEY='BIuKvYcApyVXxG3Kh03BsjO5yBT8bk9XVi-rztVVJDdz7v4ZJ8uBVPHFJ8eDdzqDNrdLU1YV-VeILliTHmHXZ5E';if(!('serviceWorker' in navigator))return;navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const solo=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(!solo||!('PushManager' in window)||!('Notification' in window))return;
+ const bar=document.getElementById('pushbar'),txt=document.getElementById('pushtxt'),btn=document.getElementById('pushbtn');
+ const b64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');const r=atob(s+'='.repeat((4-s.length%4)%4));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+ const show=(t,b,f)=>{txt.textContent=t;btn.textContent=b;btn.onclick=f;bar.hidden=false},close=()=>{bar.hidden=true};
+ const copy=async sub=>{try{await navigator.clipboard.writeText(JSON.stringify(sub));localStorage.setItem('pushsent','1');show('הקוד הועתק. שלח אותו ל-Claude','סגור',close)}catch(e){show('לא הצלחתי להעתיק','נסה שוב',()=>copy(sub))}};
+ const on=async()=>{try{if(await Notification.requestPermission()!=='granted'){show('ההתראות חסומות. אפשר לפתוח בהגדרות של האייפון','סגור',close);return}
+  const reg=await navigator.serviceWorker.ready,sub=(await reg.pushManager.getSubscription())||(await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(KEY)}));
+  show('ההתראות פעילות. עכשיו להעתיק את הקוד','העתק',()=>copy(sub))}catch(e){show('שגיאה: '+(e.message||e),'סגור',close)}};
+ if(Notification.permission!=='granted')show('לקבל את מוכנות הבוקר כהתראה?','הפעל',on);
+ else if(!localStorage.getItem('pushsent')||location.search.indexOf('push')>=0)show('להעתיק את קוד ההתראות?','העתק',on);
+})();
 </script>
 </body>
 </html>

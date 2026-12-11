@@ -65,6 +65,23 @@ def test_message_text():
     assert m['title'].startswith('מוכנות ') and 'שינה 5:30' in m['body'] and 'שינה קצרה 2 לילות' in m['body'], m
 
 
+
+def test_deliver_ok_if_any_channel_works():
+    def bad(m): raise OSError('down')
+    sent = []
+    assert M.deliver({'title': 't', 'body': 'b'}, [bad, sent.append]) is True and sent
+
+
+def test_deliver_false_when_all_fail():
+    def bad(m): raise OSError('down')
+    assert M.deliver({'title': 't', 'body': 'b'}, [bad]) is False
+
+
+def test_webpush_payload_has_title_body_url():
+    import json
+    p = json.loads(M.push_payload({'title': 'מוכנות 90', 'body': 'x'}))
+    assert p['title'] == 'מוכנות 90' and p['body'] == 'x' and p['url'].startswith('https://'), p
+
 if __name__ == '__main__':
     bad = 0
     for k, f in list(globals().items()):
