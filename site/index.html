@@ -1218,6 +1218,9 @@ $('#c-sync').onclick=()=>doSync($('#c-sync'));
 if(!VIEW)setTimeout(async()=>{let last=0;try{last=+localStorage.getItem('autoSync')||0}catch(e){}if(Date.now()-last<7200000)return;try{DESK=DESK||await claude.use('desktop')}catch(e){}if(!DESK||!DESK.childProcess)return;try{localStorage.setItem('autoSync',String(Date.now()))}catch(e){}doSync($('#sync'))},2500);
 route();
 (async()=>{await load();sub('fuel',r=>{FUEL=r.sort((a,b)=>a.ts-b.ts);renderFuel()});sub('stitch',r=>{ST=r.sort((a,b)=>a.ts-b.ts);renderSt()});sub('chat',r=>{r=r.filter(x=>x&&x.role&&typeof x.text==='string'&&x.ts);const ids=new Set(r.map(x=>x.ts));CHAT=[...r,...CHAT.filter(c=>!ids.has(c.ts))].sort((a,b)=>a.ts-b.ts);if(!busy&&cur==='coach')renderChat()});sub('answers',r=>{ANS={};r.forEach(x=>ANS[x.id]=x.a);if(cur==='coach')renderQs()})})();
+/* auto sync in the Mac app (Dock): on open, every 30 min, and when the window comes back; only once full-access is granted */
+let AUTO=0;async function autoSync(){if(VIEW||Date.now()-AUTO<25*60e3)return;try{DESK=DESK||await claude.use('desktop')}catch(e){}if(!DESK||!DESK.childProcess||!DESK.permissions)return;let st='';try{st=await DESK.permissions.state('full-access')}catch(e){}if(st!=='granted')return;AUTO=Date.now();const b=$('#sync');b.classList.add('spin');try{await liveSync();await load();exportSnap()}catch(e){console.error(e)}finally{b.classList.remove('spin')}}
+setTimeout(autoSync,4000);setInterval(autoSync,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoSync()});
 }
 </script>
 </body>
