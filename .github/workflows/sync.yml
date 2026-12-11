@@ -38,7 +38,11 @@ jobs:
       - name: Morning readiness push (ntfy)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python sync/morning_notify.py || true
+          WEBPUSH_SUB: ${{ secrets.WEBPUSH_SUB }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: |
+          pip install -q pywebpush || true
+          python sync/morning_notify.py || true
       - name: Commit data
         run: |
           git config user.name "israman-sync"
