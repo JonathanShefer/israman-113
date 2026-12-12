@@ -69,6 +69,48 @@ def test_run_keeps_going_and_does_not_mark_failures():
         assert G.load_done(st) == {'ok'}
 
 
+class AuthErr(Exception):
+    pass
+AuthErr.__name__ = 'GarminConnectAuthenticationError'
+
+
+def test_is_auth_error():
+    assert G.is_auth_error(AuthErr('Username and password are required'))
+    assert not G.is_auth_error(ConnectionError('offline'))
+
+
+def test_login_alert_once_per_failure_streak():
+    sent = []
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, 'a.json')
+        G.login_alert(False, p, sent.append)
+        G.login_alert(False, p, sent.append)
+        assert len(sent) == 1 and 'Garmin' in sent[0]['title']
+        G.login_alert(True, p, sent.append)      # login works again: streak over
+        G.login_alert(False, p, sent.append)
+        assert len(sent) == 2
+
+
+def test_login_alert_retries_when_send_fails():
+    calls = []
+    def bad(m):
+        calls.append(m); raise RuntimeError('push down')
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, 'a.json')
+        G.login_alert(False, p, bad)
+        G.login_alert(False, p, bad)
+        assert len(calls) == 2
+
+
+def test_daily_check_due():
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, 'a.json')
+        assert G.check_due(p, '2026-12-12')
+        G.mark_checked(p, '2026-12-12')
+        assert not G.check_due(p, '2026-12-12')
+        assert G.check_due(p, '2026-12-13')
+
+
 if __name__ == '__main__':
     bad = 0
     for k, f in list(globals().items()):

@@ -14,6 +14,7 @@ CONF = os.path.expanduser('~/.config/intervals')
 ENV = os.path.join(CONF, '.env')
 STATE = os.path.join(CONF, 'geoid_garmin.json')
 TOKENS = os.path.join(CONF, 'garminconnect')
+ALERT = os.path.join(CONF, 'geoid_garmin_alert.json')  # {"alerted": bool, "checked": "YYYY-MM-DD"}
 RIDES = {'Ride', 'VirtualRide', 'GravelRide', 'MountainBikeRide'}
 DAYS = 14          # look-back window; older rides are left alone
 MIN_SEC = 300      # skip empty test recordings
@@ -73,6 +74,74 @@ def run(acts, done, fetch, upload, state=STATE):
     return n
 
 
+# ---- login alert: one iPhone push per failure streak, login checked at least once a day ----
+LOGIN_MSG = {'title': 'Garmin: צריך להתחבר שוב',
+             'body': 'רכיבות GEOID לא עולות ל-Garmin. במחשב: ~/.venvs/garmin/bin/python ~/Developer/israman-app/sync/garmin_login.py'}
+
+
+def _load(p):
+    try:
+        return json.load(open(p))
+    except (OSError, ValueError):
+        return {}
+
+
+def _save(p, d):
+    tmp = p + '.tmp'
+    with open(tmp, 'w') as f:
+        json.dump(d, f)
+    os.replace(tmp, p)
+
+
+def is_auth_error(e):
+    return 'Authentication' in type(e).__name__
+
+
+def login_alert(ok, path, send):
+    """ok=False sends LOGIN_MSG once until a later ok=True; a failed send is retried next run."""
+    st = _load(path)
+    if ok:
+        if st.pop('alerted', None):
+            _save(path, st)
+        return
+    if st.get('alerted'):
+        return
+    try:
+        send(dict(LOGIN_MSG))
+    except Exception as e:
+        print('alert failed', type(e).__name__, file=sys.stderr)
+        return
+    st['alerted'] = True
+    _save(path, st)
+    print('login alert sent')
+
+
+def check_due(path, today):
+    return _load(path).get('checked') != today
+
+
+def mark_checked(path, today):
+    st = _load(path)
+    st['checked'] = today
+    _save(path, st)
+
+
+def push(m):
+    """Send m through the site's Web Push (same channel as the morning push), from local secrets."""
+    vap = {}
+    for line in open(os.path.join(CONF, 'vapid.env')):
+        if '=' in line:
+            k, v = line.strip().split('=', 1)
+            vap[k] = v.strip().strip('"\'')
+    os.environ['VAPID_PRIVATE'] = vap['VAPID_PRIVATE']
+    os.environ['WEBPUSH_SUB'] = open(os.path.join(CONF, 'webpush_sub.json')).read()
+    os.environ.pop('NTFY_TOPIC', None)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import morning_notify as M
+    if not M.deliver(m, M.senders()):
+        raise RuntimeError('push not delivered')
+
+
 # ---- Intervals and Garmin ----
 def env():
     c = {}
@@ -111,10 +180,25 @@ def main():
     oldest = (dt.date.today() - dt.timedelta(days=DAYS)).isoformat()
     acts = intervals(c, 'athlete/%s/activities?oldest=%s' % (c['INTERVALS_ATHLETE_ID'], oldest))
     done = load_done()
-    if not pick(acts, done):
+    today = dt.date.today().isoformat()
+    waiting = pick(acts, done)
+    if not waiting and not check_due(ALERT, today):
         print('no new GEOID rides')
         return
-    n = run(acts, done, lambda a: intervals(c, 'activity/%s/file' % a['id'], raw=True), garmin_uploader())
+    try:
+        upload = garmin_uploader()
+    except Exception as e:
+        if not is_auth_error(e):
+            raise  # network etc.: retried next run, no alert
+        print('garmin login failed:', str(e)[:200], file=sys.stderr)
+        login_alert(False, ALERT, push)
+        return
+    login_alert(True, ALERT, push)
+    mark_checked(ALERT, today)
+    if not waiting:
+        print('no new GEOID rides (login ok)')
+        return
+    n = run(acts, done, lambda a: intervals(c, 'activity/%s/file' % a['id'], raw=True), upload)
     print('done,', n, 'uploaded')
 
 
