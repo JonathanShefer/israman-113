@@ -111,6 +111,12 @@ def test_daily_check_due():
         assert G.check_due(p, '2026-12-13')
 
 
+
+def test_pick_skips_the_copy_garmin_sent_back():
+    a = {'id': 'i1', 'type': 'Ride', 'device_name': 'GEOID CC700P', 'moving_time': 3600, 'source': 'OAUTH_CLIENT'}
+    b = dict(a, id='i2', source='GARMIN_CONNECT')
+    assert [x['id'] for x in G.pick([a, b], set())] == ['i1']
+
 if __name__ == '__main__':
     bad = 0
     for k, f in list(globals().items()):

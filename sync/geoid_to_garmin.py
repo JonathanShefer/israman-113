@@ -26,6 +26,7 @@ class Duplicate(Exception):
 
 def pick(acts, done):
     return [a for a in acts if a.get('type') in RIDES and 'GEOID' in (a.get('device_name') or '')
+            and a.get('source') != 'GARMIN_CONNECT'  # Garmin's own copy of a ride we uploaded
             and (a.get('moving_time') or 0) >= MIN_SEC and a.get('id') not in done]
 
 
