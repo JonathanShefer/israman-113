@@ -602,7 +602,7 @@ function parse(acts,well){
   /* Intervals carries Garmin's HRV, resting HR and sleep (plus manual sleep fixes); Garmin only fills a missing day. Today's resting HR is not final */
   const g=G[r.date];if(g){if(r.hrv==null&&g.hrv!=null)r.hrv=g.hrv;if(r.rhr==null&&g.rhr!=null&&!g.today)r.rhr=g.rhr;if(r.sl==null&&g.sleepH!=null)r.sl=g.sleepH}});
  A.forEach(a=>{const d=DM[a.date];if(d)d.L[a.sp]+=a.L});
- rows.forEach((r,i)=>{const sl=(k,a,b)=>rows.slice(Math.max(0,i-a),i+b).map(x=>x[k]);r.h7=avg(sl('hrv',6,1));const b=sl('hrv',60,0);r.bm=avg(b);r.bs=sd(b);r.r7=avg(sl('rhr',6,1));r.rb=avg(sl('rhr',60,0));r.s7=avg(sl('sl',6,1));r.tsb=r.ctl!=null&&r.atl!=null?r.ctl-r.atl:null;r.acwr=r.ctl?r.atl/r.ctl:null});
+ rows.forEach((r,i)=>{const sl=(k,a,b)=>rows.slice(Math.max(0,i-a),i+b).map(x=>x[k]);const bw=k=>rows.slice(Math.max(0,i-67),Math.max(0,i-7)).map(x=>x[k]);/* base = 60 days before this week */r.h7=avg(sl('hrv',6,1));const b=bw('hrv');r.bm=avg(b);r.bs=sd(b);r.r7=avg(sl('rhr',6,1));r.rb=avg(bw('rhr'));r.s7=avg(sl('sl',6,1));r.tsb=r.ctl!=null&&r.atl!=null?r.ctl-r.atl:null;r.acwr=r.ctl?r.atl/r.ctl:null});
  // category stats for anomaly / peak marks
  const by={};A.forEach(a=>{const e=effOf(a);if(e!=null&&!a.imp)(by[a.cat]=by[a.cat]||[]).push(e)});
  A.forEach(a=>{const e=effOf(a),L=by[a.cat];a.eff=e;a.mark=null;if(e!=null&&L&&L.length>=5){const z=(e-avg(L))/(sd(L)||1);if(z>=1.6)a.mark='peak';if(z<=-1.6)a.mark='anom'}if(a.dc!=null&&a.dc>10&&!a.v)a.mark='anom'});
@@ -696,7 +696,7 @@ function readyScore(d){const r=DM[d]||DM[addS(d,-1)];if(!r)return null;const g=G
  if(n3>=2){fS=1;pen(22,'שינה קצרה '+n3+' לילות')}else if(sl!=null&&sl<6)pen(12,'שינה קצרה');else if(sl!=null&&sl<7)pen(5,'שינה מתחת ל-7');
  if(g.sleepScore!=null&&g.sleepScore<70)pen(5,'ציון שינה נמוך');
  if(g.bbHi!=null){if(g.bbHi<40)pen(12,'Body Battery נמוך');else if(g.bbHi<60)pen(4,'Body Battery בינוני')}
- if(r.tsb!=null){if(r.tsb<-30){fL=1;pen(15,'עייפות (TSB)')}else if(r.tsb<-22)pen(5,'TSB נמוך')}
+ if(r.tsb!=null&&r.tsb<-30){fL=1;pen(15,'עייפות (TSB)')}/* -10..-30 = planned build */
  if(r.acwr!=null){if(r.acwr>1.5){fL=1;pen(10,'ACWR גבוה')}else if(r.acwr>1.3)pen(4,'ACWR גבוה')}
  {const p=DM[addS(r.date,-3)];if(p&&r.tsb!=null&&p.tsb!=null&&r.tsb-p.tsb>=5&&((r.h7!=null&&p.h7!=null&&r.bs&&p.h7-r.h7>=.5*r.bs)||(r.r7!=null&&p.r7!=null&&r.r7-p.r7>=2)))pen(4,'צורה ▲ אבל הגוף ▼')}
  s=Math.max(0,Math.min(100,Math.round(s)));const two=fH&&fR,nf=fH+fR+fS+fL;if(two)s=Math.min(s,45);else if(nf>=2)s=Math.min(s,54);else if(fS)s=Math.min(s,64);else if(nf)s=Math.min(s,74);

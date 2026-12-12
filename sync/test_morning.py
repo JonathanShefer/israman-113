@@ -6,7 +6,7 @@ import morning_notify as M
 TODAY = dt.date(2026, 12, 11)
 
 
-def snap(days=70, hrv=None, rhr=None, sl=None, garmin=None, fix=None):
+def snap(days=70, hrv=None, rhr=None, sl=None, garmin=None, fix=None, ctl=60, atl=60):
     """Snapshot like site/data.json: wellness rows YYYY-MM-DD|ctl|atl|hrv|rhr|sleepH|score|weight|vo2."""
     rows = []
     for i in range(days, -1, -1):
@@ -14,7 +14,7 @@ def snap(days=70, hrv=None, rhr=None, sl=None, garmin=None, fix=None):
         h = (hrv or {}).get(i, 48 if i % 2 else 52)
         r = (rhr or {}).get(i, 54)
         s = (sl or {}).get(i, 7.5)
-        rows.append('%s|60|60|%s|%s|%s|85||' % (d.isoformat(), h, r, s))
+        rows.append('%s|%s|%s|%s|%s|%s|85||' % (d.isoformat(), ctl, atl, h, r, s))
     data = {'docs': {'data/well': {'rows': [';'.join(rows)]}, 'fix/main': {'sleep': fix or {}}}, 'cols': {'inc': []}}
     g = {'d': garmin if garmin is not None else {TODAY.isoformat(): {'sleepH': 7.5, 'today': True}}}
     return data, g
@@ -29,6 +29,28 @@ def test_hrv_low_and_rhr_high_caps_at_45():
     data, g = snap(hrv={i: 35 for i in range(7)}, rhr={0: 62, 1: 62})
     r = M.ready(data, g, TODAY)
     assert r['score'] <= 45 and r['todo'] == 'יום-יומיים קלים', r
+
+
+def test_planned_build_tsb_is_not_penalised():
+    r = M.ready(*snap(ctl=95, atl=123), TODAY)  # TSB -28, ACWR 1.29: inside the protocol build range -10..-30
+    assert r['score'] == 100 and not r['why'], r
+
+
+def test_tsb_below_minus_30_still_penalised():
+    r = M.ready(*snap(ctl=95, atl=130), TODAY)  # TSB -35
+    assert 'עייפות (TSB)' in r['why'] and r['score'] <= 74, r
+
+
+def test_baseline_excludes_current_week():
+    # a 7-day HRV dip must not pull its own baseline down
+    DM, _ = M.days(*snap(hrv={i: 30 for i in range(7)}))
+    r = DM[TODAY.isoformat()]
+    assert abs(r['bm'] - 50) < 0.6, r['bm']
+
+
+def test_rhr_rise_this_week_is_seen_against_older_base():
+    DM, _ = M.days(*snap(rhr={i: 60 for i in range(6)}))
+    assert abs(DM[TODAY.isoformat()]['rb'] - 54) < 0.01
 
 
 def test_rhr_high_one_day_is_not_a_flag():

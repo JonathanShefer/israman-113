@@ -71,8 +71,9 @@ def days(data, garmin):
         rows.append(r)
     for i, r in enumerate(rows):
         sl = lambda k, a, b: [x[k] for x in rows[max(0, i - a):i + b]]
-        r['h7'] = avg(sl('hrv', 6, 1)); b = sl('hrv', 60, 0); r['bm'] = avg(b); r['bs'] = sd(b)
-        r['r7'] = avg(sl('rhr', 6, 1)); r['rb'] = avg(sl('rhr', 60, 0))
+        base = lambda k: [x[k] for x in rows[max(0, i - 67):max(0, i - 7)]]  # 60 days before this week (same as app parse())
+        r['h7'] = avg(sl('hrv', 6, 1)); b = base('hrv'); r['bm'] = avg(b); r['bs'] = sd(b)
+        r['r7'] = avg(sl('rhr', 6, 1)); r['rb'] = avg(base('rhr'))
         r['tsb'] = r['ctl'] - r['atl'] if r['ctl'] is not None and r['atl'] is not None else None
         r['acwr'] = r['atl'] / r['ctl'] if r['ctl'] and r['atl'] is not None else None
     return {r['date']: r for r in rows}, G
@@ -125,8 +126,7 @@ def ready(data, garmin, today):
         if g['bbHi'] < 40: pen(12, 'Body Battery נמוך')
         elif g['bbHi'] < 60: pen(4, 'Body Battery בינוני')
     if r['tsb'] is not None:
-        if r['tsb'] < -30: fl['L'] = 1; pen(15, 'עייפות (TSB)')
-        elif r['tsb'] < -22: pen(5, 'TSB נמוך')
+        if r['tsb'] < -30: fl['L'] = 1; pen(15, 'עייפות (TSB)')  # -10..-30 is the planned build range: no penalty
     if r['acwr'] is not None:
         if r['acwr'] > 1.5: fl['L'] = 1; pen(10, 'ACWR גבוה')
         elif r['acwr'] > 1.3: pen(4, 'ACWR גבוה')
