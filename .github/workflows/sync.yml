@@ -43,6 +43,14 @@ jobs:
         run: |
           pip install -q pywebpush || true
           python sync/morning_notify.py || true
+      - name: Post-workout push
+        env:
+          WEBPUSH_SUB: ${{ secrets.WEBPUSH_SUB }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          INTERVALS_API_KEY: ${{ secrets.INTERVALS_API_KEY }}
+          INTERVALS_ATHLETE_ID: ${{ secrets.INTERVALS_ATHLETE_ID }}
+        run: python sync/post_notify.py || true
       - name: Commit data
         run: |
           git config user.name "israman-sync"

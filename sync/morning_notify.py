@@ -8,7 +8,7 @@ Env (secrets): NTFY_TOPIC for ntfy; WEBPUSH_SUB + VAPID_PRIVATE for the site's o
 import datetime as dt, json, math, os, sys, urllib.request
 
 SITE = 'https://jonathanshefer.github.io/israman-113/'
-COACH = 'https://claude.ai/artifact/Br6FeyGiAhRBL2fEaqew2d'  # tapping the push opens the coach chat
+COACH = 'https://jonathanshefer.github.io/israman-113/'  # tapping opens the home-screen app (an iPhone web app cannot open claude.ai from a push)
 
 
 def full(x):
@@ -355,7 +355,12 @@ def main():
     if not m:
         print('notify: nothing to send'); return
     if deliver(m, S):
-        json.dump({'last': today.isoformat()}, open(st_path, 'w'))
+        try:
+            st = json.load(open(st_path))  # keep other keys (post_notify's 'post' list)
+        except Exception:
+            st = {}
+        st['last'] = today.isoformat()
+        json.dump(st, open(st_path, 'w'), ensure_ascii=False)
         print('notify: sent', m['title'])
 
 

@@ -31,6 +31,11 @@ PWA_BODY = r"""<div id="pushbar" hidden><span id="pushtxt"></span><button id="pu
  if(Notification.permission!=='granted')show('לקבל את מוכנות הבוקר כהתראה?','הפעל',on);
  else if(!localStorage.getItem('pushsent')||location.search.indexOf('push')>=0)show('להעתיק את קוד ההתראות?','העתק',on);
 })();
+/* a push link ?s=YYYY-MM-DD_HH_SP opens that session's drawer once the sessions view has drawn its cards (ids: date_hour_sport_index) */
+(()=>{const q=new URLSearchParams(location.search).get('s');if(!q)return;const[d,h,sp]=q.split('_');let n=0;
+ if(location.hash!=='#sessions')location.hash='#sessions';
+ const t=setInterval(()=>{n++;const el=document.querySelector('[data-id^="'+d+'_'+h+'_'+sp+'_"]')||[...document.querySelectorAll('[data-id^="'+d+'_"]')].find(e=>e.dataset.id.split('_')[2]===sp);
+  if(!el&&n<120)return;clearInterval(t);history.replaceState(null,'',location.pathname+'#sessions');if(el&&typeof openS==='function')openS(el.dataset.id)},250)})();
 </script>
 """.replace('__VAPID__', VAPID_PUBLIC)
 if 'rel="manifest"' not in s:
