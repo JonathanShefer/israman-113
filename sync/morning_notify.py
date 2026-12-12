@@ -299,6 +299,28 @@ def vapid_key(raw):
     return ec.derive_private_key(n, ec.SECP256R1())
 
 
+def record(kind, m, path='site/push.json', at=None, keep=30):
+    """Save a sent push (title, body, and for a workout its session keys) so the site and app can show it in words."""
+    try:
+        d = json.load(open(path))
+        assert isinstance(d, dict)
+    except Exception:
+        d = {}
+    if at is None:
+        try:
+            from zoneinfo import ZoneInfo
+            at = dt.datetime.now(ZoneInfo('Asia/Jerusalem')).strftime('%Y-%m-%dT%H:%M')
+        except Exception:
+            at = (dt.datetime.utcnow() + dt.timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M')
+    e = {'at': at, 'title': m['title'], 'body': m['body']}
+    if m.get('keys'):
+        e['keys'] = list(m['keys'])
+    d[kind] = (d.get(kind) or [])[-(keep - 1):] + [e]
+    tmp = path + '.tmp'
+    json.dump(d, open(tmp, 'w'), ensure_ascii=False, separators=(',', ':'))
+    os.replace(tmp, path)
+
+
 def deliver(m, senders):
     """True when at least one channel took the message."""
     ok = False
@@ -361,6 +383,10 @@ def main():
             st = {}
         st['last'] = today.isoformat()
         json.dump(st, open(st_path, 'w'), ensure_ascii=False)
+        try:
+            record('morning', m)
+        except Exception as e:
+            print('notify: record failed', type(e).__name__)
         print('notify: sent', m['title'])
 
 

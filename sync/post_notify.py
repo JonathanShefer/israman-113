@@ -817,7 +817,7 @@ def render(u, c):
     body = fit(ev['l1'], ev.get('l2a') or '', ev.get('l2b') or '', l3, bs['items'], 'מחר קל' if bs['trig'] else '',
                acts[0], extra=extra, suffix=suffix)
     i = sid(u['key'])
-    return {'title': title, 'body': body, 'verdict': verdict, 'key': u['key'],
+    return {'title': title, 'body': body, 'verdict': verdict, 'key': u['key'], 'keys': [s['key'] for s in u['members']],
             'url': SITE + '?s=' + urllib.parse.quote(i) + '#sessions', 'tag': 'post-' + i}
 
 
@@ -950,7 +950,13 @@ def main(argv):
     c = load_ctx(site, None)
 
     def send(m):
-        return M.deliver(m, S)
+        ok = M.deliver(m, S)
+        if ok:
+            try:
+                M.record('post', m, os.path.join(site, 'push.json'))
+            except Exception as e:
+                print('post: record failed', type(e).__name__)
+        return ok
     if state.get('post') and due(c, set(state['post'])):
         c.thr = thresholds()
     new = run(c, state, send)

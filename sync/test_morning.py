@@ -181,6 +181,25 @@ def test_plan_hour_follows_recent_weeks():
     p = M.plan(acts_data(rows), TODAY)
     assert p[0]['hour'] == 16, p
 
+
+def test_record_keeps_the_newest_of_each_kind():
+    import json, tempfile
+    path = os.path.join(tempfile.mkdtemp(), 'push.json')
+    for i in range(35):
+        M.record('post', {'title': 't%d' % i, 'body': 'b', 'keys': ['k%d' % i]}, path, at='2026-12-12T%02d:00' % (i % 24))
+    M.record('morning', {'title': 'm', 'body': 'line1\nline2'}, path, at='2026-12-12T07:00')
+    d = json.load(open(path))
+    assert len(d['post']) == 30 and d['post'][-1]['title'] == 't34' and d['post'][-1]['keys'] == ['k34']
+    assert d['morning'] == [{'at': '2026-12-12T07:00', 'title': 'm', 'body': 'line1\nline2'}]
+
+
+def test_record_survives_a_broken_file():
+    import json, tempfile
+    path = os.path.join(tempfile.mkdtemp(), 'push.json')
+    open(path, 'w').write('{not json')
+    M.record('morning', {'title': 'm', 'body': 'b'}, path, at='2026-12-12T07:00')
+    assert json.load(open(path))['morning'][0]['title'] == 'm'
+
 if __name__ == '__main__':
     bad = 0
     for k, f in list(globals().items()):

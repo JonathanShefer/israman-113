@@ -662,6 +662,11 @@ def test_payload_json():
     assert set(p) == {'title', 'body', 'url', 'tag'} and p['tag'] == 'post-2026-12-12_06_B'
 
 
+def test_render_lists_every_session_of_the_unit():
+    m = show('2026-12-05 18|R', '2026-12-06T08:00')
+    assert m['keys'] == ['2026-12-05 16|B', '2026-12-05 17|B', '2026-12-05 18|R'], m.get('keys')
+
+
 if __name__ == '__main__':
     bad = n = 0
     for k, f in list(globals().items()):

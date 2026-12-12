@@ -245,6 +245,8 @@ th.s.on.asc::after{content:" ↑"}
 .kv b{font:700 19px/1.1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .kv small{font-size:12px;color:var(--ink-3)}
 .kv em{font-style:normal;font-size:12px}
+.pushc{margin-top:14px;display:grid;gap:6px}.pushc[hidden]{display:none}.pushc .pm{font-size:12px;color:var(--ink-3)}.pushc b{font-size:15px}.pushc p{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.dsum{margin:14px 0 12px;padding:12px 14px;border-radius:14px;background:rgba(229,32,46,.08);box-shadow:inset 0 0 0 1px rgba(229,32,46,.25);display:grid;gap:4px;font-size:13.5px;line-height:1.55}.dsum b{font-size:14px}
 .kv .kh{font-style:normal;font-size:11px;line-height:1.35;color:var(--ink-3);margin-top:4px}
 .sect{margin-top:22px;display:grid;gap:10px}
 .sect h3{font-size:13px;color:var(--ink-2);font-weight:500}
@@ -420,6 +422,7 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
  </div>
  <div class="wrap">
   <div class="grid g4 kpis" id="kpis"></div>
+  <div class="card pushc" id="h-push" hidden></div>
   <button class="mtog" type="button" data-for="kpis2" aria-expanded="false" aria-controls="kpis2">עוד 4 מדדים</button>
   <div class="grid g4 pcol" id="kpis2" style="margin-top:14px"></div>
   <div class="grid g21" style="margin-top:16px">
@@ -711,12 +714,17 @@ function readyScore(d){const r=DM[d]||DM[addS(d,-1)];if(!r)return null;const g=G
  s=Math.max(0,Math.min(100,Math.round(s)));const two=fH&&fR,nf=fH+fR+fS+fL;if(two)s=Math.min(s,45);else if(nf>=2)s=Math.min(s,54);else if(fS)s=Math.min(s,64);else if(nf)s=Math.min(s,74);
  const lbl=s>=75?'גבוהה':s>=55?'בינונית':'נמוכה',todo=two?'יום-יומיים קלים':s>=75?'אפשר איכות כמתוכנן':s>=55?'כמתוכנן, בלי להוסיף עצימות':'יום קל או מנוחה פעילה';
  return{score:s,lbl,todo,why,miss,two,old:r.date<addS(d,-1)?r.date:null}}
+/* the last push sent (morning readiness or after a workout), in words, on the home screen; from today or yesterday only */
+const pushWhen=at=>{const d=at.slice(0,10),td=ymd(today);return(d===td?'היום':d===addS(td,-1)?'אתמול':WD[wd(d)]+' '+fmtD(d))+' '+at.slice(11,16)};
+function pushCard(){const el=$('#h-push');if(!el)return;const L=[...(PUSH.morning||[]).map(x=>({...x,k:'בוקר'})),...(PUSH.post||[]).map(x=>({...x,k:'אחרי אימון'}))].filter(x=>x&&x.at&&x.body).sort((x,y)=>x.at<y.at?-1:1);const x=L[L.length-1];
+ if(!x||x.at.slice(0,10)<addS(ymd(today),-1)){el.hidden=true;return}el.hidden=false;el.innerHTML=`<span class="pm">${T('ההתראה האחרונה · '+x.k+' · '+pushWhen(x.at))}</span><b>${T(x.title)}</b><p>${String(x.body).split('\n').map(T).join('<br>')}</p>`}
 function readyNow(d){const r=readyScore(d);if(r)r.why=streaks([...Array(14)].map((_,i)=>i?((readyScore(addS(d,-i))||{}).why||[]):r.why));return r}
 function readiness(){const t=DAYS[DAYS.length-1];if(!t)return null;const fl=[];if(t.h7!=null&&t.bm!=null&&t.bs!=null&&t.h7<t.bm-.5*t.bs)fl.push('HRV של 7 ימים מתחת לטווח');if(t.rhr!=null&&t.rb!=null&&t.rhr>=t.rb+5)fl.push('דופק מנוחה גבוה ב-5');if(t.s7!=null&&t.s7<6)fl.push('שינה מתחת ל-6 שעות');if(t.tsb!=null&&t.tsb<-30)fl.push('TSB מתחת ל -30');if(t.acwr!=null&&t.acwr>1.5)fl.push('ACWR מעל 1.5');{const g=G[t.date];if(g&&g.bbHi!=null&&g.bbHi<40)fl.push('Body Battery בבוקר מתחת ל-40')}
  const wa=[];if(!fl.length&&t.h7!=null&&t.bm!=null&&t.h7<t.bm)wa.push('HRV מעט מתחת לבסיס');{const j=A.filter(a=>a.sp==='R'&&!a.imp&&a.date>=addS(t.date,-6)).map(a=>longJump(A,a)).filter(Boolean).pop();if(j)wa.push('ריצה ארוכה +'+j.pct+'% מהארוכה ב-30 יום ('+j.prev+' ק"מ)')}const lvl=fl.length>=2?2:fl.length||wa.length?1:0;return{t,fl,wa,lvl,txt:['מוכן לעבודה','להמשיך לפי התוכנית ולעקוב','להוריד עומס יום או יומיים'][lvl]}}
 
 /* ---------- home ---------- */
 function home(){
+ try{pushCard()}catch(e){}
  const r=readiness(),t=r&&r.t;$('#h-days').textContent=Math.max(0,days(today,RACE));
  $('#h-sub').innerHTML=T(`יעד: מתחת ל-6 שעות${C.goal&&C.goal.total?', תכנון '+C.goal.total:''}. ${Math.max(0,days(today,CAMP))} ימים למחנה באילת.`);
  if(r){const c=['var(--ok)','var(--warn)','var(--red)'][r.lvl];$('#h-ready').style.setProperty('--c',c);$('#h-ready').innerHTML=`<i></i><span><b>${esc(r.txt)}</b> · ${T((r.fl.concat(r.wa)).join(' · ')||'כל המדדים בטווח')}</span>`}
@@ -930,6 +938,7 @@ function openS(id){const a=A.find(x=>x.id===id);if(!a)return;const same=A.filter
  const sw=A.filter(x=>wd(x.date)===wd(a.date)&&x.date<a.date&&x.sp===a.sp&&!x.imp).slice(-3).reverse();
  const cn=(C.catNotes||{})[a.cat]||'';
  $('#d-body').innerHTML=`<div class="dh"><span class="small">${T(WD[wd(a.date)]+' '+fmtD(a.date)+' · '+SP[a.sp]+' · '+(CAT[a.cat]||a.cat)+(a.v?' · בבית':''))}</span><h2>${T(a.name)}</h2>${a.st?`<span class="bd c" style="justify-self:start;white-space:normal">${T(a.st.label)}</span>`:''}${a.mark==='peak'?'<span class="bd c" style="justify-self:start">▲ שיא מסוגו</span>':a.mark==='anom'?'<span class="bd r" style="justify-self:start">▼ חריג מהרגיל</span>':''}${(j=>j?`<span class="bd r" style="justify-self:start;white-space:normal">${T('ריצה ארוכה +'+j.pct+'% מהארוכה ב-30 הימים שלפני ('+j.prev+' ק"מ). שומרים על האכילס')}</span>`:'')(longJump(A,a))}${a.imp?'<p class="small">האימון הזה לא נרשם ב-Intervals. הוא נוסף לפי השגרה הקבועה (שעה, עומס משוער 18).</p>':''}</div>
+ ${(p=>p?`<div class="dsum"><b>${T(p.title)}</b>${String(p.body).split('\n').filter((l,i)=>i>0&&!/^בוקר/.test(l)).map(l=>`<span>${T(l)}</span>`).join('')}</div>`:'')((PUSH.post||[]).filter(p=>(p.keys||[]).includes(a.date+' '+a.hour+'|'+a.sp)).pop())}
  <div class="kv">${kv.map(k=>`<div><small>${T(k[0])}</small><b><bdi dir="ltr">${esc(k[1])}</bdi></b>${k[2]||''}${k[3]?`<i class="kh">${T(k[3])}</i>`:''}</div>`).join('')}</div><div id="d-cmp"></div>${zz}${lz}
  ${prev.length?`<div class="sect"><h3>${T('אותו סוג, לאורך זמן ('+(CAT[a.cat]||a.cat)+')')}</h3><div class="hist">${hist.map(x=>`<div class="${x.id===a.id?'me':''}"><span class="num">${fmtD(x.date)}</span><span>${T(x.name)}</span><span class="num">${P([m(x),x.hr?'♥'+x.hr:'',x.tp!=null?x.tp+'°':''])}</span></div>`).join('')}</div></div>`:''}
  ${sw.length?`<div class="sect"><h3>${T('אותו יום ('+WD[wd(a.date)]+') בשבועות הקודמים')}</h3><div class="hist">${sw.map(x=>`<div><span class="num">${fmtD(x.date)}</span><span>${T(CAT[x.cat]||x.name)}</span><span class="num">${P([hm(x.min/60),m(x),x.hr?'♥'+x.hr:''])}</span></div>`).join('')}</div></div>`:''}
@@ -939,7 +948,7 @@ function openS(id){const a=A.find(x=>x.id===id);if(!a)return;const same=A.filter
  $('#d-save').onclick=async()=>{const v=$('#d-note').value;if(!db){toast('השמירה לא זמינה בתצוגה הזאת');return}try{await db.collection('notes').doc(nk.replace(/[^\w-]/g,'_')).set({k:nk,t:v,ts:Date.now()});NOTES[nk]=v;toast('ההערה נשמרה')}catch(e){toast('השמירה נכשלה')}};
  $('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');try{renderCmp(a)}catch(e){console.error(e)}setTimeout(()=>$('#d-x').focus(),50)}
 function closeS(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true')}
-let NOTES={},RAWW=[],DESK=null,LAPS={},KC={},G={},FIX={},FIXP={};
+let PUSH={},NOTES={},RAWW=[],DESK=null,LAPS={},KC={},G={},FIX={},FIXP={};
 /* sources: sync/SOURCES.md. Sessions, laps, streams, load = Intervals. Day calories, sleep, HRV, RHR, steps, stress, Body Battery = Garmin when present, else Intervals/estimate. Never sum the two. */
 const kcBase=()=>C.baseKcal||2250,kcStr=()=>C.strKcal||350;
 /* Garmin total already includes recorded workouts; strength that is only imputed (not on the watch) is added on top */
@@ -1293,7 +1302,8 @@ async function load(){const b=$('#sync');b.classList.add('spin');
   try{KC=await fetch('kcal.json',{cache:'no-store'}).then(r=>r.ok?r.json():{})}catch(e){KC={}}try{const kq=await db.collection('kcal').get();(kq.docs||[]).map(d=>d.data?d.data():d).sort((x,y)=>(x.at||'')<(y.at||'')?-1:1).forEach(x=>Object.assign(KC,x.m||{}))}catch(e){}
   G={};try{Object.assign(G,(await fetch('garmin.json',{cache:'no-store'}).then(r=>r.ok?r.json():{})).d||{})}catch(e){}
   try{const gq=await db.collection('garmin').get();(gq.docs||[]).map(d=>d.data?d.data():d).forEach(x=>Object.assign(G,x.d||{}))}catch(e){}
-  FIX={};FIXP={};try{const fx=await db.doc('fix/main').get();const fd=fx&&fx.data?fx.data():fx;if(fd){Object.assign(FIX,fd.sleep||{});Object.assign(FIXP,fd.pending||{})}}catch(e){}
+  PUSH={};try{if(VIEW)PUSH=await fetch('push.json',{cache:'no-store'}).then(r=>r.ok?r.json():{});else{const px=await db.doc('push/main').get();PUSH=(px&&px.data?px.data():px)||{}}}catch(e){PUSH={}}
+   FIX={};FIXP={};try{const fx=await db.doc('fix/main').get();const fd=fx&&fx.data?fx.data():fx;if(fd){Object.assign(FIX,fd.sleep||{});Object.assign(FIXP,fd.pending||{})}}catch(e){}
   for(const[d,h]of Object.entries(FIX)){const g=Object.assign({},G[d]||{},{sleepH:+h,fix:1});['deep','rem','light','awake'].forEach(k=>delete g[k]);G[d]=g}
   try{const ns=await db.collection('notes').get();NOTES={};(ns.docs||[]).map(d=>d.data?d.data():d).forEach(n=>{if(n&&n.k)NOTES[n.k]=n.t})}catch(e){}
   C=cd||{};RAWW=((wd_&&wd_.rows)||[]).concat(iw).flatMap(c=>c.split(';')).filter(Boolean);parse(ad.rows.concat(ia),((wd_&&wd_.rows)||[]).concat(iw));A.forEach(a=>{try{a.st=structOf(a)}catch(e){a.st=null}a.kcal=a.sp==='W'?kcStr():(KC[a.date.slice(5)+' '+a.hour+'|'+a.sp]??null)});UPD=up;$('#upd').textContent=up?'עודכן '+fmtD(up):'סנכרון';{let s='';if(uts){const d=new Date(typeof uts==='object'&&uts.seconds?uts.seconds*1000:uts);if(!isNaN(d))s=d.getDate()+'.'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}$('#c-upd').textContent='סונכרן לאחרונה: '+(s||(up?fmtD(up):'לא ידוע'))}blocks();render();
@@ -1315,6 +1325,7 @@ async function liveSync(){
  const old={};RAWW.forEach(s=>{const f=s.split('|');old[fullD(f[0])]=f});
  const well=String(o.well||'').split(';').filter(Boolean).map(s=>{const f=s.split('|'),p=old[fullD(f[0])];return p?f.map((v,i)=>v===''&&p[i]!=null?p[i]:v).join('|'):s}).join(';');
  const now=new Date(),hh=n=>String(n).padStart(2,'0');
+ try{const pr=await DESK.childProcess.exec('curl -s --max-time 15 https://jonathanshefer.github.io/israman-113/push.json',{timeout:20000});const pj=JSON.parse(String(pr.stdout||''));if(pj&&(pj.morning||pj.post)){await db.doc('push/main').set(pj);PUSH=pj}}catch(e){}
  await db.doc('inc/live').set({date:ymd(now)+'T'+hh(now.getHours())+':'+hh(now.getMinutes()),acts:o.acts||[],well:[well],syncedAt:now.toISOString()});
  if(o.streams)for(const [k,v] of Object.entries(o.streams)){try{await db.doc('streams/'+k.replace(/[^0-9A-Za-z]/g,'_')).set({k,h:v.h||null,v:v.v||null,w:v.w||null,syncedAt:now.toISOString()})}catch(e){}}
  if(o.kcal&&Object.keys(o.kcal).length){try{await db.doc('kcal/'+ymd(today)).set({m:o.kcal,at:now.toISOString()})}catch(e){}}
