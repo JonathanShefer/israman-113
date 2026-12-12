@@ -687,6 +687,14 @@ function spark(v,c){v=v.map(x=>x==null||isNaN(x)?null:x);const f=v.filter(x=>x!=
 /* ---------- readiness ---------- */
 /* readiness by the coach protocol: trend flags (HRV week, resting HR 2 days, short sleep 2 of 3 nights, TSB, ACWR);
    HRV low + resting HR high together = 1-2 easy days, whatever the rest says. why = short labels of what is off */
+/*flags*/
+/* streaks: why-lists, today first; a reason seen N days in a row (N>=2) gets "(N ימים)". Digits inside a label are ignored when matching. */
+function streaks(h){const k=x=>x.replace(/[0-9]+/g,'').trim();return(h[0]||[]).map(l=>{let n=1;while(n<h.length&&(h[n]||[]).some(x=>k(x)===k(l)))n++;return n>=2?l+' ('+n+' ימים)':l})}
+/* longJump: a run of 10 km+ that is more than 10% longer than the longest run in the 30 days before it -> {prev,pct}, else null */
+function longJump(A,a){if(!a||a.sp!=='R'||!(a.km>=10))return null;const from=new Date(Date.parse(a.date+'T00:00:00Z')-30*864e5).toISOString().slice(0,10);
+ const ref=A.filter(x=>x!==a&&x.sp==='R'&&!x.imp&&x.km&&x.date<a.date&&x.date>=from);if(!ref.length)return null;const prev=Math.max(...ref.map(x=>x.km));
+ const pct=Math.round((a.km/prev-1)*100);return pct>10?{prev,pct}:null}
+/*/flags*/
 function readyScore(d){const r=DM[d]||DM[addS(d,-1)];if(!r)return null;const g=G[d]||{},y=DM[addS(r.date,-1)]||{};let s=100;const why=[],miss=[];let fH=0,fR=0,fS=0,fL=0;const pen=(v,txt)=>{s-=v;why.push(txt)};
  const hv=g.hrv??r.hrv,lo=r.bm!=null&&r.bs?r.bm-.5*r.bs:null;if(hv==null)miss.push('HRV');
  if(r.h7!=null&&lo!=null&&r.h7<lo){fH=1;pen(12,'HRV שבועי ▼')}else if(hv!=null&&lo!=null){if(hv<r.bm-r.bs)pen(10,'HRV הלילה ▼');else if(hv<lo)pen(5,'HRV הלילה ▼')}
@@ -702,8 +710,9 @@ function readyScore(d){const r=DM[d]||DM[addS(d,-1)];if(!r)return null;const g=G
  s=Math.max(0,Math.min(100,Math.round(s)));const two=fH&&fR,nf=fH+fR+fS+fL;if(two)s=Math.min(s,45);else if(nf>=2)s=Math.min(s,54);else if(fS)s=Math.min(s,64);else if(nf)s=Math.min(s,74);
  const lbl=s>=75?'גבוהה':s>=55?'בינונית':'נמוכה',todo=two?'יום-יומיים קלים':s>=75?'אפשר איכות כמתוכנן':s>=55?'כמתוכנן, בלי להוסיף עצימות':'יום קל או מנוחה פעילה';
  return{score:s,lbl,todo,why,miss,two,old:r.date<addS(d,-1)?r.date:null}}
+function readyNow(d){const r=readyScore(d);if(r)r.why=streaks([...Array(14)].map((_,i)=>i?((readyScore(addS(d,-i))||{}).why||[]):r.why));return r}
 function readiness(){const t=DAYS[DAYS.length-1];if(!t)return null;const fl=[];if(t.h7!=null&&t.bm!=null&&t.bs!=null&&t.h7<t.bm-.5*t.bs)fl.push('HRV של 7 ימים מתחת לטווח');if(t.rhr!=null&&t.rb!=null&&t.rhr>=t.rb+5)fl.push('דופק מנוחה גבוה ב-5');if(t.s7!=null&&t.s7<6)fl.push('שינה מתחת ל-6 שעות');if(t.tsb!=null&&t.tsb<-30)fl.push('TSB מתחת ל -30');if(t.acwr!=null&&t.acwr>1.5)fl.push('ACWR מעל 1.5');{const g=G[t.date];if(g&&g.bbHi!=null&&g.bbHi<40)fl.push('Body Battery בבוקר מתחת ל-40')}
- const wa=[];if(!fl.length&&t.h7!=null&&t.bm!=null&&t.h7<t.bm)wa.push('HRV מעט מתחת לבסיס');const lvl=fl.length>=2?2:fl.length||wa.length?1:0;return{t,fl,wa,lvl,txt:['מוכן לעבודה','להמשיך לפי התוכנית ולעקוב','להוריד עומס יום או יומיים'][lvl]}}
+ const wa=[];if(!fl.length&&t.h7!=null&&t.bm!=null&&t.h7<t.bm)wa.push('HRV מעט מתחת לבסיס');{const j=A.filter(a=>a.sp==='R'&&!a.imp&&a.date>=addS(t.date,-6)).map(a=>longJump(A,a)).filter(Boolean).pop();if(j)wa.push('ריצה ארוכה +'+j.pct+'% מהארוכה ב-30 יום ('+j.prev+' ק"מ)')}const lvl=fl.length>=2?2:fl.length||wa.length?1:0;return{t,fl,wa,lvl,txt:['מוכן לעבודה','להמשיך לפי התוכנית ולעקוב','להוריד עומס יום או יומיים'][lvl]}}
 
 /* ---------- home ---------- */
 function home(){
@@ -720,7 +729,7 @@ function home(){
   const kd=dayKcal,eK=e===ymd(today)?addS(e,-1):e,avg7=x=>Math.round(sum([0,1,2,3,4,5,6].map(i=>kd(addS(x,-i))))/7),cur7=avg7(eK),prv7=avg7(addS(eK,-7)),tr=Math.round(sum(A.filter(a=>a.date>addS(eK,-7)&&a.date<=eK).map(a=>a.kcal||0))/7);
  const td=ymd(today),D21=DAYS.slice(-21),gd=d=>G[d]||{},gt=gd(td),gy=gd(addS(td,-1));
  const gAvg=(k2,n,end)=>{const v=[...Array(n)].map((_,i)=>gd(addS(end||td,-i))[k2]).filter(v=>v!=null);return v.length?avg(v):null};
- const rs=readyScore(td),rsP=readyScore(addS(td,-1));
+ const rs=readyNow(td),rsP=readyScore(addS(td,-1));
  const sleepH=gt.sleepH??(t&&t.sl),sl7=gAvg('sleepH',7)??(t&&t.s7),rem=gt.rem,deep=gt.deep,rem7=gAvg('rem',7),deep7=gAvg('deep',7);
  const hrvN=gt.hrv??(t&&t.hrv),hrv7=gt.hrv7??(t&&t.h7);
  const stY=gy.stress,st7=gAvg('stress',7,addS(td,-1));
@@ -919,7 +928,7 @@ function openS(id){const a=A.find(x=>x.id===id);if(!a)return;const same=A.filter
  const m=a.sp==='B'?x=>x.np?x.np+'W':'':x=>x.pace?pace(x.pace):'';
  const sw=A.filter(x=>wd(x.date)===wd(a.date)&&x.date<a.date&&x.sp===a.sp&&!x.imp).slice(-3).reverse();
  const cn=(C.catNotes||{})[a.cat]||'';
- $('#d-body').innerHTML=`<div class="dh"><span class="small">${T(WD[wd(a.date)]+' '+fmtD(a.date)+' · '+SP[a.sp]+' · '+(CAT[a.cat]||a.cat)+(a.v?' · בבית':''))}</span><h2>${T(a.name)}</h2>${a.st?`<span class="bd c" style="justify-self:start;white-space:normal">${T(a.st.label)}</span>`:''}${a.mark==='peak'?'<span class="bd c" style="justify-self:start">▲ שיא מסוגו</span>':a.mark==='anom'?'<span class="bd r" style="justify-self:start">▼ חריג מהרגיל</span>':''}${a.imp?'<p class="small">האימון הזה לא נרשם ב-Intervals. הוא נוסף לפי השגרה הקבועה (שעה, עומס משוער 18).</p>':''}</div>
+ $('#d-body').innerHTML=`<div class="dh"><span class="small">${T(WD[wd(a.date)]+' '+fmtD(a.date)+' · '+SP[a.sp]+' · '+(CAT[a.cat]||a.cat)+(a.v?' · בבית':''))}</span><h2>${T(a.name)}</h2>${a.st?`<span class="bd c" style="justify-self:start;white-space:normal">${T(a.st.label)}</span>`:''}${a.mark==='peak'?'<span class="bd c" style="justify-self:start">▲ שיא מסוגו</span>':a.mark==='anom'?'<span class="bd r" style="justify-self:start">▼ חריג מהרגיל</span>':''}${(j=>j?`<span class="bd r" style="justify-self:start;white-space:normal">${T('ריצה ארוכה +'+j.pct+'% מהארוכה ב-30 הימים שלפני ('+j.prev+' ק"מ). שומרים על האכילס')}</span>`:'')(longJump(A,a))}${a.imp?'<p class="small">האימון הזה לא נרשם ב-Intervals. הוא נוסף לפי השגרה הקבועה (שעה, עומס משוער 18).</p>':''}</div>
  <div class="kv">${kv.map(k=>`<div><small>${T(k[0])}</small><b><bdi dir="ltr">${esc(k[1])}</bdi></b>${k[2]||''}</div>`).join('')}</div><div id="d-cmp"></div>${zz}${lz}
  ${prev.length?`<div class="sect"><h3>${T('אותו סוג, לאורך זמן ('+(CAT[a.cat]||a.cat)+')')}</h3><div class="hist">${hist.map(x=>`<div class="${x.id===a.id?'me':''}"><span class="num">${fmtD(x.date)}</span><span>${T(x.name)}</span><span class="num">${P([m(x),x.hr?'♥'+x.hr:'',x.tp!=null?x.tp+'°':''])}</span></div>`).join('')}</div></div>`:''}
  ${sw.length?`<div class="sect"><h3>${T('אותו יום ('+WD[wd(a.date)]+') בשבועות הקודמים')}</h3><div class="hist">${sw.map(x=>`<div><span class="num">${fmtD(x.date)}</span><span>${T(CAT[x.cat]||x.name)}</span><span class="num">${P([hm(x.min/60),m(x),x.hr?'♥'+x.hr:''])}</span></div>`).join('')}</div></div>`:''}
@@ -1129,7 +1138,7 @@ function recovery(){
  const D=DAYS.slice(-42);const x=D.map(d=>d.date);const t=DAYS[DAYS.length-1];const ft=d=>WD[wd(d)]+' '+fmtD(d);const td=ymd(today),gd=d=>G[d]||{},gt=gd(td),gA=(k2,n,end)=>{const v=[...Array(n)].map((_,i)=>gd(addS(end||td,-i))[k2]).filter(v=>v!=null);return v.length?avg(v):null};
  const na=(id,now,av,base)=>{const el=$(id);if(!el)return;const ph=el.closest('.panel').querySelector('.ph');let b=ph.querySelector('.na');if(!b){b=document.createElement('div');b.className='na';ph.insertBefore(b,ph.children[1]||null)}b.innerHTML=`<span>${T('היום')} <b>${now==null?'-':esc(String(now))}</b></span><span>${T('ממוצע 7')} <b>${av==null?'-':esc(String(av))}</b></span>`+(base!=null?`<span>${T('בסיס')} <b>${esc(String(base))}</b></span>`:'')};
  const sl14=avg(DAYS.slice(-14).map(d=>d.sl));const lowN=DAYS.slice(-14).filter(d=>d.sl!=null&&d.sl<6).length;
- const hN=gt.hrv??t.hrv,slN=gt.sleepH??t.sl,sl7=gA('sleepH',7)??t.s7,rs=readyScore(td);
+ const hN=gt.hrv??t.hrv,slN=gt.sleepH??t.sl,sl7=gA('sleepH',7)??t.s7,rs=readyNow(td);
  $('#r-stats').innerHTML=[stat(rs?rs.score:'','מוכנות לאימון היום',rs?rs.todo:'',rs&&rs.score>=75?'up':rs&&rs.score<55?'dn':'wa'),stat(hN??'','HRV הלילה','ממוצע 7: '+r1(gt.hrv7??t.h7)+' · בסיס '+r1(t.bm),hN!=null&&t.bm!=null&&hN<t.bm-.5*(t.bs||0)?'wa':'up'),stat(slN!=null?hm(slN):'','שינה הלילה',(gt.rem!=null?'REM '+gt.rem+"' · עמוקה "+gt.deep+"' · ":'')+'ממוצע 7: '+(sl7!=null?hm(sl7):'-'),slN<6?'dn':slN<7?'wa':'up'),stat(t.rhr??'','דופק מנוחה היום','ממוצע 7: '+r1(t.r7)+' · בסיס '+r1(t.rb),t.rhr>=t.rb+5?'dn':t.rhr>=t.rb+3?'wa':'')].join('');
  {const ar=v=>v>0?'▲':v<0?'▼':'=',L=[],lo=t.bm!=null?t.bm-.5*(t.bs||0):null,hi=t.bm!=null?t.bm+.5*(t.bs||0):null,n14=DAYS.slice(-14).filter(d=>d.sl!=null).length;
   if(rs)L.push({id:'rdy',imp:6,k:'מוכנות',st:rs.score>=75?'up':rs.score<55?'dn':'wa',a:'',s:`${rs.score}. ${rs.todo}`,b:rs.score>=75?'מוכן לאימון':rs.score<55?'יום קל':'אימון מתון',act:rs.score<55?rs.todo:'',w:`ציון 0-100 מ-HRV, דופק מנוחה, שינה ו-Body Battery של הלילה מול הבסיס האישי.${rs.why&&rs.why.length?' הורד בגלל: '+rs.why.join(', '):' אין הורדות'}`});
@@ -1174,7 +1183,7 @@ let NOTE=null;
 function noteHTML(){return NOTE?`<div class="note" role="alert"><span>${T(NOTE.t)}</span>${NOTE.retry?'<button class="btn ghost" type="button" id="retry">לנסות שוב</button>':''}</div>`:''}
 /* the chat opens on today's thread: a short greeting with today's readiness, older days behind a button */
 let SHOWOLD=false;const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
-function helloHTML(){const h=new Date().getHours(),hi=h<12?'בוקר טוב':h<17?'צהריים טובים':'ערב טוב';let r=null;try{r=readyScore(ymd(today))}catch(e){}
+function helloHTML(){const h=new Date().getHours(),hi=h<12?'בוקר טוב':h<17?'צהריים טובים':'ערב טוב';let r=null;try{r=readyNow(ymd(today))}catch(e){}
  return`<div class="m a hello"><div class="who"><i></i>המאמן</div><div class="md"><p>${hi}.${r?' <b>'+T('מוכנות '+r.score)+'</b>: '+T(r.todo)+(r.why.length?' · '+T(r.why.slice(0,2).join(' · ')):''):''}</p><p>${T('איך האכילס, ואיך אתה מרגיש? משהו שלא מופיע בנתונים?')}</p></div></div>`}
 function renderChat(){const m=$('#msgs');const stick=nearEnd();const all=CHAT.filter(c=>c.role==='user'||c.text||c.typing),t0=dayStart(),cur=all.filter(c=>(c.ts||0)>=t0),old=all.length-cur.length,list=SHOWOLD?all:cur;
  const top=old?`<button class="older" id="older" type="button">${SHOWOLD?'להסתיר שיחות קודמות':T('שיחות קודמות ('+old+')')}</button>`:'';
