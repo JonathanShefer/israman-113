@@ -1358,6 +1358,11 @@ setTimeout(autoSync,4000);setInterval(autoSync,30*60e3);document.addEventListene
  if(location.hash!=='#sessions')location.hash='#sessions';
  const t=setInterval(()=>{n++;const el=document.querySelector('[data-id^="'+d+'_'+h+'_'+sp+'_"]')||[...document.querySelectorAll('[data-id^="'+d+'_"]')].find(e=>e.dataset.id.split('_')[2]===sp);
   if(!el&&n<120)return;clearInterval(t);history.replaceState(null,'',location.pathname+'#sessions');if(el&&typeof openS==='function')openS(el.dataset.id)},250)})();
+/* the link sw.js saved when a push was tapped (an iPhone app opens on its start page or just comes to the front): go there once */
+(()=>{if(!('caches' in window))return;const go=u=>{try{const x=new URL(u,location.href);if(x.origin===location.origin&&x.search&&x.href!==location.href)location.replace(x.href)}catch(e){}};
+ const take=()=>caches.open('push-link').then(c=>c.match('pending').then(r=>r&&r.json().then(o=>c.delete('pending').then(()=>{if(Date.now()-o.t<120000)go(o.url)})))).catch(()=>{});
+ take();document.addEventListener('visibilitychange',()=>{if(!document.hidden)take()});
+ if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.pushLink)take()})})();
 </script>
 </body>
 </html>
