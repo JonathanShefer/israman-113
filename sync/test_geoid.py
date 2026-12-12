@@ -117,6 +117,47 @@ def test_pick_skips_the_copy_garmin_sent_back():
     b = dict(a, id='i2', source='GARMIN_CONNECT')
     assert [x['id'] for x in G.pick([a, b], set())] == ['i1']
 
+
+def _ride(id, src, start='2026-12-12T06:24:01', km=83742.04, sec=10865, dev='GEOID CC700P_33406'):
+    return {'id': id, 'type': 'Ride', 'source': src, 'device_name': dev, 'start_date_local': start,
+            'distance': km, 'moving_time': sec}
+
+
+def test_copies_finds_garmins_copy_of_an_uploaded_ride():
+    orig, copy = _ride('i1', 'OAUTH_CLIENT'), _ride('i2', 'GARMIN_CONNECT')
+    assert [a['id'] for a in G.copies([orig, copy], {'i1'})] == ['i2']
+
+
+def test_copies_leaves_rides_we_did_not_upload():
+    orig, copy = _ride('i1', 'OAUTH_CLIENT'), _ride('i2', 'GARMIN_CONNECT')
+    assert G.copies([orig, copy], set()) == []
+
+
+def test_copies_needs_same_start_distance_and_device():
+    orig = _ride('i1', 'OAUTH_CLIENT')
+    other_start = _ride('i2', 'GARMIN_CONNECT', start='2026-12-12T07:24:01')
+    other_km = _ride('i3', 'GARMIN_CONNECT', km=60000)
+    watch = _ride('i4', 'GARMIN_CONNECT', dev='Garmin Forerunner 570')
+    assert G.copies([orig, other_start, other_km, watch], {'i1'}) == []
+
+
+def test_copies_never_returns_the_original():
+    a, b = _ride('i1', 'OAUTH_CLIENT'), _ride('i2', 'OAUTH_CLIENT')
+    assert G.copies([a, b], {'i1', 'i2'}) == []
+
+
+def test_remove_copies_deletes_and_keeps_going_after_a_failure():
+    orig = _ride('i1', 'OAUTH_CLIENT')
+    c1, c2 = _ride('i2', 'GARMIN_CONNECT'), _ride('i3', 'GARMIN_CONNECT')
+    gone = []
+
+    def delete(a):
+        if a['id'] == 'i2':
+            raise RuntimeError('network')
+        gone.append(a['id'])
+    assert G.remove_copies([orig, c1, c2], {'i1'}, delete) == 1
+    assert gone == ['i3']
+
 if __name__ == '__main__':
     bad = 0
     for k, f in list(globals().items()):

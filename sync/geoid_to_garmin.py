@@ -3,6 +3,8 @@
 GEOID sends rides straight to Intervals.icu but not to Garmin. This takes each new GEOID ride
 from Intervals (the original FIT), imports it into Garmin Connect (as an import, so Garmin does
 not re-export it to Strava), and remembers what it sent.
+Garmin then sends the ride back to Intervals as a second activity (source GARMIN_CONNECT); that copy
+is deleted from Intervals so the load is not counted twice (approved by Jonathan 12.12.2026).
 
 Runs on the Mac (launchd, every 30 min) with the venv ~/.venvs/garmin (garminconnect 0.3.x).
 Garmin login: run sync/garmin_login.py once in a terminal; tokens stay in ~/.config/intervals/garminconnect.
@@ -72,6 +74,31 @@ def run(acts, done, fetch, upload, state=STATE):
             save_done(state, done)
         except Exception as e:  # keep going; it is retried next run
             print('failed', a.get('id'), type(e).__name__, str(e)[:200], file=sys.stderr)
+    return n
+
+
+# ---- Garmin's copy: Garmin sends each uploaded ride back to Intervals as a second activity, which
+# would count its load twice. Once the original is uploaded (in done), that copy is deleted from Intervals.
+def copies(acts, done):
+    """Garmin-sourced activities that are the same GEOID ride as an original we uploaded."""
+    orig = [a for a in acts if a.get('id') in done and a.get('source') != 'GARMIN_CONNECT']
+    def same(c, o):
+        return (c.get('start_date_local') == o.get('start_date_local') and c.get('type') == o.get('type')
+                and abs((c.get('distance') or 0) - (o.get('distance') or 0)) <= 0.01 * max(o.get('distance') or 0, 1))
+    return [c for c in acts if c.get('source') == 'GARMIN_CONNECT' and 'GEOID' in (c.get('device_name') or '')
+            and any(same(c, o) for o in orig)]
+
+
+def remove_copies(acts, done, delete):
+    """Delete each copy; a failure is retried next run. Returns how many were deleted."""
+    n = 0
+    for c in copies(acts, done):
+        try:
+            delete(c)
+            n += 1
+            print('deleted Garmin copy', c['id'], (c.get('start_date_local') or '')[:16])
+        except Exception as e:
+            print('delete failed', c.get('id'), type(e).__name__, str(e)[:200], file=sys.stderr)
     return n
 
 
@@ -153,11 +180,11 @@ def env():
     return c
 
 
-def intervals(c, path, raw=False):
+def intervals(c, path, raw=False, method='GET'):
     h = {'User-Agent': 'israman-sync/1.0', 'Accept': 'application/json',
          'Authorization': 'Basic ' + base64.b64encode(('API_KEY:' + c['INTERVALS_API_KEY']).encode()).decode()}
-    b = urllib.request.urlopen(urllib.request.Request('https://intervals.icu/api/v1/' + path, headers=h), timeout=90).read()
-    return b if raw else json.loads(b)
+    b = urllib.request.urlopen(urllib.request.Request('https://intervals.icu/api/v1/' + path, headers=h, method=method), timeout=90).read()
+    return b if raw or method != 'GET' else json.loads(b)
 
 
 def garmin_uploader():
@@ -181,6 +208,7 @@ def main():
     oldest = (dt.date.today() - dt.timedelta(days=DAYS)).isoformat()
     acts = intervals(c, 'athlete/%s/activities?oldest=%s' % (c['INTERVALS_ATHLETE_ID'], oldest))
     done = load_done()
+    remove_copies(acts, done, lambda a: intervals(c, 'activity/%s' % a['id'], method='DELETE'))
     today = dt.date.today().isoformat()
     waiting = pick(acts, done)
     if not waiting and not check_due(ALERT, today):
