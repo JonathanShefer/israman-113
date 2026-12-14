@@ -22,13 +22,13 @@ def snap(days=70, hrv=None, rhr=None, sl=None, garmin=None, fix=None, ctl=60, at
 
 def test_clean_day_allows_quality():
     r = M.ready(*snap(), TODAY)
-    assert r['score'] == 100 and r['todo'] == 'אפשר איכות כמתוכנן', r
+    assert r['score'] == 100 and r['todo'] == 'מוכן לאימון איכות', r
 
 
 def test_hrv_low_and_rhr_high_caps_at_45():
     data, g = snap(hrv={i: 35 for i in range(7)}, rhr={0: 62, 1: 62})
     r = M.ready(data, g, TODAY)
-    assert r['score'] <= 45 and r['todo'] == 'יום-יומיים קלים', r
+    assert r['score'] <= 45 and r['todo'] == 'מוכנות נמוכה: שני דגלים יחד', r
 
 
 def test_planned_build_tsb_is_not_penalised():
@@ -61,7 +61,7 @@ def test_rhr_high_one_day_is_not_a_flag():
 def test_two_short_nights_cap_at_64():
     data, g = snap(sl={0: 5.5, 1: 5.4}, garmin={TODAY.isoformat(): {'sleepH': 5.5}})
     r = M.ready(data, g, TODAY)
-    assert r['score'] <= 64 and r['todo'] == 'כמתוכנן, בלי להוסיף עצימות', r
+    assert r['score'] <= 64 and r['todo'] == 'מוכן לאימון רגיל, פחות לעצימות', r
 
 
 def test_sleep_fix_overrides_watch():
@@ -130,22 +130,16 @@ def acts_data(rows):
 
 def test_plan_from_same_weekday():
     p = M.plan(acts_data(weeks_of('R', 0, 'intervals', 60, 18)), TODAY)
-    line = M.plan_line(p, TODAY)
-    assert 'ריצה' in line and 'אינטרוולים' in line and '18:00' in line and "60'" in line, line
+    assert [(x['sp'], x['cat'], x['hour']) for x in p] == [('R', 'intervals', 18)], p
+
+
+def test_no_session_suggestion_in_push():
+    assert not hasattr(M, 'plan_line')
 
 
 def test_plan_ignores_one_off_sessions():
     p = M.plan(acts_data(weeks_of('B', 1, 'endur', 60, 19, n=1)), TODAY)
     assert not [x for x in p if x['sp'] == 'B'], p
-
-
-def test_rest_day():
-    sun = dt.date(2026, 12, 13)
-    assert 'מנוחה' in M.plan_line(M.plan(acts_data([]), sun), sun)
-
-
-def test_strength_on_tuesday_and_friday():
-    assert 'כוח' in M.plan_line(M.plan(acts_data([]), TODAY), TODAY)  # 11.12.2026 is a Friday
 
 
 def test_load_line_only_when_out_of_range():

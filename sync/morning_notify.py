@@ -142,7 +142,7 @@ def ready(data, garmin, today):
     elif fl['S']: s = min(s, 64)
     elif nf: s = min(s, 74)
     lbl = 'גבוהה' if s >= 75 else 'בינונית' if s >= 55 else 'נמוכה'
-    todo = 'יום-יומיים קלים' if two else 'אפשר איכות כמתוכנן' if s >= 75 else 'כמתוכנן, בלי להוסיף עצימות' if s >= 55 else 'יום קל או מנוחה פעילה'
+    todo = 'מוכנות נמוכה: שני דגלים יחד' if two else 'מוכן לאימון איכות' if s >= 75 else 'מוכן לאימון רגיל, פחות לעצימות' if s >= 55 else 'לא מוכן לאימון קשה'
     return {'score': s, 'lbl': lbl, 'todo': todo, 'why': why, 'miss': miss, 'sleep': sl, 'hrv': hv, 'rhr': nz(g.get('rhr'), r['rhr'])}
 
 
@@ -166,7 +166,7 @@ def message(data, garmin, today, last, temp_at=None):
     DM, _ = days(data, garmin)
     p = plan(data, today)
     lines = [r['todo'] + (' · ' + ' · '.join(r['why'][:3]) if r['why'] else ''),
-             plan_line(p, today, low=r['score'] < 55), weather_line(p, temp_at), nums,
+             weather_line(p, temp_at), nums,
              load_line(DM, today.isoformat()), reminder_line(p)]
     if r['miss']:
         lines.append('חסר: ' + ', '.join(r['miss']))
@@ -205,7 +205,8 @@ def acts(data):
 
 
 def plan(data, day):
-    """The fixed week: what Jonathan did on this weekday in the last 8 weeks (a sport seen in 3+ of them)."""
+    """Used only for the weather hour and reminders, never shown as a suggestion (Tal sets the sessions).
+    The fixed week: what Jonathan did on this weekday in the last 8 weeks (a sport seen in 3+ of them)."""
     past = [(day - dt.timedelta(days=7 * k)).isoformat() for k in range(1, 9)]
     by = {}
     for a in acts(data):
@@ -225,20 +226,6 @@ def plan(data, day):
     return sorted(out, key=lambda x: (x['hour'] is None, x['hour'] or 0))
 
 
-def plan_line(p, day, low=False):
-    parts = []
-    for x in p:
-        t = SPORT[x['sp']] + ' ' + CAT.get(x['cat'], x['cat']) + " %d'" % x['min']
-        if x['hour'] is not None:
-            t += ' ב-%02d:00' % x['hour']
-        if low and x['cat'] in HARD:
-            t += ' → קל'
-        parts.append(t)
-    if day.weekday() in (1, 4):
-        parts.append('כוח')
-    return 'היום: ' + (' + '.join(parts) if parts else 'מנוחה')
-
-
 def load_line(DM, d):
     r = DM.get(d) or DM.get(add(d, -1))
     if not r:
@@ -247,7 +234,7 @@ def load_line(DM, d):
     if r['tsb'] is not None and r['tsb'] < -30:
         w.append('צורה %d: עייף מדי' % round(r['tsb']))
     if r['acwr'] is not None and r['acwr'] > 1.3:
-        w.append('ACWR %.2f: %s' % (r['acwr'], 'סיכון, להוריד נפח' if r['acwr'] > 1.5 else 'לא להוסיף נפח'))
+        w.append('ACWR %.2f: %s' % (r['acwr'], 'סיכון' if r['acwr'] > 1.5 else 'זהירות'))
     p = DM.get(add(r['date'], -7))
     if p and r['ctl'] is not None and p['ctl'] is not None and r['ctl'] - p['ctl'] > 8:
         w.append('ramp +%.1f בשבוע: גבוה' % (r['ctl'] - p['ctl']))

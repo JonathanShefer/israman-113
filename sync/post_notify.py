@@ -804,17 +804,17 @@ def render(u, c):
     if p:
         acts.append('כאב נרשם: כאב חד או מתמשך = רופא')
     elif bs['red']:
-        acts.append('1-2 ימים קלים')
+        acts.append('דגל אדום: לעדכן את טל')
     else:
         f = fuel(u, c)
         if f:
             acts.append(f); extra = ' · לרשום מה נכנס'
         elif verdict == 'קשה מדי' and not bs['trig']:
-            acts.append('מחר קל')
+            acts.append('גוף עייף')
         else:
             acts.append('לרשום בהערה')
     suffix = (' · אכילס?' if run else '') + (' · כאב בצד? דקה + צד' if fast else '')
-    body = fit(ev['l1'], ev.get('l2a') or '', ev.get('l2b') or '', l3, bs['items'], 'מחר קל' if bs['trig'] else '',
+    body = fit(ev['l1'], ev.get('l2a') or '', ev.get('l2b') or '', l3, bs['items'], 'גוף עייף' if bs['trig'] else '',
                acts[0], extra=extra, suffix=suffix)
     i = sid(u['key'])
     return {'title': title, 'body': body, 'verdict': verdict, 'key': u['key'], 'keys': [s['key'] for s in u['members']],

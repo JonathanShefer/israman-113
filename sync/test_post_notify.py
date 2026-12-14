@@ -423,7 +423,7 @@ def test_example_a_ride_12_12():
         "3:01 · 83.7 ק\"מ · 828 מ' · NP 197W · דופק 147 · עומס 180 (שיא)",
         "EF 1.34 כמו 14.11, ב-+29 דק' · decoupling -3.3%",
         'חזק: 0.81 מ-eFTP, בטווח המרוץ, בלי שחיקה',
-        'בוקר: HRV 39 נמוך יום 2 · שינה 4:37 · צורה +2 · מחר קל',
+        'בוקר: HRV 39 נמוך יום 2 · שינה 4:37 · צורה +2 · גוף עייף',
         "תדלוק: 180-270 ג' פחמימות · 1,972 קק\"ל"], lines(m)
     assert m['url'] == 'https://jonathanshefer.github.io/israman-113/?s=2026-12-12_06_B#sessions'
     assert m['tag'] == 'post-2026-12-12_06_B'
@@ -470,7 +470,7 @@ def test_example_e_brick_5_12_is_one_push():
         '2:04 אופניים NP 195W · ריצה 7.5 ק"מ 5:21 · דופק 145',
         "ריצה מול יעד 5:13: +8 שנ' · decoupling +6.6%",
         'כמתוכנן: האטה +2.9% בשליש האחרון, בתוך 4%',
-        'שינה 5:40 · צורה -5 (בבוקר +11) · מחר קל',     # not in the spec example: 5.12 slept 5:40 (< 6 h trigger)
+        'שינה 5:40 · צורה -5 (בבוקר +11) · גוף עייף',     # not in the spec example: 5.12 slept 5:40 (< 6 h trigger)
         "תדלוק: 160-250 ג' פחמימות · 1,909 קק\"ל · לרשום מה נכנס · אכילס?"], lines(m)
     assert m['url'].endswith('?s=2026-12-05_18_R#sessions')
 
@@ -538,7 +538,7 @@ def test_decoupling_over_10_is_too_hard():
 
 def test_easy_run_with_little_zone_2_is_too_hard():
     m = verdict_of([row('2026-12-08 18|R', 'easy', 60, 158, pace=320, z12=55, tp=18)], '2026-12-08 18|R', '2026-12-08T20:00')
-    assert m['title'] == 'ריצה קלה · קשה מדי' and 'מחר קל' in m['body'], m
+    assert m['title'] == 'ריצה קלה · קשה מדי' and 'גוף עייף' in m['body'], m
 
 
 def test_decoupling_6_is_a_warning_but_not_in_a_brick():
@@ -560,7 +560,7 @@ def test_strong_from_volume_needs_ef_not_down():
 def test_red_flag_wins_on_21_11():
     rs = [row('2026-11-21 07|B', 'endur', 88, 140, np=177, IF='0.69', ef='1.26', dc='-1.7', tp='16.3', z12=100, eftp=246)]
     m = verdict_of(rs, '2026-11-21 07|B', '2026-11-21T10:00')
-    assert m['title'].endswith('לעצור') and m['body'].split('\n')[-1] == '1-2 ימים קלים', m
+    assert m['title'].endswith('לעצור') and m['body'].split('\n')[-1] == 'דגל אדום: לעדכן את טל', m
 
 
 def test_hr_93_is_check():
@@ -596,7 +596,7 @@ def test_css_and_threshold_lines_only_with_settings():
 
 
 def test_length_limits_and_truncation_order():
-    L = P.fit([('a' * 60, 0), ('d' * 10, 1)], 'b' * 70, 'e' * 40, 'reason ' * 12, ['x' * 50, 'y' * 50, 'z' * 50], 'מחר קל', 'w' * 30)
+    L = P.fit([('a' * 60, 0), ('d' * 10, 1)], 'b' * 70, 'e' * 40, 'reason ' * 12, ['x' * 50, 'y' * 50, 'z' * 50], 'גוף עייף', 'w' * 30)
     lines_ = L.split('\n')
     assert len(L) <= 250 and lines_[-1] == 'w' * 30, L
     assert len(lines_[0]) + len(lines_[1]) <= 120
