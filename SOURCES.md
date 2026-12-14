@@ -21,6 +21,7 @@ Applies to both: the shareable site (GitHub repo israman-113) and the private co
 - Since 2026-11-28 ROUVY rides reach Intervals only through Strava. Strava's API terms make Intervals return them empty (type/name/time null). The Intervals web page still shows them, so a browser read sees them and an API read does not.
 - Fix in code: intervals_sync.py garmin_fill() lists Garmin Connect activities in the same window and adds every session whose start minute has no real Intervals row. Rows are built in the same format; streams come from Garmin details.
 - Optional fix at the source: Intervals settings, Strava section, turn off activity import, so ROUVY uploads directly again (as until 2026-11-26).
+- 2026-12-14: Strava is no longer connected to Intervals, so those rides were not in Intervals at all and CTL/ATL missed them (today CTL 59.4 -> 67.5 after the fix). Fix: sync/rouvy_to_intervals.py runs first in GitHub Actions. Every Garmin virtual ride (8 min+) with no Intervals activity within 3 min is downloaded as the original FIT from the Garmin Personal API and uploaded to Intervals (external_id garmin_<id>). The 7 rides from 28.11-10.12 were uploaded on 2026-12-14. garmin_fill() stays as a fallback. Tests: sync/test_rouvy.py.
 
 ## Dates
 - Rows are keyed "MM-DD HH|sport" without a year; the apps assume 2026. intervals_sync.py never pulls before 2026-01-01, and site build.py drops any row dated after today (leftover December 2025 rows had shown up as 25-31.12).

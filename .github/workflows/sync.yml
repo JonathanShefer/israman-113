@@ -24,6 +24,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: ROUVY rides from Garmin to Intervals
+        env:
+          INTERVALS_API_KEY: ${{ secrets.INTERVALS_API_KEY }}
+          INTERVALS_ATHLETE_ID: ${{ secrets.INTERVALS_ATHLETE_ID }}
+          GARMIN_API_KEY: ${{ secrets.GARMIN_API_KEY }}
+        run: python sync/rouvy_to_intervals.py || true
       - name: Pull Intervals and Garmin
         env:
           INTERVALS_API_KEY: ${{ secrets.INTERVALS_API_KEY }}
