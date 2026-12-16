@@ -301,11 +301,16 @@ def main():
             if sp == 'B' and ftp_last:
                 a['icu_rolling_ftp'] = ftp_last
         elif sp in 'RBS':
-            d = api('activity/%s' % a['id'], root=True, intervals='true') or {}
+            # one session's details failing (after get()'s retries) leaves its detail fields empty; the next sync fills them
+            try:
+                d = api('activity/%s' % a['id'], root=True, intervals='true') or {}
+            except SystemExit:
+                d = {}
             ef, dc = d.get('icu_efficiency_factor'), d.get('decoupling')
             # laps / intervals: T sec,m,speed cm/s,hr,maxhr,cad,watts
             iv = [x for x in (d.get('icu_intervals') or []) if x.get('type') == 'WORK' or (x.get('elapsed_time') or 0) >= 30][:40]
-            laps[start.strftime('%m-%d %H') + '|' + sp] = ';'.join(
+            if iv:
+              laps[start.strftime('%m-%d %H') + '|' + sp] = ';'.join(
                 ('W' if x.get('type') == 'WORK' else 'R') + ','.join([
                     str(x.get('elapsed_time') or 0), str(rint(x.get('distance') or 0)), str(rint((x.get('average_speed') or 0) * 100)),
                     num(x.get('average_heartrate')) if x.get('average_heartrate') else '', num(x.get('max_heartrate')) if x.get('max_heartrate') else '',
