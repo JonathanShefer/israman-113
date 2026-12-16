@@ -74,12 +74,18 @@ def get(url, auth=True):
     if auth:
         C = C or conf()
         h['Authorization'] = 'Basic ' + base64.b64encode(('API_KEY:' + C['INTERVALS_API_KEY']).encode()).decode()
-    try:
-        return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=25))
-    except urllib.error.HTTPError as e:
-        fail('HTTP %s from %s' % (e.code, url.split('?')[0].split('/api/')[0]))
-    except Exception as e:  # network down, timeout
-        fail('network: %s' % type(e).__name__)
+    # 3 tries: one reset or timeout on one of the many per-activity calls used to drop the whole sync
+    for i in range(3):
+        last = i == 2
+        try:
+            return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=25))
+        except urllib.error.HTTPError as e:
+            if last or e.code not in (429, 500, 502, 503, 504):
+                fail('HTTP %s from %s' % (e.code, url.split('?')[0].split('/api/')[0]))
+        except Exception as e:  # network down, timeout
+            if last:
+                fail('network: %s' % type(e).__name__)
+        time.sleep(2 + 3 * i)
 
 
 def api(path, root=False, **q):
@@ -351,4 +357,5 @@ def main():
                      ensure_ascii=False))
 
 
-main()
+if __name__ == '__main__':
+    main()
