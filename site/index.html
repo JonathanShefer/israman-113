@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..800&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
+ --m-ready:#4ade80;--m-form:#a5b4fc;--m-sleep:#b49cff;--m-hrv:#2dd4bf;--m-rhr:#fb7185;--m-burn:#f5a524;--m-stress:#f5a524;--m-vol:#e5e7eb;--m-bb:#38bdf8;
  --graphite:#16191f;--graphite-2:#1f232c;--graphite-3:#2a2f3d;--titanium:#c4cad4;--ink:#f3f5f9;--ink-2:#b2bac8;--ink-3:#8e96a6;
  --cyan:#e5202e;--cyan-hover:#c81a27;--red-ink:#f4434f;--cyan-dim:#6b1a20;--int-easy:var(--cyan-dim);--int-hard:var(--cyan);--ctl:var(--cyan);--atl:var(--titanium);
  --ok:#4ade80;--warn:#facc15;--red:#f87171;--rest:#f0a04b;
@@ -517,6 +518,111 @@ svg text.axt{font-family:"Heebo",sans-serif!important;letter-spacing:0}
 .kgl p{margin:4px 0;line-height:1.5}.kgl .kn{margin-top:6px}
 
 </style>
+<style id="thC">
+/* A - metric colour: every tile wears the colour of what it measures; panels in two weights */
+:root{--r:12px}
+body *{border-radius:inherit}
+.card,.panel,.kpi{border-radius:12px!important}
+.kpi{--tc:var(--titanium)}
+.kpi:has([stroke="var(--ok)"]){--tc:#4ade80}.kpi:has([stroke="var(--swim)"]){--tc:#4f9cf2}
+.kpi:has([stroke="#f0a04b"]){--tc:#f0a04b}.kpi:has([stroke="var(--red)"]){--tc:#f87171}
+.kpi:has([stroke="var(--titanium)"]){--tc:#a5b4fc}
+.kpi{background:radial-gradient(120% 90% at 100% 0%,color-mix(in oklab,var(--tc) 16%,transparent),transparent 60%),rgba(20,23,30,.72)!important;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tc) 22%,transparent),inset 0 2px 0 color-mix(in oklab,var(--tc) 70%,transparent)!important}
+.kpi .spark svg{filter:drop-shadow(0 0 6px color-mix(in oklab,var(--tc) 50%,transparent))}
+.panel{background:linear-gradient(180deg,rgba(26,30,40,.78),rgba(16,19,25,.66))!important}
+.panel+.panel,.grid2>.panel:nth-child(2){background:rgba(16,19,25,.35)!important}
+html{background:#0c0f15}
+body::after{opacity:.25!important}
+.backdrop{background:radial-gradient(70% 50% at 85% 0%,rgba(229,32,46,.10),transparent 70%),radial-gradient(60% 50% at 10% 100%,rgba(51,140,237,.10),transparent 70%),linear-gradient(180deg,#0e1118,#0a0c11)!important}
+/* loop 2: metric colours, one meaning each */
+:root{--ctl:var(--m-form);--atl:var(--m-rhr)}
+.kpi:has([stroke="var(--m-ready)"]){--tc:var(--m-ready)}.kpi:has([stroke="var(--m-form)"]){--tc:var(--m-form)}
+.kpi:has([stroke="var(--m-sleep)"]){--tc:var(--m-sleep)}.kpi:has([stroke="var(--m-hrv)"]){--tc:var(--m-hrv)}
+.kpi:has([stroke="var(--m-rhr)"]){--tc:var(--m-rhr)}.kpi:has([stroke="var(--m-burn)"]){--tc:var(--m-burn)}
+:root{--int-easy:#7dd3fc;--int-hard:#e5202e}
+.backdrop{background:radial-gradient(70% 45% at 88% -5%,rgba(229,32,46,.13),transparent 70%),radial-gradient(65% 50% at 5% 105%,rgba(20,184,166,.12),transparent 70%),linear-gradient(180deg,#0f121a,#0a0c11 70%,#0b0f12)!important}
+/* week summary: dark red tint (project spec) */
+.wsum{background:linear-gradient(180deg,rgba(229,32,46,.14),rgba(110,16,24,.10))!important;box-shadow:inset 0 0 0 1px rgba(229,32,46,.22),inset 3px 0 0 rgba(229,32,46,.7)!important}
+/* loop 3: three surface weights - hero cards, standard, recessed */
+#a-ins,#r-ins,.card:has(#c-roll),.panel:has(#c-pmc){
+ background:radial-gradient(90% 70% at 100% 0%,rgba(229,32,46,.10),transparent 60%),linear-gradient(180deg,rgba(32,37,50,.86),rgba(18,21,29,.80))!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 2px 0 rgba(229,32,46,.75),0 30px 60px -40px rgba(0,0,0,.9)!important}
+#h-push,.card:has(#more-wrap),.card:has(#nut),.card:has(#st-plan),.panel:has(#fl-form),.card:has(.streak){
+ background:rgba(255,255,255,.018)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.045)!important;backdrop-filter:none!important}
+#h-push{box-shadow:inset -3px 0 0 var(--ink-3)!important;background:transparent!important}
+/* loop 4: colour from the data */
+.wo{background:linear-gradient(180deg,color-mix(in oklab,var(--c) 14%,transparent),color-mix(in oklab,var(--c) 4%,transparent))!important;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--c) 22%,transparent)!important}
+.kpi .spark{filter:drop-shadow(0 -2px 8px color-mix(in oklab,var(--tc) 35%,transparent))}
+/* ===== loop 5 (re-analysis): two families, colour on data only ===== */
+:root{--cap:#7b86f2;--cost:#d65c97;
+ --m-ready:var(--cap);--m-hrv:var(--cap);--m-sleep:var(--cap);--m-bb:var(--cap);--m-form:#9aa3b2;
+ --m-rhr:var(--cost);--m-stress:var(--cost);--m-burn:var(--cost);
+ --ctl:var(--cap);--atl:var(--cost);--int-easy:var(--cap);--int-hard:var(--cost)}
+/* frames neutral again; colour lives in a dot, the line and its fill */
+.kpi{background:rgba(20,23,30,.55)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
+.kpi .l::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tc);margin-inline-end:7px;vertical-align:1px}
+.kpi .spark{filter:none}
+.kpi .spark svg{filter:drop-shadow(0 0 5px color-mix(in oklab,var(--tc) 45%,transparent))}
+/* readiness = the one bold tile */
+.kpi:first-child{background:radial-gradient(120% 120% at 100% 0%,color-mix(in oklab,var(--cap) 22%,transparent),transparent 62%),rgba(24,28,40,.8)!important;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--cap) 35%,transparent)!important}
+#r-stats>.kpi:nth-child(1),#r-stats>.kpi:nth-child(2),#r-stats>.kpi:nth-child(3){--tc:var(--cap)}#r-stats>.kpi:nth-child(4){--tc:var(--cost)}
+/* light that runs the whole page: warm (cost) top-right, cool (capacity) low-left */
+body{background:radial-gradient(900px 700px at 92% 0,rgba(214,92,151,.10),transparent 70%),radial-gradient(1000px 800px at 0 100%,rgba(123,134,242,.10),transparent 70%)!important;background-attachment:scroll!important;min-height:100vh}
+.backdrop{background:linear-gradient(180deg,#10131b,#0b0d12)!important}
+.wo{background:color-mix(in oklab,var(--c) 9%,rgba(20,23,30,.6))!important;box-shadow:inset 0 -2px 0 var(--c)!important}
+/* ===== loop 6: each family split into 3 validated hues (dataviz: pass, worst adjacent CVD 7.3 with labels) ===== */
+:root{--m-hrv:#9d7cf4;--m-sleep:#6f8cf0;--m-bb:#1f9fb2;--m-ready:#1f9fb2;
+ --m-rhr:#e8577e;--m-stress:#c955c4;--m-burn:#d4862c;--m-form:#9aa3b2;
+ --ctl:var(--ink);--atl:#e8577e;--int-easy:#1f9fb2;--int-hard:#e8577e}
+#r-stats>.kpi:nth-child(1){--tc:var(--m-ready)}#r-stats>.kpi:nth-child(2){--tc:var(--m-hrv)}
+#r-stats>.kpi:nth-child(3){--tc:var(--m-sleep)}#r-stats>.kpi:nth-child(4){--tc:var(--m-rhr)}
+.kpi:first-child{background:radial-gradient(120% 120% at 100% 0%,color-mix(in oklab,var(--tc) 24%,transparent),transparent 62%),rgba(24,28,40,.8)!important;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tc) 38%,transparent)!important}
+/* second light source: warm desert top-right, cool sea low-left */
+body{background:radial-gradient(1100px 760px at 100% 0,rgba(232,120,60,.13),transparent 68%),radial-gradient(1000px 820px at 0 100%,rgba(31,159,178,.12),transparent 70%)!important}
+/* hero panels heavier, text cards recessed */
+.card:has(#c-roll){box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 2px 0 var(--red),0 40px 70px -40px rgba(0,0,0,.95)!important}
+/* ===== loop 7: hierarchy + drawer/sessions in the same language ===== */
+/* secondary home tiles (second row) recessed: no frame, lower fill */
+#kpis2 .kpi{background:rgba(255,255,255,.022)!important;box-shadow:none!important}
+/* drawer: sport-coloured light from the top, verdict as the bold line */
+.drawer{background:radial-gradient(120% 40% at 100% 0,color-mix(in oklab,var(--dc,var(--red)) 18%,transparent),transparent 70%),rgba(20,23,30,.92)!important}
+.drawer .wv{border-radius:10px;box-shadow:inset 3px 0 0 currentColor}
+/* sessions: list rows get a sport stripe */
+.cday .wo,.wo{border-radius:8px}
+
+/* ===== loop 8: identity - one character detail: Eilat ridge at the foot of the hero, dusk glow on the horizon ===== */
+.hero-copy{z-index:3}
+.backdrop::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(70px,12vw,170px);opacity:.75;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20120%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233a3560%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231a1d2a%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22n%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23241f3a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2310131b%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M0%2078%20L120%2060%20L230%2070%20L360%2038%20L470%2058%20L560%2050%20L690%2022%20L800%2048%20L900%2040%20L1010%2056%20L1130%2030%20L1250%2052%20L1350%2044%20L1440%2058%20L1440%20120%20L0%20120Z%22%20fill%3D%22url%28%23f%29%22%20opacity%3D%22.7%22/%3E%3Cpath%20d%3D%22M690%2022%20L760%2044%20L800%2048%20L742%2060Z%22%20fill%3D%22%23c8643f%22%20opacity%3D%22.28%22/%3E%3Cpath%20d%3D%22M1130%2030%20L1190%2046%20L1250%2052%20L1178%2062Z%22%20fill%3D%22%23c8643f%22%20opacity%3D%22.22%22/%3E%3Cpath%20d%3D%22M0%2096%20L90%2084%20L200%2092%20L330%2070%20L450%2088%20L600%2078%20L740%2094%20L880%2072%20L1020%2090%20L1160%2080%20L1300%2092%20L1440%2082%20L1440%20120%20L0%20120Z%22%20fill%3D%22url%28%23n%29%22/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.backdrop::before{content:"";position:absolute;left:0;right:0;bottom:0;height:min(40vh,360px);background:radial-gradient(70% 80% at 60% 100%,rgba(232,120,60,.16),transparent 70%)}
+/* ===== loop 9: meaning fixes from review ===== */
+/* intensity = part-to-whole: gray context for easy, one cost hue for hard (no metric hue reuse) */
+:root{--int-easy:#5f7192;--int-hard:#c2668f;--ctl:#b4a2fb;--atl:#f08a9e}
+/* sessions: neutral frame, sport only as the inline-start bar + a faint wash */
+.wo{border:0!important;border-inline-start:3px solid var(--c)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important;
+ background:linear-gradient(90deg,color-mix(in oklab,var(--c) 10%,transparent),rgba(20,23,30,.55))!important}
+/* text cards recessed harder */
+.card:has(#nut),.card:has(#st-plan),.panel:has(#fl-form),#h-push,.card:has(#more-wrap){background:rgba(255,255,255,.015)!important;box-shadow:none!important;border-color:transparent!important}
+/* background registers: stronger warm source, brighter ridge */
+body{background:radial-gradient(900px 760px at 100% 0,rgba(232,120,60,.15),transparent 68%),radial-gradient(1000px 820px at 0 100%,rgba(31,159,178,.13),transparent 70%)!important}
+.backdrop::after{opacity:1!important;filter:brightness(1.35)}
+/* ===== loop 10: phone - quieter fatigue line, thinner daily bars ===== */
+@media (max-width:760px){#c-pmc [stroke="var(--atl)"]{stroke-opacity:.55;stroke-width:1.2}
+ .backdrop::after{height:64px}}
+/* ===== loop 10 tail: reviewer's last nits ===== */
+:root{--m-sleep:#7a94f6;--ctl:#c9c2ff}
+.backdrop::after{filter:blur(1.5px)!important;opacity:.45!important;-webkit-mask-image:linear-gradient(to top,#000 30%,transparent);mask-image:linear-gradient(to top,#000 30%,transparent)}
+.card:has(#nut),.card:has(#st-plan),.panel:has(form),.panel:has(textarea),#h-push,.card:has(#more-wrap){background:rgba(10,12,18,.55)!important;box-shadow:none!important;border-color:transparent!important}
+#kpis2 .kpi .spark path[fill^="url"]{opacity:.5}
+/* drawer conditions: neutral numbers, status as a dot */
+.wcx b.ok,.wcx b.wa,.wcx b.bad{color:var(--ink)!important}
+.wcx b.ok::before,.wcx b.wa::before,.wcx b.bad::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-inline-end:5px;vertical-align:2px;background:var(--ok)}
+.wcx b.wa::before{background:var(--warn)}.wcx b.bad::before{background:var(--bad,#f87171)}
+
+
+/* narrow phones: tile chips break at the separator, not mid-phrase */
+@media (max-width:420px){#r-stats .chip{display:inline-flex;flex-wrap:wrap;column-gap:6px;max-width:100%;white-space:normal}#r-stats .chip .sep{display:none}#r-stats .chip .pt{white-space:nowrap}}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -593,7 +699,7 @@ svg text.axt{font-family:"Heebo",sans-serif!important;letter-spacing:0}
   <div class="fig" id="c-pmc"></div>
   <div class="ph" style="margin-top:14px"><div><h3>עומס יומי לפי ענף. הקו המקווקו: ממוצע 14 הימים האחרונים</h3><p class="concl" id="k-load" hidden></p></div><div class="lg"><span><i class="dot" style="background:var(--swim)"></i>שחייה</span><span><i class="dot" style="background:var(--bike)"></i>אופניים</span><span><i class="dot" style="background:var(--run)"></i>ריצה</span><span><i class="dot" style="background:var(--str)"></i>כוח</span></div></div>
   <div class="fig xs" id="c-load"></div>
-  <div class="ph" style="margin-top:14px"><div><h3>HRV, ממוצע 7 ימים מול הטווח הרגיל</h3><p class="concl" id="k-hrv" hidden></p></div><div class="lg"><span><i style="background:var(--ok)"></i>ממוצע 7</span><span><i class="dash" style="color:#fff"></i>ממוצע 14 יום</span></div></div>
+  <div class="ph" style="margin-top:14px"><div><h3>HRV, ממוצע 7 ימים מול הטווח הרגיל</h3><p class="concl" id="k-hrv" hidden></p></div><div class="lg"><span><i style="background:var(--m-hrv)"></i>ממוצע 7</span><span><i class="dash" style="color:#fff"></i>ממוצע 14 יום</span></div></div>
   <div class="fig xs" id="c-hrv7"></div>
   <details class="how"><summary>מה זה אומר</summary><p>מעבר עכבר (או נגיעה) על גרף אחד מסמן את אותו יום בשלושת הגרפים.<br><b>HRV:</b> HRV הוא השונות בין פעימות הלב בשינה. גבוה ביחס לעצמך = מערכת עצבים רגועה ומוכנה לעומס. הרצועה האפורה היא הטווח הרגיל שלך (בסיס 60 יום, פלוס מינוס חצי סטיית תקן). כמה ימים מתחת לרצועה, ובמיוחד יחד עם דופק מנוחה גבוה, הם סימן לקחת יום או יומיים קלים.<br><br><b>כושר - Fitness (CTL):</b> ממוצע משוקלל של העומס היומי (TSS) ב-42 הימים האחרונים, כשהימים האחרונים שוקלים יותר. מראה כמה עבודה הגוף התרגל לסחוב. <br><b>עייפות - Fatigue (ATL):</b> אותו חישוב על 7 ימים. עולה מהר אחרי שבוע עמוס ויורד מהר במנוחה. <br><b>צורה - Form (TSB):</b> הכושר של אתמול פחות העייפות של אתמול. שלילי = עייף מעבודה, חיובי = רענן. בבנייה -10 עד -30, ביום המרוץ +5 עד +15. מתחת ל -30 לאורך זמן מעלה סיכון לפציעה.</p></details>
  </div>
@@ -642,14 +748,14 @@ svg text.axt{font-family:"Heebo",sans-serif!important;letter-spacing:0}
  <div class="head"><h1>התאוששות ותזונה</h1></div>
  <div class="grid g4" id="r-stats"></div>
  <div class="card" id="r-ins" style="margin:16px 0"><h2>מה ההתאוששות אומרת</h2><p class="bl" id="r-bl" hidden></p><ul class="clean ins" id="r-list"></ul><p class="small irh">לחיצה על שורה מראה על סמך מה.</p></div>
- <div class="panel"><div class="ph"><h2>HRV</h2><div class="lg"><span><i style="background:var(--mute)"></i>יומי</span><span><i style="background:var(--ok)"></i>ממוצע 7 ימים</span><span><i style="background:var(--p2);height:10px"></i>טווח רגיל (60 יום)</span></div></div><div class="fig" id="c-hrv"></div></div>
+ <div class="panel"><div class="ph"><h2>HRV</h2><div class="lg"><span><i style="background:var(--mute)"></i>יומי</span><span><i style="background:var(--m-hrv)"></i>ממוצע 7 ימים</span><span><i style="background:var(--p2);height:10px"></i>טווח רגיל (60 יום)</span></div></div><div class="fig" id="c-hrv"></div></div>
  <div class="grid g2">
-  <div class="panel"><div class="ph"><h2>דופק מנוחה</h2><div class="lg"><span><i style="background:var(--mute)"></i>יומי</span><span><i style="background:var(--red)"></i>ממוצע 7 ימים</span></div></div><div class="fig sm" id="c-rhr"></div></div>
-  <div class="panel"><div class="ph"><h2>שינה ושלביה</h2><div class="lg"><span><i style="background:#8b7cf6"></i>עמוקה</span><span><i style="background:var(--swim)"></i>REM</span><span><i style="background:var(--swim);opacity:.35"></i>קלה</span><span><i style="background:var(--ink)"></i>ממוצע 7 ימים</span><span><i style="background:var(--warn)"></i>יעד 7.5</span></div></div><div class="fig sm" id="c-sleep"></div></div>
+  <div class="panel"><div class="ph"><h2>דופק מנוחה</h2><div class="lg"><span><i style="background:var(--mute)"></i>יומי</span><span><i style="background:var(--m-rhr)"></i>ממוצע 7 ימים</span></div></div><div class="fig sm" id="c-rhr"></div></div>
+  <div class="panel"><div class="ph"><h2>שינה ושלביה</h2><div class="lg"><span><i style="background:var(--m-sleep)"></i>עמוקה</span><span><i style="background:var(--m-sleep);opacity:.62"></i>REM</span><span><i style="background:var(--m-sleep);opacity:.3"></i>קלה</span><span><i style="background:var(--ink)"></i>ממוצע 7 ימים</span><span><i style="background:var(--warn)"></i>יעד 7.5</span></div></div><div class="fig sm" id="c-sleep"></div></div>
  </div>
  <div class="grid g2" id="g-garmin" style="margin-top:16px">
-  <div class="panel"><div class="ph"><h2>Body Battery בבוקר</h2><div class="lg"><span><i style="background:var(--ok)"></i>כשהתעוררת</span></div></div><div class="fig sm" id="c-bb"></div></div>
-  <div class="panel"><div class="ph"><h2>לחץ יומי</h2><div class="lg"><span><i style="background:#f0a04b"></i>ממוצע יומי (Garmin)</span></div></div><div class="fig sm" id="c-stress"></div></div>
+  <div class="panel"><div class="ph"><h2>Body Battery בבוקר</h2><div class="lg"><span><i style="background:var(--m-bb)"></i>כשהתעוררת</span></div></div><div class="fig sm" id="c-bb"></div></div>
+  <div class="panel"><div class="ph"><h2>לחץ יומי</h2><div class="lg"><span><i style="background:var(--m-stress)"></i>ממוצע יומי (Garmin)</span></div></div><div class="fig sm" id="c-stress"></div></div>
  </div>
  <div class="grid g2" style="margin-top:16px">
   <div class="card"><h2>תזונה ותוספים</h2><ul class="clean" id="nut"></ul></div>
@@ -813,7 +919,7 @@ function scatter(el,o){
  if(el._ro)el._ro.disconnect();el._ro=new ResizeObserver(draw);el._ro.observe(el);draw();
 }
 function spark(v,c){v=v.map(x=>x==null||isNaN(x)?null:x);const f=v.filter(x=>x!=null);if(f.length<2)return'';const a=Math.min(...f),b=Math.max(...f),r=b-a||1;const n=v.length;let p='',q='';v.forEach((x,i)=>{if(x==null)return;const X=i/(n-1)*100,Y=28-(x-a)/r*26;p+=(p?'L':'M')+X.toFixed(2)+' '+Y.toFixed(2)});q=p+`L100 30L0 30Z`;
- const id='s'+Math.random().toString(36).slice(2,7);return`<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${q}" fill="url(#${id})"/><path d="${p}" fill="none" stroke="${c}" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`}
+ const id='s'+Math.random().toString(36).slice(2,7);return`<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".42"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${q}" fill="url(#${id})"/><path d="${p}" fill="none" stroke="${c}" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`}
 
 /* ---------- readiness ---------- */
 /* readiness by the coach protocol: trend flags (HRV week, resting HR 2 days, short sleep 2 of 3 nights, TSB, ACWR);
@@ -870,15 +976,15 @@ function home(){
  const hrvN=gt.hrv??(t&&t.hrv),hrv7=t&&t.h7;
  const stY=gy.stress,st7=gAvg('stress',7,addS(td,-1));
  const K1=[
-  k('מוכנות לאימון',rs?rs.score:'-',rs?'/100':'',rs?`${ch(rs.lbl,rs.score>=75?'up':rs.score<55?'dn':'wa')} <span>${T(rs.todo)}</span>`:`<span>${T('אין מדדי בוקר מהיום')}</span>`,spark([...Array(14)].map((_,i)=>{const r=readyScore(addS(td,i-13));return r?r.score:null}),'var(--ok)'),['HRV, דופק מנוחה, שינה, Body Battery ועומס. '+(rs&&rs.why.length?'היום: '+rs.why.join(', '):'היום הכל בטווח'),'75+ מוכן לאיכות. 55-74 מוכן לאימון רגיל. מתחת ל-55 לא מוכן לאימון קשה. HRV נמוך + דופק גבוה יומיים = מוכנות נמוכה']),
-  k('עומס וצורה (TSB)',r1(t.tsb),'',`${ch(t.tsb<-30?'עייף מדי':t.tsb<=-10?'בנייה':t.tsb<=5?'מאוזן':'רענן',t.tsb<-30?'dn':t.tsb<=-10?'up':'')} ${ramp!=null?ch('ramp '+sgn(ramp),ramp>8?'dn':ramp>=4?'up':''):''} ${t.acwr!=null?ch('ACWR '+t.acwr.toFixed(2),t.acwr>1.5?'dn':t.acwr>1.3?'wa':t.acwr>=.8?'up':''):''}`,spark(D42.map(d=>d.tsb),'var(--titanium)'),['צורה = כושר פחות עייפות. ramp = שינוי הכושר (CTL) ב-7 ימים. ACWR = עייפות חלקי כושר.','צורה: בנייה -10 עד -30, מרוץ +5 עד +15. ramp 4-8. ACWR עד 1.3']),
-  k('שינה הלילה',sleepH!=null?hm(sleepH):'','שעות',`${ch(sleepH>=7.5?'ביעד':sleepH<6?'קצרה':'מתחת ל-7:30',sleepH>=7.5?'up':sleepH<6?'dn':'wa')} <span>${T((rem!=null?'REM '+rem+"' · עמוקה "+deep+"'":'')+(sl7!=null?' · ממוצע 7: '+hm(sl7):''))}</span>`,spark([...Array(14)].map((_,i)=>gd(addS(td,i-13)).sleepH??(DM[addS(td,i-13)]||{}).sl),'var(--swim)'),['השינה של הלילה האחרון מהשעון, עם שלבי השינה. REM חשוב ללמידה ולמערכת העצבים, שינה עמוקה להתאוששות השרירים.','יעד 7:30 שעות. REM טוב בערך 90-120 דקות ('+(rem7?'הממוצע שלך '+Math.round(rem7):'')+'), עמוקה 60-100 דקות ('+(deep7?'הממוצע שלך '+Math.round(deep7):'')+').']),
-  (()=>k('שריפה ממוצעת ליום',cur7.toLocaleString('en'),'kcal',`${ch(sgn(cur7-prv7),'')} <span>${T('מול 7 ימים קודם · אימונים '+tr+' ליום')}</span>`,spark(DAYS.slice(-22,-1).map(d=>kd(d.date)),'#f0a04b'),['כמה אתה שורף ביום בממוצע ב-7 הימים המלאים האחרונים. כשיש נתון מ-Garmin זה הסך היומי שלו (כולל אימונים). בלי Garmin: בסיס '+kcBase()+' ועוד האימונים, כוח '+kcStr()+'. זה בערך כמה לאכול כדי לשמור על משקל.','בבנייה לאכול בערך כמו השריפה. גירעון של 300-500 ביום רק בשבוע קל ולא בשבועות עומס.']))()];
+  k('מוכנות לאימון',rs?rs.score:'-',rs?'/100':'',rs?`${ch(rs.lbl,rs.score>=75?'up':rs.score<55?'dn':'wa')} <span>${T(rs.todo)}</span>`:`<span>${T('אין מדדי בוקר מהיום')}</span>`,spark([...Array(14)].map((_,i)=>{const r=readyScore(addS(td,i-13));return r?r.score:null}),'var(--m-ready)'),['HRV, דופק מנוחה, שינה, Body Battery ועומס. '+(rs&&rs.why.length?'היום: '+rs.why.join(', '):'היום הכל בטווח'),'75+ מוכן לאיכות. 55-74 מוכן לאימון רגיל. מתחת ל-55 לא מוכן לאימון קשה. HRV נמוך + דופק גבוה יומיים = מוכנות נמוכה']),
+  k('עומס וצורה (TSB)',r1(t.tsb),'',`${ch(t.tsb<-30?'עייף מדי':t.tsb<=-10?'בנייה':t.tsb<=5?'מאוזן':'רענן',t.tsb<-30?'dn':t.tsb<=-10?'up':'')} ${ramp!=null?ch('ramp '+sgn(ramp),ramp>8?'dn':ramp>=4?'up':''):''} ${t.acwr!=null?ch('ACWR '+t.acwr.toFixed(2),t.acwr>1.5?'dn':t.acwr>1.3?'wa':t.acwr>=.8?'up':''):''}`,spark(D42.map(d=>d.tsb),'var(--m-form)'),['צורה = כושר פחות עייפות. ramp = שינוי הכושר (CTL) ב-7 ימים. ACWR = עייפות חלקי כושר.','צורה: בנייה -10 עד -30, מרוץ +5 עד +15. ramp 4-8. ACWR עד 1.3']),
+  k('שינה הלילה',sleepH!=null?hm(sleepH):'','שעות',`${ch(sleepH>=7.5?'ביעד':sleepH<6?'קצרה':'מתחת ל-7:30',sleepH>=7.5?'up':sleepH<6?'dn':'wa')} <span>${T((rem!=null?'REM '+rem+"' · עמוקה "+deep+"'":'')+(sl7!=null?' · ממוצע 7: '+hm(sl7):''))}</span>`,spark([...Array(14)].map((_,i)=>gd(addS(td,i-13)).sleepH??(DM[addS(td,i-13)]||{}).sl),'var(--m-sleep)'),['השינה של הלילה האחרון מהשעון, עם שלבי השינה. REM חשוב ללמידה ולמערכת העצבים, שינה עמוקה להתאוששות השרירים.','יעד 7:30 שעות. REM טוב בערך 90-120 דקות ('+(rem7?'הממוצע שלך '+Math.round(rem7):'')+'), עמוקה 60-100 דקות ('+(deep7?'הממוצע שלך '+Math.round(deep7):'')+').']),
+  (()=>k('שריפה ממוצעת ליום',cur7.toLocaleString('en'),'kcal',`${ch(sgn(cur7-prv7),'')} <span>${T('מול 7 ימים קודם · אימונים '+tr+' ליום')}</span>`,spark(DAYS.slice(-22,-1).map(d=>kd(d.date)),'var(--m-burn)'),['כמה אתה שורף ביום בממוצע ב-7 הימים המלאים האחרונים. כשיש נתון מ-Garmin זה הסך היומי שלו (כולל אימונים). בלי Garmin: בסיס '+kcBase()+' ועוד האימונים, כוח '+kcStr()+'. זה בערך כמה לאכול כדי לשמור על משקל.','בבנייה לאכול בערך כמו השריפה. גירעון של 300-500 ביום רק בשבוע קל ולא בשבועות עומס.']))()];
  const K2=[
-  k('HRV הלילה',hrvN??'','ms',`${(()=>{const lo=hb&&hb[0],h7=t.h7;const st=h7==null||lo==null?'':h7<lo?'מתחת לטווח':h7>hb[1]?'מעל הטווח':'בטווח';return ch(st,st==='מתחת לטווח'?'wa':'up')})()} <span>${T('ממוצע 7: '+r1(hrv7)+' · בסיס '+r1(t.bm))}</span>`,spark(D21.map(d=>d.hrv),'var(--ok)'),['שונות הדופק בשינה בלילה האחרון, מול הממוצע השבועי והבסיס שלך. גבוה ביחס לעצמך = גוף רגוע ומוכן לעומס.',hb?'הטווח הרגיל שלך: '+hb[0]+' עד '+hb[1]+' ms. כמה לילות ברצף מתחת = מוכנות יורדת.':'']),
-  k('דופק מנוחה היום',t.rhr??'','bpm',`${ch(sgn((t.rhr||0)-t.rb),t.rhr<=t.rb?'up':t.rhr>=t.rb+5?'dn':'wa')} <span>${T('ממוצע 7: '+r1(t.r7)+' · בסיס '+r1(t.rb))}</span>`,spark(D21.map(d=>d.rhr),'var(--red)'),['דופק המנוחה של הבוקר מהשעון. עולה כשהגוף עייף, חולה או אחרי לילה קצר.','הבסיס שלך '+r1(t.rb)+'. 5 פעימות מעל הבסיס יומיים ברצף = אזהרה, כמו לפני פציעת האכילס.']),
+  k('HRV הלילה',hrvN??'','ms',`${(()=>{const lo=hb&&hb[0],h7=t.h7;const st=h7==null||lo==null?'':h7<lo?'מתחת לטווח':h7>hb[1]?'מעל הטווח':'בטווח';return ch(st,st==='מתחת לטווח'?'wa':'up')})()} <span>${T('ממוצע 7: '+r1(hrv7)+' · בסיס '+r1(t.bm))}</span>`,spark(D21.map(d=>d.hrv),'var(--m-hrv)'),['שונות הדופק בשינה בלילה האחרון, מול הממוצע השבועי והבסיס שלך. גבוה ביחס לעצמך = גוף רגוע ומוכן לעומס.',hb?'הטווח הרגיל שלך: '+hb[0]+' עד '+hb[1]+' ms. כמה לילות ברצף מתחת = מוכנות יורדת.':'']),
+  k('דופק מנוחה היום',t.rhr??'','bpm',`${ch(sgn((t.rhr||0)-t.rb),t.rhr<=t.rb?'up':t.rhr>=t.rb+5?'dn':'wa')} <span>${T('ממוצע 7: '+r1(t.r7)+' · בסיס '+r1(t.rb))}</span>`,spark(D21.map(d=>d.rhr),'var(--m-rhr)'),['דופק המנוחה של הבוקר מהשעון. עולה כשהגוף עייף, חולה או אחרי לילה קצר.','הבסיס שלך '+r1(t.rb)+'. 5 פעימות מעל הבסיס יומיים ברצף = אזהרה, כמו לפני פציעת האכילס.']),
   k('נפח 7 ימים',hm(cw.H),'שעות',`${ch(sgn(cw.H-pw.H,v=>hm(Math.abs(v))),cw.H>=pw.H?'up':'wa')} <span>מול 7 הימים שלפני</span>`,spark(rollH.slice(-21),'var(--ink-2)'),['סך שעות האימון ב-7 הימים האחרונים, כולל כוח.','השבוע הכי עמוס השנה: '+hm(Math.max(...wk8))+' שעות. בשבוע קל יורדים בערך 30-40%.']),
-  k('לחץ אתמול',stY??'','',`${ch(stY==null?'':stY<=25?'נמוך':stY<=40?'בינוני':'גבוה',stY!=null&&stY<=25?'up':stY>40?'dn':'wa')} <span>${T(st7!=null?'ממוצע 7: '+Math.round(st7):'')}</span>`,spark([...Array(14)].map((_,i)=>gd(addS(td,i-14)).stress),'#f0a04b'),['רמת הלחץ הממוצעת של Garmin אתמול (0-100), מחושבת מהדופק וה-HRV לאורך היום. כוללת גם לחץ מהלימודים והמילואים, לא רק מאימונים.','מתחת ל-25 נמוך, 26-50 בינוני. ימים ברצף מעל 40 מצטברים כמו עומס אימונים.'])];
+  k('לחץ אתמול',stY??'','',`${ch(stY==null?'':stY<=25?'נמוך':stY<=40?'בינוני':'גבוה',stY!=null&&stY<=25?'up':stY>40?'dn':'wa')} <span>${T(st7!=null?'ממוצע 7: '+Math.round(st7):'')}</span>`,spark([...Array(14)].map((_,i)=>gd(addS(td,i-14)).stress),'var(--m-stress)'),['רמת הלחץ הממוצעת של Garmin אתמול (0-100), מחושבת מהדופק וה-HRV לאורך היום. כוללת גם לחץ מהלימודים והמילואים, לא רק מאימונים.','מתחת ל-25 נמוך, 26-50 בינוני. ימים ברצף מעל 40 מצטברים כמו עומס אימונים.'])];
  // phone: 4 key tiles (readiness, TSB, HRV, sleep) first, the rest behind the toggle
  if(PHONE()){$('#kpis').innerHTML=[K1[0],K1[1],K2[0],K1[2]].join('');$('#kpis2').innerHTML=[K1[3],K2[1],K2[2],K2[3]].join('')}else{$('#kpis').innerHTML=K1.join('');$('#kpis2').innerHTML=K2.join('')}
  if(rs){const sp=$('#h-ready span'),x=[rs.why.slice(0,3).join(' · ')||'הכל בטווח'];if(rs.miss.length)x.push('חסר: '+rs.miss.join(', '));if(rs.old)x.push('נתונים מ-'+fmtD(rs.old));if(sp)sp.innerHTML=`<b>${T(rs.todo)}</b> · `+T(x.join(' · ')).replace(/\(([^()]{1,40}ימים)\)/g,'<span style="white-space:nowrap">($1)</span>');$('#h-ready').style.setProperty('--c',rs.score>=75?'var(--ok)':rs.score>=55?'var(--warn)':'var(--red)');$('#h-ready').style.setProperty('--v',Math.round(rs.score));$('#h-ready').setAttribute('aria-label','מוכנות '+rs.score+' מתוך 100')}
@@ -1002,7 +1108,7 @@ function analysis(){
  const D=DAYS.filter(d=>inBlk(d.date));const x=D.map(d=>d.date);const ft=d=>WD[wd(d)]+' '+fmtD(d);const fx=d=>fmtD(d);
  chart($('#c-pmc'),{x,fx,ft,sync:'day',bands:[{from:-30,to:-10,c:'var(--ok)',o:.06}],series:[{type:'area',v:D.map(d=>d.tsb),c:'var(--ink-3)',o:.16},{type:'line',v:D.map(d=>d.tsb),c:'var(--ink-3)',w:1.2,name:'צורה - Form'},{type:'line',v:D.map(d=>d.atl),c:'var(--atl)',w:1.4,o:.8,name:'עייפות (ATL)'},{type:'line',v:D.map(d=>d.ctl),c:'var(--ctl)',w:2.6,glow:true,name:'כושר (CTL)'}]});
  chart($('#c-load'),{x,fx,ft,sync:'day',zero:true,series:SPS.map(sp=>({type:'bar',stack:true,v:D.map(d=>d.L[sp]),c:SPC[sp],name:SP[sp],tf:v=>Math.round(v)})).concat([seg14(D.map(d=>sum(SPS.map(s=>d.L[s]))),v=>Math.round(v))].filter(Boolean))});
- chart($('#c-hrv7'),{x,fx,ft,sync:'day',series:[{type:'band',v:D.map(d=>d.bm!=null&&d.bs?d.bm+.5*d.bs:null),lo:D.map(d=>d.bm!=null&&d.bs?d.bm-.5*d.bs:null),c:'var(--ink)',o:.09},{type:'dot',v:D.map(d=>d.hrv),c:'var(--ink-3)',r:2,o:.6,name:'HRV יומי'},{type:'line',v:D.map(d=>d.h7),c:'var(--ok)',w:2.2,name:'ממוצע 7'},seg14(D.map(d=>d.hrv))].filter(Boolean)});
+ chart($('#c-hrv7'),{x,fx,ft,sync:'day',series:[{type:'band',v:D.map(d=>d.bm!=null&&d.bs?d.bm+.5*d.bs:null),lo:D.map(d=>d.bm!=null&&d.bs?d.bm-.5*d.bs:null),c:'var(--ink)',o:.09},{type:'dot',v:D.map(d=>d.hrv),c:'var(--ink-3)',r:2,o:.6,name:'HRV יומי'},{type:'line',v:D.map(d=>d.h7),c:'var(--m-hrv)',w:2.2,name:'ממוצע 7'},seg14(D.map(d=>d.hrv))].filter(Boolean)});
  // windows back from the chosen end
  const[b0]=blkRange();const nW=Math.max(4,Math.min(26,Math.floor(days(pd(b0),pd(e))/7)+1));const WS_=[];for(let i=nW-1;i>=0;i--){const ee=addS(e,-7*i);if(ee>=addS(b0,6))WS_.push(win(ee))}
  const wx=WS_.map(w=>w.e),wft=k=>{const w=WS_.find(z=>z.e===k);return fmtD(w.s)+' - '+fmtD(w.e)};
@@ -1078,7 +1184,7 @@ function wCond(a){const r=DM[a.date]||{},g=G[a.date]||{},rs=readyScore(a.date),i
  if(r.sl!=null)it.push(['שינה',hm(r.sl),'',r.sl>=7?'ok':r.sl>=6?'wa':'bad']);if(r.tsb!=null)it.push(['צורה (TSB)',(r.tsb>0?'+':'')+r1(r.tsb)]);
  if(a.v)it.push(['איפה','בבית']);else if(a.tp!=null)it.push(['טמפ\' מורגשת',a.tp+'°']);
  return`<div class="wcx" aria-label="תנאים ביום האימון">${it.map(x=>`<span><small>${T(x[0])}</small><b class="${x[3]||''}">${T(x[1])}</b>${x[2]?`<i>${T(x[2])}</i>`:''}</span>`).join('')}${rs?'':`<span class="wcm">${T('אין מדדי בוקר מהיום הזה')}</span>`}</div>`}
-function openS(id){const a=A.find(x=>x.id===id);if(!a)return;const same=A.filter(x=>x.cat===a.cat&&x.sp===a.sp&&!x.imp);const prev=same.filter(x=>x.date<a.date).slice(-8);
+function openS(id){const a=A.find(x=>x.id===id);if(!a)return;{const dr=document.querySelector('.drawer');if(dr)dr.style.setProperty('--dc',SPC[a.sp]||'var(--red)')}const same=A.filter(x=>x.cat===a.cat&&x.sp===a.sp&&!x.imp);const prev=same.filter(x=>x.date<a.date).slice(-8);
  const cm=k=>avg(prev.map(x=>x[k]));const dlt=(v,m,f,inv,neu)=>{if(v==null||m==null)return'';const d=v-m,same=Math.abs(d)<Math.abs(m)*.01;if(same)return`<em class="eq">כמו הממוצע</em>`;const good=(d>0)!==!!inv;return`<em class="${neu?'nu':good?'up':'dn'}"><bdi dir="ltr">${sgn(d,f)}</bdi> מהממוצע</em>`};
  const mi=a.sp==='B'?['NP',a.np?a.np+'W':'',dlt(a.np,cm('np'),v=>Math.round(v)+'W',0,!(a.hr&&cm('hr')&&Math.abs(a.hr-cm('hr'))<=2)),'הספק מנורמל: ממוצע שמתחשב בשינויים, מה שהשרירים הרגישו']:a.pace?['קצב',pace(a.pace)+(a.sp==='S'?' ל-100':' לק"מ'),dlt(a.pace,cm('pace'),pace,1,!(a.hr&&cm('hr')&&Math.abs(a.hr-cm('hr'))<=2))]:['',''];
  const kv=[['זמן',hm(a.min/60),''],['מרחק',a.km?a.km+(a.sp==='S'?' ק"מ':' ק"מ'):'',''],mi,['דופק',a.hr||'',dlt(a.hr,cm('hr'),v=>Math.round(v),1,1)],['עומס',Math.round(a.L),''],['יעילות',a.eff?a.eff.toFixed(2):'',dlt(a.eff,cm('eff'),v=>v.toFixed(2)),(a.sp==='B'?'וואטים':'מהירות')+' לכל פעימת לב. גבוה יותר = כושר טוב יותר'],['IF',a.IF||'','',a.sp==='B'?'עצימות: NP חלקי FTP. ביום המרוץ 0.75-0.85':'עצימות ביחס לסף'],['Decoupling',a.dc!=null?a.dc+'%':'',dlt(a.dc,cm('dc'),v=>r1(v)+'%',1),'כמה הדופק עלה מול '+(a.sp==='B'?'ההספק':'הקצב')+' בחצי השני. מתחת ל-5% טוב, מעל 10% קשה או חם'],['קלוריות',a.kcal?String(a.kcal):'',a.sp==='W'?'<em>הערכה קבועה</em>':'']].filter(k=>k[1]!==''&&k[1]!=null);
@@ -1296,7 +1402,7 @@ function repTab(a,b,ra,rb){const n=Math.max(ra.length,rb.length);if(n<2)return''
  return`<h3 style="margin-top:10px">${T(km?'השוואה ק"מ מול ק"מ':'השוואה חזרה מול חזרה')}</h3><div class="rtw"><table class="cmpt rept"><thead><tr><th rowspan="2">#</th><th colspan="${hasR?5:4}" class="ga">${T(fmtD(a.date)+' (זה)')}</th><th colspan="${hasR?5:4}" class="gb">${T(fmtD(b.date))}</th><th rowspan="2">${bike?'שינוי הספק':'שינוי קצב'}</th></tr><tr>${hd}${hd}</tr></thead><tbody>${[...Array(n)].map((_,i)=>`<tr><td class="mut">${i+1}</td>${cell(ra[i])}${cell(rb[i])}<td>${dl(ra[i],rb[i])}</td></tr>`).join('')}</tbody></table></div>`}
 
 /* ---------- recovery ---------- */
-const stat=(v,l,d,cls)=>`<div class="card kpi"><div class="l">${T(l)}</div><div class="row"><span class="v num" dir="ltr">${esc(v)}</span></div>${d?`<div class="d"><span class="chip ${cls||''}">${T(d)}</span></div>`:''}</div>`;
+const stat=(v,l,d,cls)=>`<div class="card kpi"><div class="l">${T(l)}</div><div class="row"><span class="v num" dir="ltr">${esc(v)}</span></div>${d?`<div class="d"><span class="chip ${cls||''}">${String(d).split(' · ').map(x=>`<span class="pt">${T(x)}</span>`).join('<i class="sep"> · </i>')}</span></div>`:''}</div>`;
 function recovery(){
  const D=DAYS.slice(-42);const x=D.map(d=>d.date);const t=DAYS[DAYS.length-1];const ft=d=>WD[wd(d)]+' '+fmtD(d);const td=ymd(today),gd=d=>G[d]||{},gt=gd(td),gA=(k2,n,end)=>{const v=[...Array(n)].map((_,i)=>gd(addS(end||td,-i))[k2]).filter(v=>v!=null);return v.length?avg(v):null};
  const na=(id,now,av,base)=>{const el=$(id);if(!el)return;const ph=el.closest('.panel').querySelector('.ph');let b=ph.querySelector('.na');if(!b){b=document.createElement('div');b.className='na';ph.insertBefore(b,ph.children[1]||null)}b.innerHTML=`<span>${T('היום')} <b>${now==null?'-':esc(String(now))}</b></span><span>${T('ממוצע 7')} <b>${av==null?'-':esc(String(av))}</b></span>`+(base!=null?`<span>${T('בסיס')} <b>${esc(String(base))}</b></span>`:'')};
@@ -1311,15 +1417,15 @@ function recovery(){
   if(C.recovery)L.push({id:'coach',imp:0,k:'המאמן',st:'',a:'',s:String(C.recovery).split(/[.!?]\s/)[0],b:'',act:'',w:String(C.recovery)});
   renderIns(L,$('#r-list'),$('#r-bl'),'r')}
  na('#c-hrv',hN,r1(t.h7),r1(t.bm));na('#c-rhr',t.rhr,r1(t.r7),r1(t.rb));na('#c-sleep',slN!=null?hm(slN)+(gt.rem!=null?' (REM '+gt.rem+"', עמוקה "+gt.deep+"')":''):null,sl7!=null?hm(sl7)+(gA('rem',7)!=null?' (REM '+Math.round(gA('rem',7))+"', עמוקה "+Math.round(gA('deep',7))+"')":''):null);
- chart($('#c-hrv'),{x,fx:fmtD,ft,sync:'rec',series:[{type:'band',v:D.map(d=>d.bm!=null&&d.bs?d.bm+.5*d.bs:null),lo:D.map(d=>d.bm!=null&&d.bs?d.bm-.5*d.bs:null),c:'var(--ink)',o:.1},{type:'dot',v:D.map(d=>d.hrv),c:'var(--ink-3)',r:2.5,name:'HRV'},{type:'line',v:D.map(d=>d.h7),c:'var(--ok)',w:2.6,name:'ממוצע 7'},seg14(D.map(d=>d.hrv))].filter(Boolean)});
- chart($('#c-rhr'),{x,fx:fmtD,ft,sync:'rec',series:[{type:'dot',v:D.map(d=>d.rhr),c:'var(--ink-3)',r:2.5,name:'דופק מנוחה'},{type:'line',v:D.map(d=>d.r7),c:'var(--red)',w:2.4,name:'ממוצע 7'},seg14(D.map(d=>d.rhr),null,'var(--warn)')].filter(Boolean)});
+ chart($('#c-hrv'),{x,fx:fmtD,ft,sync:'rec',series:[{type:'band',v:D.map(d=>d.bm!=null&&d.bs?d.bm+.5*d.bs:null),lo:D.map(d=>d.bm!=null&&d.bs?d.bm-.5*d.bs:null),c:'var(--ink)',o:.1},{type:'dot',v:D.map(d=>d.hrv),c:'var(--ink-3)',r:2.5,name:'HRV'},{type:'line',v:D.map(d=>d.h7),c:'var(--m-hrv)',w:2.6,name:'ממוצע 7'},seg14(D.map(d=>d.hrv))].filter(Boolean)});
+ chart($('#c-rhr'),{x,fx:fmtD,ft,sync:'rec',series:[{type:'dot',v:D.map(d=>d.rhr),c:'var(--ink-3)',r:2.5,name:'דופק מנוחה'},{type:'line',v:D.map(d=>d.r7),c:'var(--m-rhr)',w:2.4,name:'ממוצע 7'},seg14(D.map(d=>d.rhr),null,'var(--warn)')].filter(Boolean)});
  {const gs=(d,k2)=>{const g=G[d.date];return g&&g[k2]!=null?g[k2]/60:null},has=d=>G[d.date]&&G[d.date].deep!=null;
-  chart($('#c-sleep'),{x,fx:fmtD,ft,sync:'rec',min:0,max:10,hlines:[{v:7.5,c:'var(--warn)',t:'7.5'}],series:[{type:'bar',stack:true,v:D.map(d=>gs(d,'deep')),c:'#8b7cf6',o:.85,name:'עמוקה',tf:v=>hm(v)},{type:'bar',stack:true,v:D.map(d=>gs(d,'rem')),c:'var(--swim)',o:.85,name:'REM',tf:v=>hm(v)},{type:'bar',stack:true,v:D.map(d=>gs(d,'light')),c:'var(--swim)',o:.35,name:'קלה',tf:v=>hm(v)},{type:'bar',stack:true,v:D.map(d=>has(d)?null:d.sl),c:'var(--swim)',o:.6,name:'שינה',tf:v=>hm(v)},{type:'line',v:D.map(d=>d.s7),c:'var(--ink)',w:2.2,name:'ממוצע 7',tf:v=>hm(v)}]})}
+  chart($('#c-sleep'),{x,fx:fmtD,ft,sync:'rec',min:0,max:10,hlines:[{v:7.5,c:'var(--warn)',t:'7.5'}],series:[{type:'bar',stack:true,v:D.map(d=>gs(d,'deep')),c:'var(--m-sleep)',o:1,name:'עמוקה',tf:v=>hm(v)},{type:'bar',stack:true,v:D.map(d=>gs(d,'rem')),c:'var(--m-sleep)',o:.62,name:'REM',tf:v=>hm(v)},{type:'bar',stack:true,v:D.map(d=>gs(d,'light')),c:'var(--m-sleep)',o:.3,name:'קלה',tf:v=>hm(v)},{type:'bar',stack:true,v:D.map(d=>has(d)?null:d.sl),c:'var(--m-sleep)',o:.55,name:'שינה',tf:v=>hm(v)},{type:'line',v:D.map(d=>d.s7),c:'var(--ink)',w:2.2,name:'ממוצע 7',tf:v=>hm(v)}]})}
  {const gv=(d,k)=>G[d.date]&&G[d.date][k]!=null&&(!G[d.date].today||['bbHi','deep','rem','sleepH','hrv','sleepScore'].includes(k))?G[d.date][k]:null,has=D.some(d=>gv(d,'bbHi')!=null);$('#g-garmin').style.display=has?'':'none';
   if(has){const g7=k2=>{const v=D.slice(-7).map(d=>gv(d,k2)).filter(v=>v!=null);return v.length?Math.round(avg(v)):null};na('#c-bb',gt.bbHi,g7('bbHi'));false&&na('#c-stages',gt.rem!=null?gt.rem+"' / "+gt.deep+"'":null,g7('rem')!=null?g7('rem')+"' / "+g7('deep')+"'":null);na('#c-stress',(G[addS(td,-1)]||{}).stress,g7('stress'));
-   chart($('#c-bb'),{x,fx:fmtD,ft,sync:'rec',min:0,max:100,hlines:[{v:50,c:'var(--warn)',t:'50'}],series:[{type:'bar',v:D.map(d=>gv(d,'bbHi')),c:'var(--ok)',o:.6,name:'בבוקר'}]});
+   chart($('#c-bb'),{x,fx:fmtD,ft,sync:'rec',min:0,max:100,hlines:[{v:50,c:'var(--warn)',t:'50'}],series:[{type:'bar',v:D.map(d=>gv(d,'bbHi')),c:'var(--m-bb)',o:.6,name:'בבוקר'}]});
    false&&chart($('#c-stages'),{x,fx:fmtD,ft,sync:'rec',min:0,series:[{type:'bar',v:D.map(d=>gv(d,'deep')),c:'#8b7cf6',o:.75,name:'עמוקה',tf:v=>Math.round(v)+" דק'"},{type:'line',v:D.map(d=>gv(d,'rem')),c:'var(--swim)',w:2,name:'REM',tf:v=>Math.round(v)+" דק'"}]});
-   chart($('#c-stress'),{x,fx:fmtD,ft,sync:'rec',min:0,max:60,series:[{type:'bar',v:D.map(d=>gv(d,'stress')),c:'#f0a04b',o:.7,name:'לחץ'}]})}}
+   chart($('#c-stress'),{x,fx:fmtD,ft,sync:'rec',min:0,max:60,series:[{type:'bar',v:D.map(d=>gv(d,'stress')),c:'var(--m-stress)',o:.7,name:'לחץ'}]})}}
  const Nu=C.nutrition||{};$('#nut').innerHTML=(Nu.items||[]).map(s=>`<li>${T(s)}</li>`).join('');$('#st-plan').innerHTML=T((C.stitch||{}).plan||'');
 }
 
