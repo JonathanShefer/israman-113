@@ -90,6 +90,7 @@ def main():
             k = key(r); acts[k] = merge_row(acts[k], r) if k in acts else r
         gh['data']['acts'] = sorted(acts.values())
         gh['data']['date'] = dt.date.today().isoformat()
+        gh['data']['syncedAt'] = rep['at']  # the app shows the newest syncedAt as 'last sync' (was stuck on an old inc doc)
         if o.get('well'):
             gh['data']['well'] = [';'.join(full(e, ref) for e in w.split(';') if e) for w in gh['data'].get('well', []) if w] + [o['well']]
             gh['data']['well'] = gh['data']['well'][-30:]

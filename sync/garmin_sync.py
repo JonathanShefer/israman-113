@@ -45,6 +45,8 @@ def main():
             sc = ((s.get('sleepScores') or {}).get('overall') or {}).get('value')
             if sc is not None:
                 o['sleepScore'] = sc
+        if s.get('napTimeSeconds'):  # daytime naps, on the day they happened (Intervals adds them to the next night)
+            o['nap'] = round(s['napTimeSeconds'] / 60)
         if o:
             o['today'] = d == today.isoformat()
             D[d] = o

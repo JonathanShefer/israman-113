@@ -104,6 +104,7 @@ def ready(data, garmin, today):
     elif hv is not None and lo is not None:
         if hv < r['bm'] - r['bs']: pen(10, 'HRV הלילה ▼')
         elif hv < lo: pen(5, 'HRV הלילה ▼')
+        elif hv > r['bm'] + r['bs']: pen(5, 'HRV הלילה גבוה מהרגיל')  # unusually high counts too (19.12.2026)
     hi = lambda v: v is not None and r['rb'] is not None and v >= r['rb'] + 5
     if r['rhr'] is None: miss.append('דופק')
     if hi(r['rhr']) and hi(y.get('rhr')):
@@ -119,6 +120,8 @@ def ready(data, garmin, today):
     if sl is None: miss.append('שינה')
     if n3 >= 2:
         fl['S'] = 1; pen(22, 'שינה קצרה %d לילות' % n3)
+    elif sl is not None and sl < 5:
+        fl['S'] = 1; pen(18, 'שינה קצרה מאוד')  # one night under 5 h is a flag on its own (19.12.2026)
     elif sl is not None and sl < 6: pen(12, 'שינה קצרה')
     elif sl is not None and sl < 7: pen(5, 'שינה מתחת ל-7')
     if g.get('sleepScore') is not None and g['sleepScore'] < 70: pen(5, 'ציון שינה נמוך')

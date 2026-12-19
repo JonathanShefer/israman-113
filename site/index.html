@@ -8,7 +8,10 @@
 <link rel="preload" href="img/photo1.jpg" as="image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201024%201024%27%3E%3Crect%20width%3D%271024%27%20height%3D%271024%27%20rx%3D%27200%27%20fill%3D%27%23111%27%2F%3E%3Cpath%20d%3D%27M197%20385H258L222%20555L238%20576H271L295%20555L331%20385H392L350%20580L283%20637H199L155%20580Z%20M415%20385H478L505%20552L605%20385H666L522%20637H450Z%20M673%20385H734L698%20555L714%20576H747L771%20555L807%20385H868L826%20580L759%20637H675L631%20580Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..800&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without blocking: the data fetch used to wait for both font stylesheets (19.12, ~100-300 ms) -->
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..800&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" data-font>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@200..700&display=swap" rel="stylesheet" media="print" data-font>
 <style>
 :root{color-scheme:dark;
  --m-ready:#4ade80;--m-form:#a5b4fc;--m-sleep:#b49cff;--m-hrv:#2dd4bf;--m-rhr:#fb7185;--m-burn:#f5a524;--m-stress:#f5a524;--m-vol:#e5e7eb;--m-bb:#38bdf8;
@@ -102,7 +105,6 @@ main{padding-bottom:80px}
 .head p{color:var(--ink-2);max-width:70ch}
 .grid{display:grid;gap:14px}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g21{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 .card,.panel{position:relative;min-width:0;font-size:13.5px;background:var(--glass);backdrop-filter:blur(24px) saturate(1.15);-webkit-backdrop-filter:blur(24px) saturate(1.15);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--edge),0 24px 60px -36px rgba(0,0,0,.7);padding:16px 18px}
@@ -243,7 +245,7 @@ th.s.on.asc::after{content:" ↑"}
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(10,12,16,.55);opacity:0;pointer-events:none;transition:opacity .35s}
 .scrim.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;z-index:41;top:0;bottom:0;inset-inline-end:0;width:min(520px,100%);background:rgba(24,27,34,.86);backdrop-filter:blur(28px) saturate(1.2);-webkit-backdrop-filter:blur(28px) saturate(1.2);box-shadow:inset 1px 0 0 var(--edge),-30px 0 80px -30px rgba(0,0,0,.8);transform:translateX(-104%);transition:transform .5s var(--ease-out);overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 24px 40px}
-.drawer.on{transform:none}.drawer.wide{width:min(820px,100%)}.cmphead{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:start;margin:12px 0 4px}@media(max-width:700px){.cmphead{grid-template-columns:1fr}}.mscore{background:rgba(243,245,249,.04);border-radius:16px;padding:14px;box-shadow:inset 0 0 0 1px var(--edge)}.mscore .big{font:700 52px/1 var(--display);margin:2px 0}.mscore .big small{font-size:24px;margin-inline-start:2px}.mp{display:grid;grid-template-columns:88px 1fr 24px;gap:6px;align-items:center;font-size:12.5px;margin-top:6px}.mp i{height:6px;border-radius:3px;background:rgba(243,245,249,.08);overflow:hidden;display:block}.mp i b{display:block;height:100%;border-radius:3px}.mp em{font-style:normal;color:var(--ink-2);text-align:left}details.deep{margin-top:10px;border-top:1px solid var(--edge);padding-top:6px}details.deep summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--ink-2)}#cmp-pick button b{margin-inline-start:4px}.mut{opacity:.55}#v-analysis #a-ins+.panel{display:none}.ins li{margin:8px 0;line-height:1.6}.ins li b{color:var(--ink)}.ins .tg{display:inline-block;min-width:74px;font-size:12.5px;color:var(--ink-3)}.viewer #sync,.viewer #c-sync,.viewer #f-chat,.viewer #f-fuel,.viewer #f-st,.viewer #d-note,.viewer textarea[data-q]{display:none!important}.cmptop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.cmptop h3{margin:0}.story{margin:12px 0 10px;padding:12px 14px;border-radius:14px;background:rgba(243,245,249,.05);box-shadow:inset 0 0 0 1px var(--edge);font-size:14.5px;line-height:1.6}.story.up{background:rgba(74,222,128,.08);box-shadow:inset 0 0 0 1px rgba(74,222,128,.25)}.story.dn{background:rgba(248,113,113,.08);box-shadow:inset 0 0 0 1px rgba(248,113,113,.25)}.clg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2);margin:4px 0 2px}.clg span{display:inline-flex;align-items:center;gap:6px}.mline{margin:4px 0 0;opacity:.8}.pan{background:rgba(0,0,0,.16);border-radius:12px;padding:4px 2px 0;box-shadow:inset 0 0 0 1px var(--edge);margin-bottom:8px}@media(max-width:520px){.story{font-size:13.5px;padding:10px 12px}.mscore .big{font-size:40px}.clg{font-size:12.5px}.cmpt,.rept{font-size:12.5px}.rept th,.rept td{padding:4px 5px}#cmp-pick button{font-size:12.5px;padding:5px 9px}.cmphead{gap:10px}}.na{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin:2px 0 6px}.na b{color:var(--ink);font-size:16px;margin-inline-start:4px;font-variant-numeric:tabular-nums}.cph{font-size:12.5px;color:var(--ink-2);margin:8px 2px 4px;font-weight:600}.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}@media(max-width:700px){.cgrid{grid-template-columns:1fr}}.cfig{direction:ltr;margin-bottom:6px}.cfig svg{overflow:visible}.rtw{overflow-x:auto}.rept{white-space:nowrap}.rept th,.rept td{text-align:center;padding:5px 7px}.rept .ga{color:var(--red-ink);border-bottom:2px solid var(--cyan)}.rept .gb{color:var(--ink-2);border-bottom:2px solid var(--ink-2)}.rept td.wk b{color:#f0a04b}.rept tbody tr td:nth-child(6),.rept thead tr:last-child th:nth-child(5){border-inline-end:1px solid var(--edge)}
+.drawer.on{transform:none}.drawer.wide{width:min(820px,100%)}.cmphead{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:start;margin:12px 0 4px}@media(max-width:700px){.cmphead{grid-template-columns:1fr}}.mscore{background:rgba(243,245,249,.04);border-radius:16px;padding:14px;box-shadow:inset 0 0 0 1px var(--edge)}.mscore .big{font:700 52px/1 var(--display);margin:2px 0}.mscore .big small{font-size:24px;margin-inline-start:2px}.mp{display:grid;grid-template-columns:88px 1fr 24px;gap:6px;align-items:center;font-size:12.5px;margin-top:6px}.mp i{height:6px;border-radius:3px;background:rgba(243,245,249,.08);overflow:hidden;display:block}.mp i b{display:block;height:100%;border-radius:3px}.mp em{font-style:normal;color:var(--ink-2);text-align:left}details.deep{margin-top:10px;border-top:1px solid var(--edge);padding-top:6px}details.deep summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--ink-2)}#cmp-pick button b{margin-inline-start:4px}.mut{opacity:.55}#v-analysis #a-ins+.panel{display:none}.ins li{margin:8px 0;line-height:1.6}.ins li b{color:var(--ink)}.ins .tg{display:inline-block;min-width:74px;font-size:12.5px;color:var(--ink-3)}.viewer #sync,.viewer #c-sync,.viewer #f-chat,.viewer #f-fuel,.viewer #f-st,.viewer #d-note,.viewer textarea[data-q]{display:none!important}.cmptop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.cmptop h3{margin:0}.story{margin:12px 0 10px;padding:12px 14px;border-radius:14px;background:rgba(243,245,249,.05);box-shadow:inset 0 0 0 1px var(--edge);font-size:14.5px;line-height:1.6}.story.up{background:rgba(74,222,128,.08);box-shadow:inset 0 0 0 1px rgba(74,222,128,.25)}.story.dn{background:rgba(248,113,113,.08);box-shadow:inset 0 0 0 1px rgba(248,113,113,.25)}.clg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2);margin:4px 0 2px}.clg span{display:inline-flex;align-items:center;gap:6px}.mline{margin:4px 0 0;opacity:.8}.pan{background:rgba(0,0,0,.16);border-radius:12px;padding:4px 2px 0;box-shadow:inset 0 0 0 1px var(--edge);margin-bottom:8px}@media(max-width:520px){.story{font-size:13.5px;padding:10px 12px}.mscore .big{font-size:40px}.clg{font-size:12.5px}.cmpt,.rept{font-size:12.5px}.rept th,.rept td{padding:4px 5px}#cmp-pick button{font-size:12.5px;padding:5px 9px}.cmphead{gap:10px}}.na{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin:2px 0 6px}.na b{color:var(--ink);font-size:16px;margin-inline-start:4px;font-variant-numeric:tabular-nums}.cph{font-size:12.5px;color:var(--ink-2);margin:8px 2px 4px;font-weight:600}.cfig{direction:ltr;margin-bottom:6px}.cfig svg{overflow:visible}.rtw{overflow-x:auto}.rept{white-space:nowrap}.rept th,.rept td{text-align:center;padding:5px 7px}.rept .ga{color:var(--red-ink);border-bottom:2px solid var(--cyan)}.rept .gb{color:var(--ink-2);border-bottom:2px solid var(--ink-2)}.rept td.wk b{color:#f0a04b}.rept tbody tr td:nth-child(6),.rept thead tr:last-child th:nth-child(5){border-inline-end:1px solid var(--edge)}
 .drawer .x{position:sticky;top:0;float:left;width:38px;height:38px;border-radius:50%;border:0;background:rgba(243,245,249,.1);cursor:pointer;font-size:18px}
 .dh{display:grid;gap:6px;margin:6px 0 18px}
 .dh h2{font-size:20px;letter-spacing:-.02em;padding-left:44px}
@@ -254,7 +256,6 @@ th.s.on.asc::after{content:" ↑"}
 .kv em{font-style:normal;font-size:12.5px}
 .pushc{margin-top:14px;display:grid;gap:6px}@media(min-width:900px){.pushc{grid-template-columns:minmax(220px,300px) minmax(0,1fr);column-gap:36px;align-items:start}.pushc .pm,.pushc b{grid-column:1}.pushc p{grid-column:2;grid-row:1/span 2}}.pushc[hidden]{display:none}.pushc .pm{font-size:12.5px;color:var(--ink-3)}.pushc b{font-size:15px}.pushc p{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
 .dsum{margin:14px 0 12px;padding:12px 14px;border-radius:14px;background:rgba(243,245,249,.05);box-shadow:inset 0 0 0 1px var(--edge);border-inline-start:3px solid var(--cyan);display:grid;gap:4px;font-size:13.5px;line-height:1.55}.dsum b{font-size:14px}
-.kv .kh{font-style:normal;font-size:11.5px;line-height:1.35;color:var(--ink-3);margin-top:4px}
 .sect{margin-top:22px;display:grid;gap:10px}
 .sect h3{font-size:13.5px;color:var(--ink-2);font-weight:500}
 .zbar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px}
@@ -268,16 +269,8 @@ textarea{width:100%;min-height:84px;border-radius:12px;border:0;background:rgba(
 
 /* window compare */
 .wk{display:grid;gap:6px}
-.wr{display:grid;grid-template-columns:86px repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
-.wr.h div{font-size:12.5px;color:var(--ink-3);padding:0 4px}
-.wr .day{font:600 13px/1.3 var(--text);padding:10px 4px;display:grid;align-content:center}
-.wr .day small{font:400 11.5px/1.3 var(--display);color:var(--ink-3);font-variant-numeric:tabular-nums}
 .cell{padding:8px 10px;border-radius:12px;background:rgba(243,245,249,.04);display:grid;gap:5px;font-size:12.5px;min-width:0;align-content:start}
 .cell.cur{background:rgba(229,32,46,.06);box-shadow:inset 0 0 0 1px rgba(229,32,46,.18)}
-.ss{display:grid;gap:1px}
-.ss .a{display:flex;gap:6px;align-items:center;font-weight:600}
-.ss .a i{width:7px;height:7px;border-radius:50%;flex:none}
-.ss .b{color:var(--ink-2);font-family:var(--display);font-variant-numeric:tabular-nums;font-size:12px}
 .rest{color:var(--ink-3)}
 .mtab td:first-child{color:var(--ink-2)}
 .mtab tr.x{display:none}.mtab.open tr.x{display:table-row}
@@ -325,11 +318,7 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
 .send svg{width:18px;height:18px}.send:disabled{opacity:.4;cursor:default}
 .jump{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(31,35,44,.95);box-shadow:inset 0 0 0 1px var(--edge),0 8px 20px rgba(0,0,0,.5);color:var(--ink);cursor:pointer;display:none}
 .jump.on{display:block}
-/* quick replies above the input, today's greeting, older-days toggle */
-.qr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px clamp(12px,3vw,48px) 0}.qr::-webkit-scrollbar{display:none}
-.qr button{flex:none;white-space:nowrap;padding:7px 13px;border:0;border-radius:999px;background:rgba(243,245,249,.07);box-shadow:inset 0 0 0 1px var(--edge);color:inherit;font:inherit;font-size:13.5px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .1s,background .1s}
-.qr button:active{transform:scale(.96);background:rgba(229,32,46,.18)}
-@media (hover:hover) and (pointer:fine){.qr button:hover{background:rgba(243,245,249,.12)}}
+
 .older{align-self:center;border:0;background:none;color:var(--ink-2);font:inherit;font-size:13.5px;text-decoration:underline;cursor:pointer;padding:4px 8px}
 .m.hello .md p{margin:0 0 6px}
 @media (pointer:coarse){.cin textarea{font-size:16px}}
@@ -369,13 +358,11 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
  main{padding-bottom:110px}
  .hero{height:86svh;min-height:540px}.hero-copy{padding-bottom:178px}
  .kpis{margin-top:-150px}
- .g2,.g3,.form{grid-template-columns:minmax(0,1fr)}
+ .g2,.form{grid-template-columns:minmax(0,1fr)}
  .kpi{padding:14px 14px 10px}.kpi .v{font-size:30px}
  .card,.panel{padding:16px}
- .cons{grid-template-columns:minmax(0,1fr)}
- .wr{grid-template-columns:52px repeat(3,minmax(0,1fr));gap:5px}.cell{padding:6px}
+ .cons{grid-template-columns:minmax(0,1fr)}.cell{padding:6px}
  .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
- .wr{grid-template-columns:52px repeat(2,minmax(0,1fr))}.wr>*:nth-child(4){display:none}
  .fig{height:250px}
  .chatbox{height:calc(100svh - 250px);min-height:420px}
  .wsum{margin-inline-start:0}.wsum::before{display:none}
@@ -400,8 +387,11 @@ ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;
  details.how{margin-top:4px}details.how summary{min-height:40px}details.how+details.how{margin-top:0}.lg{gap:4px 12px;font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* phone bottom bar: each tab a 44px tap area (Apple HIG); the bar keeps its 48px height */
+@media (max-width:760px){#nav{padding-top:2px;padding-bottom:calc(2px + env(safe-area-inset-bottom,0px))}#nav a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+/* tiles in one row: the sparkline sits on the tile's floor so the lines align, the reasons keep a gap above it */
+.kpi{grid-template-rows:auto auto 1fr auto}.kpi>.d{align-self:start}.kpi .rwhy{margin-bottom:6px}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@200..700&display=swap" rel="stylesheet">
 <style id="thA">
 /* direction A: race instruments */
 :root{--graphite:#07090b;--graphite-2:#0e1114;--graphite-3:#161a1f;--ink:#eef1f4;--ink-2:#a9b1bc;--ink-3:#8a929e;
@@ -530,7 +520,7 @@ body *{border-radius:inherit}
 .kpi{background:radial-gradient(120% 90% at 100% 0%,color-mix(in oklab,var(--tc) 16%,transparent),transparent 60%),rgba(20,23,30,.72)!important;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tc) 22%,transparent),inset 0 2px 0 color-mix(in oklab,var(--tc) 70%,transparent)!important}
 .kpi .spark svg{filter:drop-shadow(0 0 6px color-mix(in oklab,var(--tc) 50%,transparent))}
 .panel{background:linear-gradient(180deg,rgba(26,30,40,.78),rgba(16,19,25,.66))!important}
-.panel+.panel,.grid2>.panel:nth-child(2){background:rgba(16,19,25,.35)!important}
+.panel+.panel{background:rgba(16,19,25,.35)!important}
 html{background:#0c0f15}
 body::after{opacity:.25!important}
 .backdrop{background:radial-gradient(70% 50% at 85% 0%,rgba(229,32,46,.10),transparent 70%),radial-gradient(60% 50% at 10% 100%,rgba(51,140,237,.10),transparent 70%),linear-gradient(180deg,#0e1118,#0a0c11)!important}
@@ -643,6 +633,13 @@ body{background:radial-gradient(900px 760px at 100% 0,rgba(232,120,60,.15),trans
 .irmore{padding:0!important;margin-top:0!important}.irmore summary{padding:8px 0}.irg{margin-top:0;padding:12px 0 2px!important}
 /* D2 colour: intensity = context grey + one clean cost pink (validated: CVD protan dE 8.6, normal 26.2) */
 :root{--int-easy:#566178;--int-hard:#e9559a}
+/* long sentences in a stat chip may wrap (phone, 19.12) */
+#r-stats .chip .pt.w{white-space:normal}
+.stale{display:inline-block;color:var(--warn);font-weight:600}
+/* white text on a solid red: the brand red #e5202e (4.6:1, WCAG AA); the bright --cyan red was 3.7:1 (19.12) */
+.btn:not(.ghost),::selection{background:#e5202e}
+/* phone: the hero pill is hidden, so the readiness tile carries its top reasons */
+.rwhy{display:block;margin-top:4px;font-size:11.5px;line-height:1.45;color:var(--ink-3)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icon-180.png">
@@ -722,7 +719,7 @@ body{background:radial-gradient(900px 760px at 100% 0,rgba(232,120,60,.15),trans
   <div class="fig xs" id="c-load"></div>
   <div class="ph" style="margin-top:14px"><div><h3>HRV, ממוצע 7 ימים מול הטווח הרגיל</h3><p class="concl" id="k-hrv" hidden></p></div><div class="lg"><span><i style="background:var(--m-hrv)"></i>ממוצע 7</span><span><i class="dash" style="color:#fff"></i>ממוצע 14 יום</span></div></div>
   <div class="fig xs" id="c-hrv7"></div>
-  <details class="how"><summary>מה זה אומר</summary><p>מעבר עכבר (או נגיעה) על גרף אחד מסמן את אותו יום בשלושת הגרפים.<br><b>HRV:</b> HRV הוא השונות בין פעימות הלב בשינה. גבוה ביחס לעצמך = מערכת עצבים רגועה ומוכנה לעומס. הרצועה האפורה היא הטווח הרגיל שלך (בסיס 60 יום, פלוס מינוס חצי סטיית תקן). כמה ימים מתחת לרצועה, ובמיוחד יחד עם דופק מנוחה גבוה, הם סימן לקחת יום או יומיים קלים.<br><br><b>כושר - Fitness (CTL):</b> ממוצע משוקלל של העומס היומי (TSS) ב-42 הימים האחרונים, כשהימים האחרונים שוקלים יותר. מראה כמה עבודה הגוף התרגל לסחוב. <br><b>עייפות - Fatigue (ATL):</b> אותו חישוב על 7 ימים. עולה מהר אחרי שבוע עמוס ויורד מהר במנוחה. <br><b>צורה - Form (TSB):</b> הכושר של אתמול פחות העייפות של אתמול. שלילי = עייף מעבודה, חיובי = רענן. בבנייה -10 עד -30, ביום המרוץ +5 עד +15. מתחת ל -30 לאורך זמן מעלה סיכון לפציעה.</p></details>
+  <details class="how"><summary>מה זה אומר</summary><p>מעבר עכבר (או נגיעה) על גרף אחד מסמן את אותו יום בשלושת הגרפים.<br><b>HRV:</b> HRV הוא השונות בין פעימות הלב בשינה. גבוה ביחס לעצמך = מערכת עצבים רגועה ומוכנה לעומס. הרצועה האפורה היא הטווח הרגיל שלך (בסיס 60 יום, פלוס מינוס חצי סטיית תקן). כמה ימים מתחת לרצועה, ובמיוחד יחד עם דופק מנוחה גבוה, הם סימן שהגוף עוד לא התאושש.<br><br><b>כושר - Fitness (CTL):</b> ממוצע משוקלל של העומס היומי (TSS) ב-42 הימים האחרונים, כשהימים האחרונים שוקלים יותר. מראה כמה עבודה הגוף התרגל לסחוב. <br><b>עייפות - Fatigue (ATL):</b> אותו חישוב על 7 ימים. עולה מהר אחרי שבוע עמוס ויורד מהר במנוחה. <br><b>צורה - Form (TSB):</b> הכושר של אתמול פחות העייפות של אתמול. שלילי = עייף מעבודה, חיובי = רענן. בבנייה -10 עד -30, ביום המרוץ +5 עד +15. מתחת ל -30 לאורך זמן מעלה סיכון לפציעה.</p></details>
  </div>
  <div class="grid g2" style="margin-top:16px">
   <div class="card"><div class="ph"><div><h2>נפח לפי חלונות של 7 ימים</h2><p class="concl" id="k-vol" hidden></p></div></div>
@@ -772,7 +769,7 @@ body{background:radial-gradient(900px 760px at 100% 0,rgba(232,120,60,.15),trans
  <div class="panel"><div class="ph"><h2>HRV</h2><div class="lg"><span><i style="background:var(--mute)"></i>יומי</span><span><i style="background:var(--m-hrv)"></i>ממוצע 7 ימים</span><span><i style="background:var(--p2);height:10px"></i>טווח רגיל (60 יום)</span></div></div><div class="fig" id="c-hrv"></div></div>
  <div class="grid g2">
   <div class="panel"><div class="ph"><h2>דופק מנוחה</h2><div class="lg"><span><i style="background:var(--mute)"></i>יומי</span><span><i style="background:var(--m-rhr)"></i>ממוצע 7 ימים</span></div></div><div class="fig sm" id="c-rhr"></div></div>
-  <div class="panel"><div class="ph"><h2>שינה ושלביה</h2><div class="lg"><span><i style="background:var(--m-sleep)"></i>עמוקה</span><span><i style="background:var(--m-sleep);opacity:.62"></i>REM</span><span><i style="background:var(--m-sleep);opacity:.3"></i>קלה</span><span><i style="background:var(--ink)"></i>ממוצע 7 ימים</span><span><i style="background:var(--warn)"></i>יעד 7.5</span></div></div><div class="fig sm" id="c-sleep"></div></div>
+  <div class="panel"><div class="ph"><h2>שינה ושלביה</h2><div class="lg"><span><i style="background:var(--m-sleep)"></i>עמוקה</span><span><i style="background:var(--m-sleep);opacity:.62"></i>REM</span><span><i style="background:var(--m-sleep);opacity:.3"></i>קלה</span><span><i style="background:var(--ink-2);opacity:.85"></i>שנ"צ</span><span><i style="background:var(--ink)"></i>ממוצע 7 ימים</span><span><i style="background:var(--warn)"></i>יעד 7.5</span></div></div><div class="fig sm" id="c-sleep"></div></div>
  </div>
  <div class="grid g2" id="g-garmin" style="margin-top:16px">
   <div class="panel"><div class="ph"><h2>Body Battery בבוקר</h2><div class="lg"><span><i style="background:var(--m-bb)"></i>כשהתעוררת</span></div></div><div class="fig sm" id="c-bb"></div></div>
@@ -804,12 +801,14 @@ body{background:radial-gradient(900px 760px at 100% 0,rgba(232,120,60,.15),trans
 </main>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="פרטי אימון" aria-hidden="true"><button class="x" id="d-x" type="button" aria-label="סגירה">×</button><div id="d-body"></div></aside>
+<aside class="drawer" id="drawer" aria-label="פרטי אימון" aria-hidden="true" inert><button class="x" id="d-x" type="button" aria-label="סגירה">×</button><div id="d-body"></div></aside>
 <div class="toast" id="toast" role="status"></div>
 
 <script>window.claude=window.claude||{use:async()=>null};</script>
 <script>
 {
+/* fonts were linked as print so they do not block this script; switch them on now (no inline onload: a strict CSP would block it) */
+document.querySelectorAll('link[data-font]').forEach(l=>l.media='all');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LAT=/[-+]?[A-Za-z0-9](?:[A-Za-z0-9.,:%°'"\/+\-]*[A-Za-z0-9%°'"])?(?: [A-Za-z0-9](?:[A-Za-z0-9.,:%°'"\/+\-]*[A-Za-z0-9%°'"])?)*/g;
@@ -822,6 +821,8 @@ const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const addS=(s,n)=>ymd(addD(pd(s),n));
+/* a sync stamp (ISO string, local 'YYYY-MM-DDTHH:MM' or Firestore {seconds}) -> ms */
+const tMs=v=>v&&typeof v==='object'&&v.seconds?v.seconds*1000:Date.parse(v);
 const days=(a,b)=>Math.round((b-a)/864e5);
 const fmtD=s=>{const d=pd(s);return d.getDate()+'.'+(d.getMonth()+1)};
 const WD=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],WS=['א\'','ב\'','ג\'','ד\'','ה\'','ו\'','ש\''];
@@ -836,8 +837,13 @@ const PHONE=()=>matchMedia('(max-width:760px)').matches;
 const sd=a=>{a=a.filter(v=>v!=null);const m=avg(a);return a.length>1?Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1)):null};
 const CAT={easy:'ריצה קלה',long:'ריצה ארוכה',long_fast:'ארוכה מהירה',recovery:'התאוששות',tempo:'טמפו',intervals:'אינטרוולים',race:'מבחן/תחרות',grey:'מתונה-קשה',brick:'Brick',endur:'סיבולת',long_ride:'רכיבה ארוכה',long_int:'ארוכה בעצימות',ss:'Sweet spot',thr:'סף',vo2:'VO2',ftp:'מבחן FTP',sim:'סימולציית נטפים',swim_easy:'שחייה קלה',swim_int:'שחייה עם עצימות',swim_long:'שחייה ארוכה',strength:'כוח'};
 const SP={S:'שחייה',B:'אופניים',R:'ריצה',W:'כוח'},SPC={S:'var(--swim)',B:'var(--bike)',R:'var(--run)',W:'var(--str)'},SPS=['S','B','R','W'];
+/* sessions that measure aerobic efficiency (easy pace or power per heart rate) */
+const EASY={R:['easy','long'],B:['endur','long_ride']};
+/* trend arrow for a signed change */
+const ar=v=>v>0?'▲':v<0?'▼':'=';
 const KEY=new Set(['intervals','tempo','race','long_fast','thr','vo2','ftp','sim','long_int','ss','swim_int']);
-let A=[],DAYS=[],DM={},C={},db=null,UPD='',wEnd=ymd(today),efSp='R',BLK='all';
+/* A sessions, DAYS day rows (DM by date), C coach/main settings, G Garmin days, F session filters */
+let A=[],DAYS=[],DM={},C={},db=null,UPD='',SYNC_AT=null,wEnd=ymd(today),efSp='R',BLK='all';
 const F={sp:new Set(),cat:new Set(),env:'all',key:false,imp:true,q:''};let sortK='date',sortAsc=false,lim=60,FILT=[];
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
 
@@ -846,6 +852,7 @@ const effOf=a=>a.sp==='R'&&a.pace&&a.hr?60000/a.pace/a.hr:a.sp==='B'&&a.ef?a.ef:
 /* rows may start MM-DD (2026, or the year of their inc doc) or YYYY-MM-DD */
 const fullD=x=>/^\d{4}-/.test(x)?x.slice(0,10):'2026-'+x.slice(0,5);
 const withYr=(r,d)=>{if(!d||!/^\d{4}-\d\d/.test(d))return r;const y=+d.slice(0,4),im=+d.slice(5,7);return r.split(';').map(e=>!e||/^\d{4}-/.test(e)?e:(+e.slice(0,2)>im?y-1:y)+'-'+e).join(';')};
+/* rows "MM-DD HH|sport|..." or "YYYY-MM-DD ..." -> A (sessions) and DAYS/DM (day metrics): dedupe by key, imputed strength, 7/60-day means, baselines */
 function parse(acts,well){
  {const m=new Map();acts.forEach(s=>{const f=s.split('|');m.set(fullD(f[0])+' '+(f[0].split(' ')[1]||'')+'|'+f[1],s)});acts=[...m.values()]}
  {const m=new Map();well.flatMap(c=>c.split(';')).filter(Boolean).forEach(s=>m.set(fullD(s.split('|')[0]),s));well=[...m.values()].map(s=>{const f=s.split('|'),h=FIX[fullD(f[0])];if(h!=null)f[5]=String(h);return f.join('|')})}
@@ -867,7 +874,7 @@ function parse(acts,well){
 }
 // a 7-day window that ends on day e (inclusive)
 function win(e){const s=addS(e,-6);const as=A.filter(a=>a.date>=s&&a.date<=e);const dd=DAYS.filter(r=>r.date>=s&&r.date<=e);const h=sp=>sum(as.filter(a=>a.sp===sp).map(a=>a.min))/60;const km=sp=>sum(as.filter(a=>a.sp===sp).map(a=>a.km));const zt=as.filter(a=>a.z12!=null&&!a.imp);
- const re=as.filter(a=>a.sp==='R'&&(a.cat==='easy'||a.cat==='long')&&a.eff);const last=DM[e];
+ const re=as.filter(a=>a.sp==='R'&&EASY.R.includes(a.cat)&&a.eff);const last=DM[e];
  return{s,e,as,S:h('S'),B:h('B'),R:h('R'),W:h('W'),H:sum(as.map(a=>a.min))/60,kmS:km('S'),kmB:km('B'),kmR:km('R'),L:sum(as.map(a=>a.L)),n:as.filter(a=>!a.imp).length,key:as.filter(a=>KEY.has(a.cat)).length,z12:zt.length?sum(zt.map(a=>a.z12*a.min))/sum(zt.map(a=>a.min)):null,hrv:avg(dd.map(x=>x.hrv)),sl:avg(dd.map(x=>x.sl)),rhr:avg(dd.map(x=>x.rhr)),eff:avg(re.map(a=>a.eff)),ctl:last&&last.ctl,tsb:last&&last.tsb}}
 function lastDay(){return DAYS.length?DAYS[DAYS.length-1].date:ymd(today)}
 function curBlk(){const B=C.blocks||[],e=lastDay();return B.findIndex(b=>b[0]<=e&&e<=b[1])}
@@ -880,9 +887,23 @@ const inBlk=d=>{const[a,b]=blkRange();return d>=a&&d<=b};
 /* ---------- charts: one y-axis, synced hover ---------- */
 const SY={};
 function hover(g,key){(SY[g]||[]).forEach(c=>c.show(key))}
+/* chart axes, shared by chart() and scatter(): a round tick step, and horizontal grid lines with labels (t rounded so 0.1+0.2 prints 0.3) */
+const niceStep=x=>{const p=10**Math.floor(Math.log10(x));const m=x/p;return(m<1.5?1:m<3?2:m<7?5:10)*p};
+const yGrid=(ys,a,b,st,pl,x2,lab,zero)=>{let g='';for(let t=Math.ceil(a/st)*st;t<=b+1e-9;t+=st){const v=+t.toFixed(6),y=ys(v);g+=`<line x1="${pl}" x2="${x2}" y1="${y}" y2="${y}" stroke="${zero&&Math.abs(v)<1e-9?'rgba(243,245,249,.25)':'var(--line)'}"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#9aa2b1" font-family="Barlow Condensed,Heebo,sans-serif">${esc(lab(v))}</text>`}return g};
+/* empty a .fig and give it its svg and tooltip; the svg is one image for screen readers, named by its panel title + takeaway */
+function figInit(el,take){el.innerHTML='';const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=el.closest('.panel,.card');let h=null;for(let x=el.previousElementSibling;x&&!h;x=x.previousElementSibling)h=x.matches('h2,h3')?x:x.querySelector('h2,h3');h=h||(p&&p.querySelector('h2,h3'));
+ s.setAttribute('role','img');s.setAttribute('aria-label',((h?h.textContent:'גרף').trim()+(take?' · '+take:'')).replace(/\s+/g,' '));el.appendChild(s);
+ const tip=document.createElement('div');tip.className='tip';el.appendChild(tip);return[s,tip]}
+/* chart takeaway for screen readers: the last point's values, the main (last drawn) series first; three or more stacked layers as one total */
+function figTake(o){const n=o.x.length,V=o.series.filter(q=>q.type!=='band'&&q.v);let li=-1;for(let i=n-1;i>=0&&li<0;i--)if(V.some(q=>q.v[i]!=null))li=i;if(li<0)return'';
+ const f=(q,v)=>String(q.tf?q.tf(v):(Math.round(v*10)/10).toLocaleString('en-US')).replace(/<[^>]*>/g,''),st=V.filter(q=>q.stack&&q.v[li]!=null),out=[];
+ if(st.length>2)out.push('סה"כ '+f(st[0],st.reduce((a,q)=>a+q.v[li],0)));
+ V.filter(q=>q.name&&q.v[li]!=null&&!(st.length>2&&q.stack)).reverse().slice(0,3).forEach(q=>out.push(q.name+' '+f(q,q.v[li])));
+ return String((o.fx||String)(o.x[li])).replace(/<[^>]*>/g,'')+': '+out.join(', ')}
+/* SVG chart engine: line, area, stacked bar, dot, band; one y axis, hlines, bands, end labels, hover synced across charts (o.sync) */
 function chart(el,o){
- el.innerHTML='';const s=document.createElementNS('http://www.w3.org/2000/svg','svg');el.appendChild(s);const tip=document.createElement('div');tip.className='tip';el.appendChild(tip);
- let geo=null;const n=o.x.length;const bars=o.series.some(q=>q.type==='bar');
+ const n=o.x.length,[s,tip]=figInit(el,figTake(o));
+ let geo=null;const bars=o.series.some(q=>q.type==='bar');
  // stack offsets
  const stk=o.series.filter(q=>q.stack);let acc=new Array(n).fill(0);stk.forEach(q=>{q.off=acc.slice();acc=acc.map((v,i)=>v+(q.v[i]||0))});
  stk.forEach((q,k)=>{q.top=q.v.map((v,i)=>!!v&&!stk.slice(k+1).some(r=>r.v[i]))});
@@ -893,8 +914,8 @@ function chart(el,o){
   (o.hlines||[]).forEach(h=>{lo=Math.min(lo,h.v);hi=Math.max(hi,h.v)});
   if(lo===Infinity){lo=0;hi=1}if(o.zero||bars)lo=Math.min(lo,0);let p=(hi-lo)*.08||1;let e0=o.min!=null?o.min:(o.zero||bars)&&lo>=0?lo:lo-p,e1=o.max!=null?o.max:hi+p;
   const ys=v=>{const f=(v-e0)/(e1-e0);return o.invert?pt+f*ih:pt+ih-f*ih};
-  const nice=x=>{const p=10**Math.floor(Math.log10(x));const m=x/p;return(m<1.5?1:m<3?2:m<7?5:10)*p};const st=nice((e1-e0)/(sm?3:4));const dec=Math.max(0,-Math.floor(Math.log10(st)));
-  let g='';for(let t=Math.ceil(e0/st)*st;t<=e1+1e-9;t+=st){const y=ys(t);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${Math.abs(t)<1e-9&&lo<0?'rgba(243,245,249,.25)':'var(--line)'}"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#9aa2b1" font-family="Barlow Condensed,Heebo,sans-serif">${esc(o.fmt?o.fmt(+t.toFixed(6)):(+t.toFixed(Math.min(dec,2))))}</text>`}
+  const st=niceStep((e1-e0)/(sm?3:4));const dec=Math.max(0,-Math.floor(Math.log10(st)));
+  let g=yGrid(ys,e0,e1,st,pl,W-pr,t=>o.fmt?o.fmt(t):+t.toFixed(Math.min(dec,2)),lo<0);
   (o.bands||[]).forEach(b=>{const y1=ys(Math.min(b.to,e1)),y2=ys(Math.max(b.from,e0));const a=Math.min(y1,y2),c=Math.max(y1,y2);if(c>a)g+=`<rect x="${pl}" width="${iw}" y="${a}" height="${c-a}" fill="${b.c}" opacity="${b.o||.1}"/>`});
   let HL='';(o.hlines||[]).forEach(h=>{const y=ys(h.v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${h.c}" stroke-dasharray="4 4" opacity=".8"/>`+(h.t?(HL+=`<text x="${W-pr-4}" y="${y-5}" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--ink)" stroke="var(--graphite)" stroke-width="3" paint-order="stroke">${esc(h.t)}</text>`,''):'')});
   const every=Math.max(1,Math.ceil(n/(W<420?4:sm?5:o.xn||9)));o.x.forEach((x,i)=>{if(i%every===0||(o.xlast&&i===n-1))g+=`<text x="${xs(i)}" y="${H-7}" text-anchor="middle" font-size="11" fill="#9aa2b1" font-family="Barlow Condensed,Heebo,sans-serif">${esc(o.fx?o.fx(x,i):x)}</text>`});
@@ -924,14 +945,15 @@ function chart(el,o){
  if(o.sync){SY[o.sync]=(SY[o.sync]||[]).filter(c=>c.el!==el&&document.body.contains(c.el));SY[o.sync].push({el,show,hide})}
  if(el._ro)el._ro.disconnect();el._ro=new ResizeObserver(draw);el._ro.observe(el);draw();
 }
+/* SVG scatter: x vs y points with a tooltip (run pace vs heart rate) */
 function scatter(el,o){
- el.innerHTML='';const s=document.createElementNS('http://www.w3.org/2000/svg','svg');el.appendChild(s);const tip=document.createElement('div');tip.className='tip';el.appendChild(tip);let P=[];
+ const [s,tip]=figInit(el,o.pts.length?o.pts.length+' נקודות':'אין נתונים');let P=[];
  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W||!o.pts.length)return;const sm=W<520;const pl=sm?40:48,pr=12,pt=12,pb=42,iw=W-pl-pr,ih=H-pt-pb;
   const ex=k=>{const v=o.pts.map(p=>p[k]);const a=Math.min(...v),b=Math.max(...v),p=(b-a)*.08||1;return[a-p,b+p]};const X=ex('x'),Y=ex('y');
   const xs=v=>{const f=(v-X[0])/(X[1]-X[0]);return o.xinv?pl+iw-f*iw:pl+f*iw},ys=v=>{const f=(v-Y[0])/(Y[1]-Y[0]);return o.yinv?pt+f*ih:pt+ih-f*ih};
-  const nice=x=>{const p=10**Math.floor(Math.log10(x));const m=x/p;return(m<1.5?1:m<3?2:m<7?5:10)*p};let g='';
-  {const st=nice((Y[1]-Y[0])/4);for(let t=Math.ceil(Y[0]/st)*st;t<=Y[1];t+=st){const y=ys(t);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#9aa2b1" font-family="Barlow Condensed,sans-serif">${esc(o.fy?o.fy(t):t)}</text>`}}
-  {const st=nice((X[1]-X[0])/(sm?4:6));for(let t=Math.ceil(X[0]/st)*st;t<=X[1];t+=st)g+=`<text x="${xs(t)}" y="${H-24}" text-anchor="middle" font-size="11" fill="#9aa2b1" font-family="Barlow Condensed,sans-serif">${esc(o.fx?o.fx(t):t)}</text>`}
+  let g='';
+  g+=yGrid(ys,Y[0],Y[1],niceStep((Y[1]-Y[0])/4),pl,W-pr,t=>o.fy?o.fy(t):t);
+  {const st=niceStep((X[1]-X[0])/(sm?4:6));for(let t=Math.ceil(X[0]/st)*st;t<=X[1];t+=st)g+=`<text x="${xs(t)}" y="${H-24}" text-anchor="middle" font-size="11" fill="#9aa2b1" font-family="Barlow Condensed,sans-serif">${esc(o.fx?o.fx(t):t)}</text>`}
   g+=`<text class="axt" x="${W-pr}" y="${H-5}" text-anchor="end" font-size="11" font-weight="600" fill="var(--ink-2)">${esc(o.xl||'')}</text>`;
   P=o.pts.map(p=>({...p,X:xs(p.x),Y:ys(p.y)}));P.forEach(p=>{g+=`<circle cx="${p.X}" cy="${p.Y}" r="${p.r||4.5}" fill="${p.c}" opacity="${p.o??.9}" stroke="var(--graphite)" stroke-width="1.5"/>`});
   g+='<circle class="hl" r="7" fill="none" stroke="var(--ink)" stroke-width="1.5" visibility="hidden"/>';s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g};
@@ -943,8 +965,7 @@ function spark(v,c){v=v.map(x=>x==null||isNaN(x)?null:x);const f=v.filter(x=>x!=
  const id='s'+Math.random().toString(36).slice(2,7);return`<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".42"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${q}" fill="url(#${id})"/><path d="${p}" fill="none" stroke="${c}" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`}
 
 /* ---------- readiness ---------- */
-/* readiness by the coach protocol: trend flags (HRV week, resting HR 2 days, short sleep 2 of 3 nights, TSB, ACWR);
-   HRV low + resting HR high together = 1-2 easy days, whatever the rest says. why = short labels of what is off */
+/* the flags, ready and ctx marker comments around the next blocks let test/flags.test.js and test/ready.test.js run them in node */
 /*flags*/
 /* streaks: why-lists, today first; a reason seen N days in a row (N>=2) gets "(N ימים)". Digits inside a label are ignored when matching. */
 function streaks(h){const k=x=>x.replace(/[0-9]+/g,'').trim();return(h[0]||[]).map(l=>{let n=1;while(n<h.length&&(h[n]||[]).some(x=>k(x)===k(l)))n++;return n>=2?l+' ('+n+' ימים)':l})}
@@ -953,13 +974,18 @@ function longJump(A,a){if(!a||a.sp!=='R'||!(a.km>=10))return null;const from=new
  const ref=A.filter(x=>x!==a&&x.sp==='R'&&!x.imp&&x.km&&x.date<a.date&&x.date>=from);if(!ref.length)return null;const prev=Math.max(...ref.map(x=>x.km));
  const pct=Math.round((a.km/prev-1)*100);return pct>10?{prev,pct}:null}
 /*/flags*/
+/*ready*/
+/* HRV normal band: 60-day base mean +- half a standard deviation (coach protocol) -> [lo,hi] or null */
+const hrvBand=r=>r&&r.bm!=null&&r.bs?[r.bm-.5*r.bs,r.bm+.5*r.bs]:null;
+/* readiness by the coach protocol: trend flags (HRV week, resting HR 2 days, short sleep 2 of 3 nights, TSB, ACWR);
+   HRV low + resting HR high together = 1-2 easy days, whatever the rest says. why = short labels of what is off */
 function readyScore(d){const r=DM[d]||DM[addS(d,-1)];if(!r)return null;const g=G[d]||{},y=DM[addS(r.date,-1)]||{};let s=100;const why=[],miss=[];let fH=0,fR=0,fS=0,fL=0;const pen=(v,txt)=>{s-=v;why.push(txt)};
- const hv=g.hrv??r.hrv,lo=r.bm!=null&&r.bs?r.bm-.5*r.bs:null;if(hv==null)miss.push('HRV');
- if(r.h7!=null&&lo!=null&&r.h7<lo){fH=1;pen(12,'HRV שבועי ▼')}else if(hv!=null&&lo!=null){if(hv<r.bm-r.bs)pen(10,'HRV הלילה ▼');else if(hv<lo)pen(5,'HRV הלילה ▼')}
+ const hv=g.hrv??r.hrv,lo=(hrvBand(r)||[null])[0];if(hv==null)miss.push('HRV');
+ if(r.h7!=null&&lo!=null&&r.h7<lo){fH=1;pen(12,'HRV שבועי ▼')}else if(hv!=null&&lo!=null){if(hv<r.bm-r.bs)pen(10,'HRV הלילה ▼');else if(hv<lo)pen(5,'HRV הלילה ▼');else if(hv>r.bm+r.bs)pen(5,'HRV הלילה גבוה מהרגיל')/* unusually high counts too (19.12) */}
  const hi=v=>v!=null&&r.rb!=null&&v>=r.rb+5;if(r.rhr==null)miss.push('דופק');
  if(hi(r.rhr)&&hi(y.rhr)){fR=1;pen(15,'דופק מנוחה ▲ יומיים')}else if(hi(r.rhr))pen(6,'דופק מנוחה ▲');else if(r.rhr!=null&&r.rb!=null&&r.rhr>=r.rb+3)pen(3,'דופק מנוחה ▲')
  const sl=g.sleepH??r.sl,n3=[0,1,2].map(i=>{const x=addS(r.date,-i);return i?(G[x]||{}).sleepH??(DM[x]||{}).sl:sl}).filter(v=>v!=null&&v<6).length;if(sl==null)miss.push('שינה');
- if(n3>=2){fS=1;pen(22,'שינה קצרה '+n3+' לילות')}else if(sl!=null&&sl<6)pen(12,'שינה קצרה');else if(sl!=null&&sl<7)pen(5,'שינה מתחת ל-7');
+ if(n3>=2){fS=1;pen(22,'שינה קצרה '+n3+' לילות')}else if(sl!=null&&sl<5){fS=1;pen(18,'שינה קצרה מאוד')}else if(sl!=null&&sl<6)pen(12,'שינה קצרה');else if(sl!=null&&sl<7)pen(5,'שינה מתחת ל-7');
  if(g.sleepScore!=null&&g.sleepScore<70)pen(5,'ציון שינה נמוך');
  if(g.bbHi!=null){if(g.bbHi<40)pen(12,'Body Battery נמוך');else if(g.bbHi<60)pen(4,'Body Battery בינוני')}
  if(r.tsb!=null&&r.tsb<-30){fL=1;pen(15,'עייפות (TSB)')}/* -10..-30 = planned build */
@@ -967,39 +993,48 @@ function readyScore(d){const r=DM[d]||DM[addS(d,-1)];if(!r)return null;const g=G
  {const p=DM[addS(r.date,-3)];if(p&&r.tsb!=null&&p.tsb!=null&&r.tsb-p.tsb>=5&&((r.h7!=null&&p.h7!=null&&r.bs&&p.h7-r.h7>=.5*r.bs)||(r.r7!=null&&p.r7!=null&&r.r7-p.r7>=2)))pen(4,'צורה ▲ אבל הגוף ▼')}
  s=Math.max(0,Math.min(100,Math.round(s)));const two=fH&&fR,nf=fH+fR+fS+fL;if(two)s=Math.min(s,45);else if(nf>=2)s=Math.min(s,54);else if(fS)s=Math.min(s,64);else if(nf)s=Math.min(s,74);
  const lbl=s>=75?'גבוהה':s>=55?'בינונית':'נמוכה',todo=two?'מוכנות נמוכה: שני דגלים יחד':s>=75?'מוכן לאימון איכות':s>=55?'מוכן לאימון רגיל, פחות לעצימות':'לא מוכן לאימון קשה';
- return{score:s,lbl,todo,why,miss,two,old:r.date<addS(d,-1)?r.date:null}}
+ return{score:s,st:s>=75?'up':s>=55?'wa':'dn',lbl,todo,why,miss,two,old:r.date<addS(d,-1)?r.date:null}}
+/*/ready*/
 /* the last push sent (morning readiness or after a workout), in words, on the home screen; from today or yesterday only */
 const pushWhen=at=>{const d=at.slice(0,10),td=ymd(today);return(d===td?'היום':d===addS(td,-1)?'אתמול':WD[wd(d)]+' '+fmtD(d))+' '+at.slice(11,16)};
 function pushCard(){const el=$('#h-push');if(!el)return;const L=[...(PUSH.morning||[]).map(x=>({...x,k:'בוקר'})),...(PUSH.post||[]).map(x=>({...x,k:'אחרי אימון'}))].filter(x=>x&&x.at&&x.body).sort((x,y)=>x.at<y.at?-1:1);const x=L[L.length-1];
  if(!x||x.at.slice(0,10)<addS(ymd(today),-1)){el.hidden=true;return}el.hidden=false;el.innerHTML=`<span class="pm">${T('ההתראה האחרונה · '+x.k+' · '+pushWhen(x.at))}</span><b>${T(x.title)}</b><p>${String(x.body).split('\n').map(l=>'<span>'+T(l)+'</span>').join('')}</p>`}
-function readyNow(d){const r=readyScore(d);if(r)r.why=streaks([...Array(14)].map((_,i)=>i?((readyScore(addS(d,-i))||{}).why||[]):r.why));return r}
-function readiness(){const t=DAYS[DAYS.length-1];if(!t)return null;const fl=[];if(t.h7!=null&&t.bm!=null&&t.bs!=null&&t.h7<t.bm-.5*t.bs)fl.push('HRV של 7 ימים מתחת לטווח');if(t.rhr!=null&&t.rb!=null&&t.rhr>=t.rb+5)fl.push('דופק מנוחה גבוה ב-5');if(t.s7!=null&&t.s7<6)fl.push('שינה מתחת ל-6 שעות');if(t.tsb!=null&&t.tsb<-30)fl.push('TSB מתחת ל -30');if(t.acwr!=null&&t.acwr>1.5)fl.push('ACWR מעל 1.5');{const g=G[t.date];if(g&&g.bbHi!=null&&g.bbHi<40)fl.push('Body Battery בבוקר מתחת ל-40')}
- const wa=[];if(!fl.length&&t.h7!=null&&t.bm!=null&&t.h7<t.bm)wa.push('HRV מעט מתחת לבסיס');{const j=A.filter(a=>a.sp==='R'&&!a.imp&&a.date>=addS(t.date,-6)).map(a=>longJump(A,a)).filter(Boolean).pop();if(j)wa.push('ריצה ארוכה +'+j.pct+'% מהארוכה ב-30 יום ('+j.prev+' ק"מ)')}const lvl=fl.length>=2?2:fl.length||wa.length?1:0;return{t,fl,wa,lvl,txt:['מוכן לעבודה','להמשיך לפי התוכנית ולעקוב','להוריד עומס יום או יומיים'][lvl]}}
+/*ctx*/
+/* context beside the readiness score, no penalty (Garmin readiness also reads 3 days of stress; HRV is read in context of heat and fuel).
+   Data only, never advice: yesterday's hottest session (feels-like >= 28), stress of the last 3 full days (avg >= 40, or 8+ over the 30 days before),
+   yesterday's expenditure >= 4000 kcal. A = sessions, G = Garmin days, kcal(d) = day calories or null. */
+function readyCtx(d,A,G,kcal,dm){const o=[],y=addS(d,-1);const avgOf=a=>a.length?a.reduce((x,v)=>x+v,0)/a.length:null;
+ const tp=A.filter(a=>a.date===y&&!a.imp&&a.tp!=null).map(a=>a.tp);if(tp.length&&Math.max(...tp)>=28)o.push('אימון בחום אתמול ('+Math.round(Math.max(...tp))+'°)');
+ const s3=[1,2,3].map(i=>(G[addS(d,-i)]||{}).stress).filter(v=>v!=null),b=avgOf([...Array(30)].map((_,i)=>(G[addS(d,-4-i)]||{}).stress).filter(v=>v!=null));
+ if(s3.length===3){const m=avgOf(s3);if(m>=40||(b!=null&&m>=b+8))o.push('סטרס גבוה 3 ימים ('+Math.round(m)+')')}
+ const k=kcal(y);if(k!=null&&k>=4000)o.push('הוצאה גבוהה אתמול ('+Math.round(k).toLocaleString('en-US')+' קק"ל)');return o}
+/*/ctx*/
+function readyNow(d){const r=readyScore(d);if(r){r.why=streaks([...Array(14)].map((_,i)=>i?((readyScore(addS(d,-i))||{}).why||[]):r.why));try{r.ctx=readyCtx(d,A,G,dayKcal,DM)}catch(e){console.warn('readyCtx',e);r.ctx=[]}}return r}
 
 /* ---------- home ---------- */
 function home(){
- try{pushCard()}catch(e){}
- const r=readiness(),t=r&&r.t;$('#h-days').textContent=Math.max(0,days(today,RACE));
+ try{pushCard()}catch(e){console.warn('pushCard',e)}
+ const t=DAYS[DAYS.length-1]||null;$('#h-days').textContent=Math.max(0,days(today,RACE));
  $('#h-sub').innerHTML=T(`יעד: מתחת ל-6 שעות${C.goal&&C.goal.total?', תכנון '+C.goal.total:''}. ${Math.max(0,days(today,CAMP))} ימים למחנה באילת.`);
- if(r){const c=['var(--ok)','var(--warn)','var(--red)'][r.lvl];$('#h-ready').style.setProperty('--c',c);$('#h-ready').innerHTML=`<i></i><span><b>${esc(r.txt)}</b> · ${T((r.fl.concat(r.wa)).join(' · ')||'כל המדדים בטווח')}</span>`}
+ {/* stale data: the last sync is more than 26 h old (the Mac app sync stopped for days in 12.2026 and nothing said so) */const h=SYNC_AT&&!isNaN(SYNC_AT)?(Date.now()-SYNC_AT)/36e5:null;if(h!=null&&h>26)$('#h-sub').insertAdjacentHTML('beforeend',` <span class="stale" role="status">${T('הסנכרון האחרון לפני '+(h<48?Math.round(h)+' שעות':Math.round(h/24)+' ימים')+', ייתכן שחסרים אימונים')}</span>`)}
  const e=lastDay(),cw=win(e),pw=win(addS(e,-7));const D42=DAYS.slice(-42);
  const rollH=D42.map(d=>win(d.date).H);
  const t7=DM[addS(e,-7)];const ramp=t&&t7&&t.ctl!=null&&t7.ctl!=null?t.ctl-t7.ctl:null;
  const ef=A.filter(a=>a.eftp&&a.eftp>150&&a.date>=addS(e,-120));const eftp=C.eftp||(ef.length?ef[ef.length-1].eftp:null);const wt=[...DAYS].reverse().find(d=>d.w)?.w;
  const k=(l,v,u,d,sp,x)=>`<div class="card kpi" tabindex="0" role="button" aria-expanded="false"><div class="l">${T(l)} <span class="qi">?</span></div><div class="row"><span class="v num" dir="ltr">${esc(v)}</span><span class="u">${T(u||'')}</span></div><div class="d">${d}</div><div class="spark">${sp}</div>${x?`<div class="kx"><p>${T(x[0].replace(/([0-9A-Za-z%])\.$/,'$1'))}</p><p><b>טווח:</b> ${T(x[1].replace(/([0-9A-Za-z%])\.$/,'$1'))}</p></div>`:''}</div>`;
  const ch=(txt,cls)=>`<span class="chip ${cls||''}"><bdi dir="ltr">${esc(txt)}</bdi></span>`;
- const r42=D42.map(d=>d.ctl).filter(v=>v!=null),hb=t.bm!=null&&t.bs?[r1(t.bm-.5*t.bs),r1(t.bm+.5*t.bs)]:null;const wk8=[0,7,14,21,28,35,42,49].map(k2=>win(addS(e,-k2)).H);
+ const hb=hrvBand(t)&&hrvBand(t).map(r1);
+  const wk8=[0,7,14,21,28,35,42,49].map(k2=>win(addS(e,-k2)).H);
   const kd=dayKcal,eK=e===ymd(today)?addS(e,-1):e,avg7=x=>Math.round(sum([0,1,2,3,4,5,6].map(i=>kd(addS(x,-i))))/7),cur7=avg7(eK),prv7=avg7(addS(eK,-7)),tr=Math.round(sum(A.filter(a=>a.date>addS(eK,-7)&&a.date<=eK).map(a=>a.kcal||0))/7);
  const td=ymd(today),D21=DAYS.slice(-21),gd=d=>G[d]||{},gt=gd(td),gy=gd(addS(td,-1));
- const gAvg=(k2,n,end)=>{const v=[...Array(n)].map((_,i)=>gd(addS(end||td,-i))[k2]).filter(v=>v!=null);return v.length?avg(v):null};
- const rs=readyNow(td),rsP=readyScore(addS(td,-1));
+ const rs=readyNow(td);
  const sleepH=gt.sleepH??(t&&t.sl),sl7=gAvg('sleepH',7)??(t&&t.s7),rem=gt.rem,deep=gt.deep,rem7=gAvg('rem',7),deep7=gAvg('deep',7);
  const hrvN=gt.hrv??(t&&t.hrv),hrv7=t&&t.h7;
  const stY=gy.stress,st7=gAvg('stress',7,addS(td,-1));
  const K1=[
-  k('מוכנות לאימון',rs?rs.score:'-',rs?'/100':'',rs?`${ch(rs.lbl,rs.score>=75?'up':rs.score<55?'dn':'wa')} <span>${T(rs.todo)}</span>`:`<span>${T('אין מדדי בוקר מהיום')}</span>`,spark([...Array(14)].map((_,i)=>{const r=readyScore(addS(td,i-13));return r?r.score:null}),'var(--m-ready)'),['HRV, דופק מנוחה, שינה, Body Battery ועומס. '+(rs&&rs.why.length?'היום: '+rs.why.join(', '):'היום הכל בטווח'),'75+ מוכן לאיכות. 55-74 מוכן לאימון רגיל. מתחת ל-55 לא מוכן לאימון קשה. HRV נמוך + דופק גבוה יומיים = מוכנות נמוכה']),
+  k('מוכנות לאימון',rs?rs.score:'-',rs?'/100':'',rs?`${ch(rs.lbl,rs.st)} <span>${T(rs.todo)}</span>${rs.why.length||(rs.ctx||[]).length?`<span class="rwhy">${T([...rs.why.slice(0,2),...(rs.ctx||[]).slice(0,PHONE()?1:2)].join(' · '))}</span>`:''}`:`<span>${T('אין מדדי בוקר מהיום')}</span>`,spark([...Array(14)].map((_,i)=>{const r=readyScore(addS(td,i-13));return r?r.score:null}),'var(--m-ready)'),['HRV, דופק מנוחה, שינה, Body Battery ועומס. '+(rs&&rs.why.length?'היום: '+rs.why.join(', '):'היום הכל בטווח'),'75+ מוכן לאיכות. 55-74 מוכן לאימון רגיל. מתחת ל-55 לא מוכן לאימון קשה. HRV נמוך + דופק גבוה יומיים = מוכנות נמוכה']),
   k('עומס וצורה (TSB)',r1(t.tsb),'',`${ch(t.tsb<-30?'עייף מדי':t.tsb<=-10?'בנייה':t.tsb<=5?'מאוזן':'רענן',t.tsb<-30?'dn':t.tsb<=-10?'up':'')} ${ramp!=null?ch('ramp '+sgn(ramp),ramp>8?'dn':ramp>=4?'up':''):''} ${t.acwr!=null?ch('ACWR '+t.acwr.toFixed(2),t.acwr>1.5?'dn':t.acwr>1.3?'wa':t.acwr>=.8?'up':''):''}`,spark(D42.map(d=>d.tsb),'var(--m-form)'),['צורה = כושר פחות עייפות. ramp = שינוי הכושר (CTL) ב-7 ימים. ACWR = עייפות חלקי כושר.','צורה: בנייה -10 עד -30, מרוץ +5 עד +15. ramp 4-8. ACWR עד 1.3']),
-  k('שינה הלילה',sleepH!=null?hm(sleepH):'','שעות',`${ch(sleepH>=7.5?'ביעד':sleepH<6?'קצרה':'מתחת ל-7:30',sleepH>=7.5?'up':sleepH<6?'dn':'wa')} <span>${T((rem!=null?'REM '+rem+"' · עמוקה "+deep+"'":'')+(sl7!=null?' · ממוצע 7: '+hm(sl7):''))}</span>`,spark([...Array(14)].map((_,i)=>gd(addS(td,i-13)).sleepH??(DM[addS(td,i-13)]||{}).sl),'var(--m-sleep)'),['השינה של הלילה האחרון מהשעון, עם שלבי השינה. REM חשוב ללמידה ולמערכת העצבים, שינה עמוקה להתאוששות השרירים.','יעד 7:30 שעות. REM טוב בערך 90-120 דקות ('+(rem7?'הממוצע שלך '+Math.round(rem7):'')+'), עמוקה 60-100 דקות ('+(deep7?'הממוצע שלך '+Math.round(deep7):'')+').']),
+  k('שינה הלילה',sleepH!=null?hm(sleepH):'','שעות',`${ch(sleepH>=7.5?'ביעד':sleepH<6?'קצרה':'מתחת ל-7:30',sleepH>=7.5?'up':sleepH<6?'dn':'wa')} <span>${T((rem!=null?'REM '+rem+"' · עמוקה "+deep+"'":'')+(sl7!=null?' · ממוצע 7: '+hm(sl7):'')+((G[addS(td,-1)]||{}).nap?' · שנ"צ אתמול '+hm(G[addS(td,-1)].nap/60):''))}</span>`,spark([...Array(14)].map((_,i)=>gd(addS(td,i-13)).sleepH??(DM[addS(td,i-13)]||{}).sl),'var(--m-sleep)'),['השינה של הלילה האחרון מהשעון, עם שלבי השינה. REM חשוב ללמידה ולמערכת העצבים, שינה עמוקה להתאוששות השרירים.','יעד 7:30 שעות. REM טוב בערך 90-120 דקות ('+(rem7?'הממוצע שלך '+Math.round(rem7):'')+'), עמוקה 60-100 דקות ('+(deep7?'הממוצע שלך '+Math.round(deep7):'')+').']),
   (()=>k('שריפה ממוצעת ליום',cur7.toLocaleString('en'),'kcal',`${ch(sgn(cur7-prv7),'')} <span>${T('מול 7 ימים קודם · אימונים '+tr+' ליום')}</span>`,spark(DAYS.slice(-22,-1).map(d=>kd(d.date)),'var(--m-burn)'),['כמה אתה שורף ביום בממוצע ב-7 הימים המלאים האחרונים. כשיש נתון מ-Garmin זה הסך היומי שלו (כולל אימונים). בלי Garmin: בסיס '+kcBase()+' ועוד האימונים, כוח '+kcStr()+'. זה בערך כמה לאכול כדי לשמור על משקל.','בבנייה לאכול בערך כמו השריפה. גירעון של 300-500 ביום רק בשבוע קל ולא בשבועות עומס.']))()];
  const K2=[
   k('HRV הלילה',hrvN??'','ms',`${(()=>{const lo=hb&&hb[0],h7=t.h7;const st=h7==null||lo==null?'':h7<lo?'מתחת לטווח':h7>hb[1]?'מעל הטווח':'בטווח';return ch(st,st==='מתחת לטווח'?'wa':'up')})()} <span>${T('ממוצע 7: '+r1(hrv7)+' · בסיס '+r1(t.bm))}</span>`,spark(D21.map(d=>d.hrv),'var(--m-hrv)'),['שונות הדופק בשינה בלילה האחרון, מול הממוצע השבועי והבסיס שלך. גבוה ביחס לעצמך = גוף רגוע ומוכן לעומס.',hb?'הטווח הרגיל שלך: '+hb[0]+' עד '+hb[1]+' ms. כמה לילות ברצף מתחת = מוכנות יורדת.':'']),
@@ -1008,12 +1043,11 @@ function home(){
   k('לחץ אתמול',stY??'','',`${ch(stY==null?'':stY<=25?'נמוך':stY<=40?'בינוני':'גבוה',stY!=null&&stY<=25?'up':stY>40?'dn':'wa')} <span>${T(st7!=null?'ממוצע 7: '+Math.round(st7):'')}</span>`,spark([...Array(14)].map((_,i)=>gd(addS(td,i-14)).stress),'var(--m-stress)'),['רמת הלחץ הממוצעת של Garmin אתמול (0-100), מחושבת מהדופק וה-HRV לאורך היום. כוללת גם לחץ מהלימודים והמילואים, לא רק מאימונים.','מתחת ל-25 נמוך, 26-50 בינוני. ימים ברצף מעל 40 מצטברים כמו עומס אימונים.'])];
  // phone: 4 key tiles (readiness, TSB, HRV, sleep) first, the rest behind the toggle
  if(PHONE()){$('#kpis').innerHTML=[K1[0],K1[1],K2[0],K1[2]].join('');$('#kpis2').innerHTML=[K1[3],K2[1],K2[2],K2[3]].join('')}else{$('#kpis').innerHTML=K1.join('');$('#kpis2').innerHTML=K2.join('')}
- if(rs){const sp=$('#h-ready span'),x=[rs.why.slice(0,3).join(' · ')||'הכל בטווח'];if(rs.miss.length)x.push('חסר: '+rs.miss.join(', '));if(rs.old)x.push('נתונים מ-'+fmtD(rs.old));if(sp)sp.innerHTML=`<b>${T(rs.todo)}</b> · `+T(x.join(' · ')).replace(/\(([^()]{1,40}ימים)\)/g,'<span style="white-space:nowrap">($1)</span>');$('#h-ready').style.setProperty('--c',rs.score>=75?'var(--ok)':rs.score>=55?'var(--warn)':'var(--red)');$('#h-ready').style.setProperty('--v',Math.round(rs.score));$('#h-ready').setAttribute('aria-label','מוכנות '+rs.score+' מתוך 100')}
- else{const L=lastDay(),age=days(pd(L),today),sp=$('#h-ready span');if(age>=2&&sp){$('#h-ready').style.setProperty('--c','var(--warn)');sp.innerHTML=T('אין מדדי התאוששות עדכניים · נתונים אחרונים מ-'+fmtD(L))}}
- {const Rw=d0=>A.filter(a=>a.sp==='R'&&(a.cat==='easy'||a.cat==='long')&&a.eff&&a.date>addS(d0,-28)&&a.date<=d0),Bw=d0=>A.filter(a=>a.sp==='B'&&['endur','long_ride'].includes(a.cat)&&a.eff&&a.date>addS(d0,-28)&&a.date<=d0);
+ if(rs){const sp=$('#h-ready span'),x=[rs.why.slice(0,3).join(' · ')||'הכל בטווח'];if(rs.ctx&&rs.ctx.length)x.push(...rs.ctx);if(rs.miss.length)x.push('חסר: '+rs.miss.join(', '));if(rs.old)x.push('נתונים מ-'+fmtD(rs.old));{const j=A.filter(a=>a.sp==='R'&&!a.imp&&a.date>=addS(td,-6)).map(a=>longJump(A,a)).filter(Boolean).pop();if(j)x.push('ריצה ארוכה +'+j.pct+'% מהארוכה ב-30 יום')}if(sp)sp.innerHTML=`<b>${T(rs.todo)}</b> · `+T(x.join(' · ')).replace(/\(([^()]{1,40}ימים)\)/g,'<span style="white-space:nowrap">($1)</span>');$('#h-ready').style.setProperty('--c',{up:'var(--ok)',wa:'var(--warn)',dn:'var(--red)'}[rs.st]);$('#h-ready').style.setProperty('--v',Math.round(rs.score));$('#h-ready').setAttribute('aria-label','מוכנות '+rs.score+' מתוך 100')}
+ else{const L=lastDay(),age=L?days(pd(L),today):99,sp=$('#h-ready span');$('#h-ready').style.setProperty('--c','var(--warn)');if(sp)sp.innerHTML=T(age>=2&&L?'אין מדדי התאוששות עדכניים · נתונים אחרונים מ-'+fmtD(L):'אין עדיין מדדי בוקר מהיום')}
+ {const Rw=d0=>A.filter(a=>a.sp==='R'&&EASY.R.includes(a.cat)&&a.eff&&a.date>addS(d0,-28)&&a.date<=d0),Bw=d0=>A.filter(a=>a.sp==='B'&&EASY.B.includes(a.cat)&&a.eff&&a.date>addS(d0,-28)&&a.date<=d0);
   const row=(n,now,a7,a28,dir,note)=>`<tr><td>${T(n)}</td><td class="num"><b>${now==null||now===''?'-':esc(String(now))}</b></td><td class="num">${a7==null||a7===''?'-':esc(String(a7))}</td><td class="num">${a28==null||a28===''?'-':esc(String(a28))}</td><td>${dir||''}</td><td class="small">${T(note||'')}</td></tr>`;
   const arr=(a,b,good)=>a==null||b==null||Math.abs(a-b)<1e-9?'':`<span style="color:${(a>b)===good?'var(--ok)':'var(--red)'}">${a>b?'▲':'▼'}</span>`;
-  const DD=n=>DAYS.slice(-n),av=(arr2,k2)=>{const v=arr2.map(d=>d[k2]).filter(v=>v!=null);return v.length?avg(v):null};
   const ef4=avg(Rw(e).map(a=>a.eff)),efP4=avg(Rw(addS(e,-28)).map(a=>a.eff)),bf4=avg(Bw(e).map(a=>a.eff)),bfP4=avg(Bw(addS(e,-28)).map(a=>a.eff));
   $('#more-tab').innerHTML=`<thead><tr><th>מדד</th><th>עכשיו</th><th>ממוצע 7</th><th>ממוצע 28</th><th></th><th>הערה</th></tr></thead><tbody>`+[
    row('כושר (CTL)',r1(t.ctl),'',r1((DM[addS(e,-28)]||{}).ctl),arr(t.ctl,(DM[addS(e,-28)]||{}).ctl,true),'מול לפני 28 יום'),
@@ -1033,6 +1067,7 @@ function home(){
 
  roll();cal();
 }
+/* home: cumulative hours of the last 7 days against the same 7 days 1, 4 and 8 weeks before */
 function roll(){
  const e=lastDay();const W3=[win(e),win(addS(e,-7)),win(addS(e,-28)),win(addS(e,-56))];
  const cum=w=>{let c=0;return[0,1,2,3,4,5,6].map(i=>{const d=addS(w.s,i);c+=sum(w.as.filter(a=>a.date===d).map(a=>a.L));return d<=e?c:null})};
@@ -1045,6 +1080,7 @@ function roll(){
  $('#roll-cmp').innerHTML=`<div class="h"></div><div class="h">עכשיו</div><div class="h">שבוע לפני</div><div class="h">4 שבועות</div><div class="h">8 שבועות</div>`+
   SPS.map(sp=>row(SP[sp],SPC[sp],w=>`<bdi dir="ltr">${hm(w[sp])}</bdi>`)).join('')+row('אימוני איכות','',w=>w.key)+row('זמן קל','',w=>w.z12!=null?Math.round(w.z12)+'%':'');
 }
+/* home: yearly consistency board (trained, rest, chosen miss) and the current streak */
 function cal(){
  // phone: only the last 3 months (this month and the 2 before); desktop: the whole year
  const e=lastDay(),ph=PHONE(),ed=pd(e),y0=ph?ymd(new Date(ed.getFullYear(),ed.getMonth()-2,1)):'2026-01-01',y1=ph?ymd(new Date(ed.getFullYear(),ed.getMonth()+1,0)):'2026-12-31';const tr=new Set(A.map(a=>a.date));const start=pd(y0);const lead=start.getDay();
@@ -1062,12 +1098,11 @@ function cal(){
 
 /* ---------- analysis ---------- */
 const P=a=>a.filter(Boolean).map(p=>`<span style="unicode-bidi:isolate">${T(p)}</span>`).join(' · ');
-function ss(a){const m=a.sp==='R'&&a.pace?pace(a.pace)+' לק"מ':a.sp==='S'&&a.pace?pace(a.pace)+' ל-100':a.np?a.np+'W':'';return`<div class="ss"><div class="a"><i style="background:${SPC[a.sp]}"></i><span>${T(CAT[a.cat]||a.name)}</span></div><div class="b">${P([a.min+"'",a.km?a.km+' ק"מ':'',m,a.hr?'♥'+a.hr:''])}${a.imp?' <span class="rest">· משוער</span>':''}</div></div>`}
-const ma=(v,n)=>v.map((x,i)=>{const s=v.slice(Math.max(0,i-n+1),i+1).filter(y=>y!=null);return i<n-1||s.length<n/2?null:s.reduce((a,b)=>a+b,0)/s.length});
 const seg14=(v,f,c)=>{const n=v.length,s=v.slice(-14).filter(x=>x!=null);if(!s.length)return null;const m=s.reduce((a,b)=>a+b,0)/s.length;return{type:'line',c:c||'#fff',w:2.4,dash:'6 4',name:'ממוצע 14 יום',v:v.map((x,i)=>i>=n-14?m:null),label:''+(f?f(m):r1(m)),tf:f}};
 let INS={};
+/* analysis: "what the trends say" list, worst first, each with its evidence row */
 function insights(RE){const el=$('#a-list');if(!el)return;const e=lastDay(),L=[];const t=DM[e]||DAYS[DAYS.length-1],t28=DM[addS(e,-28)];
- const pct=(a,b)=>a!=null&&b?Math.round((a/b-1)*100):null,sg=v=>(v>0?'+':v<0?'-':'')+Math.abs(v),ar=v=>v>0?'▲':v<0?'▼':'=';
+ const pct=(a,b)=>a!=null&&b?Math.round((a/b-1)*100):null,sg=v=>(v>0?'+':v<0?'-':'')+Math.abs(v);
  const s28=n0=>addS(e,-28*(n0+1)+1),e28=n0=>addS(e,-28*n0),rng=n0=>fmtD(s28(n0))+'-'+fmtD(e28(n0)),inW=(a,n0)=>a.date>addS(e,-28*(n0+1))&&a.date<=e28(n0);
  // item: k label, st status (up ok / wa warn / dn red / '' neutral), a arrow, s short sentence, w "based on what", b bottom-line phrase, act advice, imp weight
  if(t&&t28&&t.ctl!=null&&t28.ctl!=null){const d=r1(t.ctl-t28.ctl),w=(t.ctl-t28.ctl)/4,vb=d>0?'עלה':d<0?'ירד':'יציב';
@@ -1088,8 +1123,8 @@ function insights(RE){const el=$('#a-list');if(!el)return;const e=lastDay(),L=[]
   L.push({id,imp:2,k,st:p>=2?'up':p<=-2?'wa':'',a:ar(p),s:(p>=2?'משתפרת':p<=-2?'יורדת':'יציבה')+` ב-4 השבועות האחרונים: ${v0.toFixed(2)} מול ${v1.toFixed(2)} ב-4 שלפניהם (${sg(p)}%). מגמה = שינוי של 2% ומעלה`+(p<=-2?'. '+dnTxt:''),
    b:p>=2?`${k} משתפרת`:p<=-2?`${k} יורדת`:'',act:'',
    w:`EF ממוצע ב-${EFs(sp,cats,0).length} ${what} ב-${rng(0)}, מול ${EFs(sp,cats,1).length} ב-${rng(1)}. כלל: שינוי של 2% ומעלה = מגמה`})};
- efItem('efR','יעילות ריצה','R',['easy','long'],'ריצות קלות וארוכות','בדרך כלל חום, עייפות או שינה');
- efItem('efB','יעילות רכיבה','B',['endur','long_ride'],'רכיבות סיבולת','בבית בדרך כלל חום או מאוורר');
+ efItem('efR','יעילות ריצה','R',EASY.R,'ריצות קלות וארוכות','בדרך כלל חום, עייפות או שינה');
+ efItem('efB','יעילות רכיבה','B',EASY.B,'רכיבות סיבולת','בבית בדרך כלל חום או מאוורר');
  if(t&&t.h7!=null&&t.bm!=null){const lo=t.bm-.5*(t.bs||0),hOk=t.h7>=lo,rOk=t.r7==null||t.rb==null||t.r7<=t.rb+3,ok=hOk&&rOk;
   L.push({id:'rec',imp:5,k:'התאוששות',st:ok?'up':!hOk&&!rOk?'dn':'wa',a:ar(r1(t.h7-t.bm)),s:(ok?'תקינה':!hOk&&!rOk?'שני סימני עייפות':'סימן עייפות אחד')+`: HRV ממוצע 7 ימים ${r1(t.h7)} (רגיל ${r1(lo)} עד ${r1(t.bm+.5*(t.bs||0))}), דופק מנוחה ${r1(t.r7)} (בסיס ${r1(t.rb)})`,
    b:ok?'הגוף סופג טוב':'יש סימני עייפות',act:'',
@@ -1116,6 +1151,7 @@ function renderIns(L,list,blEl,pre){
  const ord=[...L].sort((a,b)=>(sev[b.st]+b.imp)-(sev[a.st]+a.imp)),TOP=3,row=(x,i)=>`<li class="ir"><button type="button" class="irb" aria-expanded="false" aria-controls="irw${pre}${i}" aria-label="${esc(x.k+': '+String(x.s).replace(/<[^>]*>/g,''))}"><span class="irk">${T(x.k)}</span><span class="ira" aria-hidden="true">${x.a}</span><span class="irt ${x.st}">${{up:'טוב',wa:'לשים לב',dn:'בעיה','':'מידע'}[x.st]}</span><span class="irs">${T(x.s)}</span><span class="irc" aria-hidden="true"></span></button><div class="irw" id="irw${pre}${i}" hidden><b>על סמך מה:</b> ${T(x.w)}</div></li>`;
  list.innerHTML=ord.slice(0,TOP).map(row).join('')+(ord.length>TOP?`<li class="irmore"><details><summary>${T('עוד '+(ord.length-TOP)+' מדדים')}</summary><ul class="irl">${ord.slice(TOP).map((x,i)=>row(x,i+TOP)).join('')}</ul></details></li>`:'')+`<li class="irg">${T('מילון: CTL = כושר, עומס ממוצע של 42 יום · EF = יעילות, מהירות או וואטים לכל פעימת לב · TSB = צורה, כושר פחות עייפות')}</li>`;
  list.onclick=ev=>{const b=ev.target.closest('.irb');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o};}
+/* analysis tab: 7 days vs 1/4/8 weeks table, hours by sport, fitness/fatigue/form, daily load, HRV, volume and intensity, efficiency */
 function analysis(){
  const e=wEnd>lastDay()?lastDay():wEnd;$('#w-end').value=e;const W3=[win(e),win(addS(e,-7)),win(addS(e,-28)),win(addS(e,-56))];
  $('#w-title').innerHTML=T(`${WD[wd(W3[0].s)]} ${fmtD(W3[0].s)} עד ${WD[wd(e)]} ${fmtD(e)}`);
@@ -1129,21 +1165,21 @@ function analysis(){
  const D=DAYS.filter(d=>inBlk(d.date));const x=D.map(d=>d.date);const ft=d=>WD[wd(d)]+' '+fmtD(d);const fx=d=>fmtD(d);
  chart($('#c-pmc'),{x,fx,ft,sync:'day',bands:[{from:-30,to:-10,c:'var(--ok)',o:.06}],series:[{type:'area',v:D.map(d=>d.tsb),c:'var(--ink-3)',o:.16},{type:'line',v:D.map(d=>d.tsb),c:'var(--ink-3)',w:1.2,name:'צורה - Form'},{type:'line',v:D.map(d=>d.atl),c:'var(--atl)',w:1.4,o:.8,name:'עייפות (ATL)'},{type:'line',v:D.map(d=>d.ctl),c:'var(--ctl)',w:2.6,glow:true,name:'כושר (CTL)'}]});
  chart($('#c-load'),{x,fx,ft,sync:'day',zero:true,series:SPS.map(sp=>({type:'bar',stack:true,v:D.map(d=>d.L[sp]),c:SPC[sp],name:SP[sp],tf:v=>Math.round(v)})).concat([seg14(D.map(d=>sum(SPS.map(s=>d.L[s]))),v=>Math.round(v))].filter(Boolean))});
- chart($('#c-hrv7'),{x,fx,ft,sync:'day',series:[{type:'band',v:D.map(d=>d.bm!=null&&d.bs?d.bm+.5*d.bs:null),lo:D.map(d=>d.bm!=null&&d.bs?d.bm-.5*d.bs:null),c:'var(--ink)',o:.09},{type:'dot',v:D.map(d=>d.hrv),c:'var(--ink-3)',r:2,o:.6,name:'HRV יומי'},{type:'line',v:D.map(d=>d.h7),c:'var(--m-hrv)',w:2.2,name:'ממוצע 7'},seg14(D.map(d=>d.hrv))].filter(Boolean)});
+ chart($('#c-hrv7'),{x,fx,ft,sync:'day',series:[{type:'band',v:D.map(d=>(hrvBand(d)||[])[1]??null),lo:D.map(d=>(hrvBand(d)||[])[0]??null),c:'var(--ink)',o:.09},{type:'dot',v:D.map(d=>d.hrv),c:'var(--ink-3)',r:2,o:.6,name:'HRV יומי'},{type:'line',v:D.map(d=>d.h7),c:'var(--m-hrv)',w:2.2,name:'ממוצע 7'},seg14(D.map(d=>d.hrv))].filter(Boolean)});
  // windows back from the chosen end
  const[b0]=blkRange();const nW=Math.max(4,Math.min(26,Math.floor(days(pd(b0),pd(e))/7)+1));const WS_=[];for(let i=nW-1;i>=0;i--){const ee=addS(e,-7*i);if(ee>=addS(b0,6))WS_.push(win(ee))}
  const wx=WS_.map(w=>w.e),wft=k=>{const w=WS_.find(z=>z.e===k);return fmtD(w.s)+' - '+fmtD(w.e)};
  chart($('#c-vol'),{x:wx,fx:fmtD,ft:wft,sync:'win',zero:true,series:SPS.map(sp=>({type:'bar',stack:true,v:WS_.map(w=>w[sp]),c:SPC[sp],name:SP[sp],tf:hm}))});
  chart($('#c-zone'),{x:wx,fx:fmtD,ft:wft,sync:'win',min:0,max:100,fmt:v=>v+'%',hlines:[{v:80,c:'var(--ink-2)',t:'80%'}],series:[{type:'bar',stack:true,v:WS_.map(w=>w.z12),c:'var(--int-easy)',name:'קל',tf:v=>Math.round(v)+'%'},{type:'bar',stack:true,v:WS_.map(w=>w.z12!=null?100-w.z12:null),c:'var(--int-hard)',o:.85,name:'בינוני-קשה',tf:v=>Math.round(v)+'%'}]});
  // run pace vs HR
- const RE=A.filter(a=>a.sp==='R'&&(a.cat==='easy'||a.cat==='long')&&a.pace&&a.hr&&a.date>addS(ymd(today),-120));const n=RE.length;
+ const RE=A.filter(a=>a.sp==='R'&&EASY.R.includes(a.cat)&&a.pace&&a.hr&&a.date>addS(ymd(today),-120));const n=RE.length;
  {const mx=avg(RE.map(a=>a.hr)),my=avg(RE.map(a=>a.pace));const sxx=sum(RE.map(a=>(a.hr-mx)**2))||1;const bb=sum(RE.map(a=>(a.hr-mx)*(a.pace-my)))/sxx;RE.forEach(a=>{a.res=a.pace-(my+bb*(a.hr-mx));a.flag=null});
   [...RE].sort((x,y)=>x.res-y.res).slice(0,2).forEach(a=>{if(a.res<0)a.flag='g'});[...RE].sort((x,y)=>y.res-x.res).slice(0,2).forEach(a=>{if(a.res>0)a.flag='r'})}
  insights(RE);
  scatter($('#c-pace'),{pts:RE.map((a,i)=>({x:a.hr,y:a.pace,c:a.flag==='g'?'var(--ok)':a.flag==='r'?'var(--red)':'var(--run)',o:a.flag?1:.4+.55*(i/Math.max(1,n-1)),r:a.flag?7:4.5,t:`<div class="t">${T(fmtD(a.date)+' · '+CAT[a.cat])}</div>${a.flag?`<div class="r"><span>${a.flag==='g'?'חריג לטובה':'חריג לרעה'}</span><b>${a.res<0?'−':'+'}${Math.round(Math.abs(a.res))}"</b></div>`:''}<div class="r"><span>קצב</span><b>${pace(a.pace)}</b></div><div class="r"><span>דופק</span><b>${a.hr}</b></div>${a.tp!=null?`<div class="r"><span>טמפ' מורגשת</span><b>${a.tp}°</b></div>`:''}`})),xinv:true,fx:v=>Math.round(v),yinv:true,fy:pace,xl:'דופק ממוצע'});
  efChart();
 }
-function efChart(){const set=efSp==='R'?['easy','long']:['endur','long_ride','ss','long_int'];const L=A.filter(a=>a.sp===efSp&&set.includes(a.cat)&&a.eff&&inBlk(a.date)&&(efSp==='R'||(a.hr>100&&a.ef<1.9)));
+function efChart(){const set=efSp==='R'?EASY.R:[...EASY.B,'ss','long_int'];const L=A.filter(a=>a.sp===efSp&&set.includes(a.cat)&&a.eff&&inBlk(a.date)&&(efSp==='R'||(a.hr>100&&a.ef<1.9)));
  const v=L.map(a=>a.eff);chart($('#c-ef'),{x:L.map(a=>a.id),fx:k=>fmtD(k.slice(0,10)),ft:(k,i)=>fmtD(L[i].date)+' · '+(CAT[L[i].cat]||'')+(L[i].tp!=null?' · '+L[i].tp+'°':''),
   series:[{type:'dot',v,c:SPC[efSp],o:.7,r:3,name:'אימון',tf:v=>v.toFixed(2)},{type:'line',v:v.map((x,i)=>avg(v.slice(Math.max(0,i-5),i+1))),c:SPC[efSp],w:2.6,name:'ממוצע 6',tf:v=>v.toFixed(2)}]})}
 
@@ -1160,6 +1196,7 @@ const GL={easy:[[100,.35]],recovery:[[100,.22]],endur:[[100,.45]],swim_easy:[[10
 function glyph(a){let p=GL[a.cat];if(!p&&['intervals','vo2','thr','swim_int','long_int'].includes(a.cat)){const hi=a.cat==='long_int'?.7:a.cat==='thr'?.8:.95,n=a.cat==='long_int'?3:6,w=a.cat==='long_int'?18:8,g=a.cat==='long_int'?6:3;p=[[14,.3]];for(let k=0;k<n;k++)p.push([w,hi],[g,.28]);p.push([100-14-n*(w+g),.3])}
  if(a.cat==='brick')p=[[64,.55,'B'],[36,.6,'R']];p=p||[[100,.4]];let x=0,s='';p.forEach(q=>{const h=Math.max(2,q[1]*16);s+=`<rect x="${x}" y="${16-h}" width="${Math.max(.5,q[0]-.8)}" height="${h}" rx="1" fill="${SPC[q[2]||a.sp]}" opacity="${.45+q[1]*.5}"/>`;x+=q[0]});return`<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`}
 let sMode='cal',wLim=8;
+/* sessions: Intervals-style week rows Sunday to Saturday, one card per session, week summary card */
 function calView(){const[b0,e]=blkRange();const sun=d=>addS(d,-wd(d));let w=sun(lastDay());const first=sun(b0);const W=[];while(w>=first&&W.length<wLim){W.push(w);w=addS(w,-7)}
  const sel=a=>(!F.sp.size||F.sp.has(a.sp)||a.sp==='W')&&(!F.cat.size||F.cat.has(a.cat)||a.sp==='W')&&(!F.key||KEY.has(a.cat))&&(!F.q||(a.name||'').toLowerCase().includes(F.q.trim().toLowerCase()));
  let html=`<div class="cvh">${WD.map(d=>`<div>${d}</div>`).join('')}<div>סיכום שבוע</div></div>`;
@@ -1170,6 +1207,7 @@ function calView(){const[b0,e]=blkRange();const sun=d=>addS(d,-wd(d));let w=sun(
    `<div class="wsum"><span class="tt">סיכום שבוע</span><span>${T(fmtD(ws)+' - '+fmtD(addS(ws,6)))}</span><b class="num">${hm(h)}</b><div class="sb">${SPS.map(sp=>{const x=sum(as.filter(a=>a.sp===sp).map(a=>a.min));return x?`<s style="flex:${x};background:${SPC[sp]}"></s>`:''}).join('')}</div><div class="r"><span>עומס</span><b class="num" style="font-size:13px">${Math.round(L)}</b></div><div class="r" title="${esc('בסיס '+kcBase()+' ליום + אימונים')}"><span>קלוריות ליום</span><b class="num" style="font-size:13px">${(()=>{const n=Math.max(1,Math.min(7,days(pd(ws),pd(lastDay()))+1));return Math.round(sum([...Array(n)].map((_,i)=>dayKcal(addS(ws,i))))/n).toLocaleString('en')})()}</b></div>${ed&&ed.ctl!=null?`<div class="r"><span>CTL</span><b class="num" style="font-size:13px">${r1(ed.ctl)}</b></div>`:''}${SPS.filter(sp=>sp!=='W').map(sp=>{const x=as.filter(a=>a.sp===sp);return x.length?`<div class="r"><span>${SP[sp]}</span><span class="num">${P([hm(sum(x.map(a=>a.min))/60),sp!=='S'?Math.round(sum(x.map(a=>a.km)))+' ק"מ':r1(sum(x.map(a=>a.km)))+' ק"מ'])}</span></div>`:''}).join('')}</div></div>`});
  $('#s-cal').innerHTML=html;const more=w>=first;$('#s-more').style.display=more?'':'none';$('#s-more').textContent='עוד שבועות';
  $('#s-count').innerHTML=T(`${W.length} שבועות אחרונים בתקופה`)}
+/* sessions: calendar or sortable list mode with the side filters */
 function sessions(){
  if(sMode==="cal"){$("#s-cal").hidden=false;$("#s-list").hidden=true;calView();return}$("#s-cal").hidden=true;$("#s-list").hidden=false;$("#s-more").textContent="עוד אימונים";
  const q=F.q.trim().toLowerCase();FILT=A.filter(a=>inBlk(a.date)&&a.sp!=='W'&&(!F.sp.size||F.sp.has(a.sp))&&(!F.cat.size||F.cat.has(a.cat))&&(F.env==='all'||(F.env==='in')===!!(a.v||a.sp==='S'||a.sp==='W'))&&(!F.key||KEY.has(a.cat))&&(!q||(a.name||'').toLowerCase().includes(q)||(CAT[a.cat]||'').includes(q)));
@@ -1205,6 +1243,7 @@ function wCond(a){const r=DM[a.date]||{},g=G[a.date]||{},rs=readyScore(a.date),i
  if(r.sl!=null)it.push(['שינה',hm(r.sl),'',r.sl>=7?'ok':r.sl>=6?'wa':'bad']);if(r.tsb!=null)it.push(['צורה (TSB)',(r.tsb>0?'+':'')+r1(r.tsb)]);
  if(a.v)it.push(['איפה','בבית']);else if(a.tp!=null)it.push(['טמפ\' מורגשת',a.tp+'°']);
  return`<div class="wcx" aria-label="תנאים ביום האימון">${it.map(x=>`<span><small>${T(x[0])}</small><b class="${x[3]||''}">${T(x[1])}</b>${x[2]?`<i>${T(x[2])}</i>`:''}</span>`).join('')}${rs?'':`<span class="wcm">${T('אין מדדי בוקר מהיום הזה')}</span>`}</div>`}
+/* session drawer: verdict vs the last 8 of the same kind, conditions, structure, laps, comparison, notes */
 function openS(id){const a=A.find(x=>x.id===id);if(!a)return;{const dr=document.querySelector('.drawer');if(dr)dr.style.setProperty('--dc',SPC[a.sp]||'var(--red)')}const same=A.filter(x=>x.cat===a.cat&&x.sp===a.sp&&!x.imp);const prev=same.filter(x=>x.date<a.date).slice(-8);
  const cm=k=>avg(prev.map(x=>x[k]));const dlt=(v,m,f,inv,neu)=>{if(v==null||m==null)return'';const d=v-m,same=Math.abs(d)<Math.abs(m)*.01;if(same)return`<em class="eq">כמו הממוצע</em>`;const good=(d>0)!==!!inv;return`<em class="${neu?'nu':good?'up':'dn'}"><bdi dir="ltr">${sgn(d,f)}</bdi> מהממוצע</em>`};
  const mi=a.sp==='B'?['NP',a.np?a.np+'W':'',dlt(a.np,cm('np'),v=>Math.round(v)+'W',0,!(a.hr&&cm('hr')&&Math.abs(a.hr-cm('hr'))<=2)),'הספק מנורמל: ממוצע שמתחשב בשינויים, מה שהשרירים הרגישו']:a.pace?['קצב',pace(a.pace)+(a.sp==='S'?' ל-100':' לק"מ'),dlt(a.pace,cm('pace'),pace,1,!(a.hr&&cm('hr')&&Math.abs(a.hr-cm('hr'))<=2))]:['',''];
@@ -1226,9 +1265,14 @@ function openS(id){const a=A.find(x=>x.id===id);if(!a)return;{const dr=document.
  <div class="sect"><h3>הערות לאימון</h3><textarea id="d-note" placeholder="איך הרגיש, כאב בצד, אכילס, תזונה…" aria-label="הערה לאימון"></textarea><button class="btn ghost" id="d-save" type="button" style="justify-self:start">שמירה</button></div>`;
  const nk=a.date+'_'+a.hour+'_'+a.sp;const nt=NOTES[nk];if(nt)$('#d-note').value=nt;
  $('#d-save').onclick=async()=>{const v=$('#d-note').value;if(!db){toast('השמירה לא זמינה בתצוגה הזאת');return}try{await db.collection('notes').doc(nk.replace(/[^\w-]/g,'_')).set({k:nk,t:v,ts:Date.now()});NOTES[nk]=v;toast('ההערה נשמרה')}catch(e){toast('השמירה נכשלה')}};
- $('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');{const w=$('#d-cmpw');if(a.sp==='W'||a.imp)w.hidden=true;w.ontoggle=()=>{if(w.open&&!w._r){w._r=1;try{renderCmp(a)}catch(e){console.error(e)}}}}setTimeout(()=>$('#d-x').focus(),50)}
-function closeS(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true')}
+ {const dr=$('#drawer');if(!dr.classList.contains('on'))dr._back=document.activeElement;dr.classList.add('on');dr.inert=false;dr.setAttribute('aria-hidden','false')}$('#scrim').classList.add('on');{const w=$('#d-cmpw');if(a.sp==='W'||a.imp)w.hidden=true;w.ontoggle=()=>{if(w.open&&!w._r){w._r=1;try{renderCmp(a)}catch(e){console.error(e)}}}}setTimeout(()=>$('#d-x').focus(),50)}
+/* close the session drawer; inert keeps its buttons out of the Tab order, focus goes back to the row that opened it */
+function closeS(){const dr=$('#drawer');dr.classList.remove('on');$('#scrim').classList.remove('on');dr.setAttribute('aria-hidden','true');dr.inert=true;const b=dr._back;dr._back=null;if(b&&b.isConnected&&b.focus)b.focus({preventScroll:true})}
 let PUSH={},NOTES={},RAWW=[],DESK=null,LAPS={},KC={},G={},FIX={},FIXP={};
+/* mean of a Garmin day field over the n days ending at end (default today); null when none (home and recovery) */
+const gAvg=(k2,n,end)=>{const e=end||ymd(today);const v=[...Array(n)].map((_,i)=>(G[addS(e,-i)]||{})[k2]).filter(v=>v!=null);return v.length?avg(v):null};
+/* the Mac app bridge (fs, childProcess, permissions); null in the browser and on the iPhone */
+const getDesk=async()=>{try{DESK=DESK||await claude.use('desktop')}catch(e){}return DESK};
 /* sources: sync/SOURCES.md. Sessions, laps, streams, load = Intervals. Day calories, sleep, HRV, RHR, steps, stress, Body Battery = Garmin when present, else Intervals/estimate. Never sum the two. */
 const kcBase=()=>C.baseKcal||2250,kcStr=()=>C.strKcal||350;
 /* Garmin total already includes recorded workouts; strength that is only imputed (not on the watch) is added on top */
@@ -1247,6 +1291,7 @@ function split2(vals,w){const v=vals.map((x,i)=>[x,w[i]]).filter(p=>p[0]>0&&p[1]
  for(let i=1;i<v.length;i++){const lo=v.slice(0,i),hi=v.slice(i),sc=ss(lo)+ss(hi);if(!b||sc<b.sc)b={sc,thr:(v[i-1][0]+v[i][0])/2,ml:mu(lo),mh:mu(hi),wh:sum(hi.map(p=>p[1])),wl:sum(lo.map(p=>p[1]))}}return b}
 function segs(L,isF){const S=[];L.forEach(l=>{const f=isF(l),g=S[S.length-1];if(g&&g.f===f){g.L.push(l);g.sec+=l.sec;g.m+=l.m;g.hs+=(l.hr||0)*l.sec;g.hw+=l.hr?l.sec:0;g.ws+=(l.W||0)*l.sec;g.ww+=l.W?l.sec:0;g.mx=Math.max(g.mx,l.mx||0);g.k++}else S.push({f,L:[l],sec:l.sec,m:l.m,hs:(l.hr||0)*l.sec,hw:l.hr?l.sec:0,ws:(l.W||0)*l.sec,ww:l.W?l.sec:0,mx:l.mx||0,k:1})});
  S.forEach(s=>{s.hr=s.hw?s.hs/s.hw:null;s.W=s.ww?s.ws/s.ww:null;s.spd=s.sec?s.m/s.sec:0});return S}
+/* what actually happened in a session, from its laps: reps, rests, family (vo2, tempo, steady...) and a short label */
 function structOf(a){if(a.imp||a.sp==='W')return null;const L0=lapsOf(a).filter(l=>l.sec>=5);if(!L0.length)return null;
  const totM=sum(L0.map(l=>l.m)),totS=sum(L0.map(l=>l.sec));const base={tot:totM,dur:totS,reps:[],n:0};
  if(a.sp==='R'){const L=L0.filter(l=>l.sec>=8&&l.m>=20);const steady=()=>{const sp=totM/totS;const lng=totM>=15000||totS>=4800;
@@ -1288,9 +1333,10 @@ const elk=a=>a.el!=null&&a.km?a.el/a.km:null,owx=a=>/open|ים|sea|lake/i.test(a
 const kindR=st=>st.fam==='intervals'?(st.repM<700?'int_s':st.repM<1300?'int_m':'int_l'):st.fam;
 const FN={int_s:'אינטרוולים קצרים',int_m:'אינטרוולים בינוניים',int_l:'אינטרוולים ארוכים',tempo:'טמפו/רציף מהיר',longfast:'קל + מהיר',steady:'רציף',race:'תחרות',vo2:'VO2max',thr:'סף',ss:'Sweet spot',tempo_b:'טמפו',swim_sets:'סטים',swim_cont:'רציף'};
 const kindOf=a=>a.sp==='R'?kindR(a.st):a.st.fam;
+/* how alike two sessions are (same sport, family, length); null when they should not be compared */
 function matchScore(a,b){const s=a.st,t=b.st;if(!s||!t||a===b||a.sp!==b.sp||b.imp||a.date===b.date)return null;
- const G={R:{'tempo|longfast':.75,'int_l|tempo':.45,'steady|longfast':.45,'steady|tempo':.35},B:{'vo2|thr':.55,'thr|ss':.75,'ss|tempo_b':.75,'tempo_b|steady':.55},S:{'swim_sets|swim_cont':.5}}[a.sp]||{};
- const ka=kindOf(a),kb=kindOf(b);let gate=ka===kb||(s.fam==='intervals'&&t.fam==='intervals')?1:(G[ka+'|'+kb]||G[kb+'|'+ka]||0);if(!gate)return null;
+ const ADJ={R:{'tempo|longfast':.75,'int_l|tempo':.45,'steady|longfast':.45,'steady|tempo':.35},B:{'vo2|thr':.55,'thr|ss':.75,'ss|tempo_b':.75,'tempo_b|steady':.55},S:{'swim_sets|swim_cont':.5}}[a.sp]||{};
+ const ka=kindOf(a),kb=kindOf(b);let gate=ka===kb||(s.fam==='intervals'&&t.fam==='intervals')?1:(ADJ[ka+'|'+kb]||ADJ[kb+'|'+ka]||0);if(!gate)return null;
  const P=[],add=(n,v,w)=>P.push([n,v,w]);
  const cond=w=>{add('פנים/חוץ',(!!a.v)===(!!b.v)?1:0.3,w);if(a.tp!=null&&b.tp!=null&&!a.v&&!b.v)add('טמפרטורה',sD(a.tp,b.tp,8),.6)};
  if(a.sp==='R'){
@@ -1310,6 +1356,7 @@ function matchScore(a,b){const s=a.st,t=b.st;if(!s||!t||a===b||a.sp!==b.sp||b.im
  const W=sum(P.map(p=>p[2])),raw=sum(P.map(p=>p[1]*p[2]))/W;return{sc:Math.round(100*gate*raw),parts:P.map(p=>[p[0],p[1]]),ka,kb}}
 function similar(a,k){if(!a.st)return[];const r=[];A.forEach(b=>{const m=matchScore(a,b);if(m&&m.sc>=40)r.push({b,...m})});
  const key=x=>x.sc-(x.b.date>a.date?4:0)-Math.abs(days(pd(a.date),pd(x.b.date)))*0.02;return r.sort((x,y)=>key(y)-key(x)).slice(0,k||5)}
+/* one sentence comparing a session with a similar earlier one (pace or power per heart rate, heat) */
 function story(a,b){const s=a.st,t=b.st,bike=a.sp==='B',swim=a.sp==='S',lowB=!bike,stdy=s.fam==='steady'||s.fam==='swim_cont';
  const pv=s.int&&t.int?(lowB?(t.int-s.int)/t.int:(s.int-t.int)/t.int)*100:0;const dd=Math.round(Math.abs(days(pd(a.date),pd(b.date))));
  const when=(b.date<a.date?'לפני ':'אחרי ')+(dd>=14?Math.round(dd/7)+' שבועות':dd+' ימים');const f=v=>v==null?'-':bike?Math.round(v)+'W':pace(v)+(swim?'/100':'');
@@ -1327,6 +1374,7 @@ function simpleSimilar(a,k){const r=[];A.forEach(b=>{if(b===a||b.imp||b.sp!==a.s
   add('פנים/חוץ',(!!a.v)===(!!b.v)?1:0.3,1.5);if(a.tp!=null&&b.tp!=null&&!a.v&&!b.v)add('טמפרטורה',sD(a.tp,b.tp,8),.6);
   const sc=Math.round(100*sum(P.map(p=>p[1]*p[2]))/sum(P.map(p=>p[2])));if(sc>=55)r.push({b,sc,parts:P.map(p=>[p[0],p[1]]),sum:1})});
  const key=x=>x.sc-(x.b.date>a.date?4:0)-Math.abs(days(pd(a.date),pd(x.b.date)))*0.02;return r.sort((x,y)=>key(y)-key(x)).slice(0,k||5)}
+/* drawer: the list of similar earlier sessions and the chosen comparison */
 function renderCmp(a,pick){const el=$('#d-cmp');if(!el)return;if(a.sp==='W'||a.imp){el.innerHTML='';return}const full=a.st?similar(a,5):[];const S=full.length?full:simpleSimilar(a,5);$('#drawer').classList.toggle('wide',!!S.length);
  if(!S.length){el.innerHTML=`<div class="sect"><h3>השוואה</h3><p class="small">${T('עוד אין אימון דומה מספיק להשוואה'+(a.st?' ל: '+a.st.label:''))}</p></div>`;return}
  const m=S.find(x=>x.b.id===pick)||S[0],SUM=!!m.sum;if(SUM){a={...a,st:sumSt(a)};m.b={...m.b,st:sumSt(m.b)};m.ka=m.kb=null}const b=m.b,s=a.st,t=b.st,bike=a.sp==='B';
@@ -1346,6 +1394,7 @@ function renderCmp(a,pick){const el=$('#d-cmp');if(!el)return;if(a.sp==='W'||a.i
  const a0=A.find(x=>x.id===a.id)||a;$('#cmp-pick').onclick=e=>{const x=e.target.closest('[data-id]');if(x)renderCmp(a0,x.dataset.id)};
  if(!SUM)try{cmpCharts(a,b,ra,rb,km)}catch(e){console.error(e)}}
 let STR=null,STRP=null;const loadStr=()=>STRP||(STRP=(async()=>{let j={b:10,s:{}};try{j=await fetch('streams.json').then(r=>r.json())}catch(e){}try{if(db){const q=await db.collection('streams').get();(q.docs||[]).forEach(d=>{const o=d.data?d.data():d;if(o&&o.k)j.s[o.k]={h:o.h,v:o.v,w:o.w}})}}catch(e){}STR=j;return j})());
+/* drawer: pace or power and heart rate per rep, this session against the compared one */
 function cmpCharts(a,b,ra,rb,km){if(!STR){loadStr().then(()=>{if($('#c-cmpT'))cmpCharts(a,b,ra,rb,km)})}
  const bike=a.sp==='B',swim=a.sp==='S',NS='http://www.w3.org/2000/svg',PC=bike?'#a78bfa':'#34d399',HC='#f43f5e',GC='#9aa3b2';
  const iv=r=>bike?r.W:swim?(r.pace||r.sec/r.m*100):(r.pace||r.sec/r.m*1000),fv=v=>v==null?'':bike?Math.round(v)+'W':pace(v);
@@ -1399,6 +1448,8 @@ function cmpCharts(a,b,ra,rb,km){if(!STR){loadStr().then(()=>{if($('#c-cmpT'))cm
    if(A1&&B1){const d=bike?A1-B1:B1-A1,good=d>0,txt=bike?(d>0?'+':'−')+Math.abs(Math.round(d))+'W':(d>0?'−':'+')+Math.abs(Math.round(d))+'"';E(s,'text',{x:cx,y:Math.min(Y(A1),Y(B1))-8,'text-anchor':'middle','font-size':12,'font-weight':700,fill:Math.abs(d)<1?'var(--ink-3)':good?'var(--ok)':'#f87171'},txt)}
    const hit=E(s,'rect',{x:cx-gw/2,y:pt,width:gw,height:H-pt-pb,fill:'transparent'});hit.onmouseenter=()=>{tip.innerHTML=`<b>${T((km?'ק"מ ':'חזרה ')+(i+1))}</b><div><span style="color:${PC}">●</span> ${T(fmtD(a.date))} <b>${A1?esc(fv(A1)):'-'}</b>${ra[i]&&ra[i].hr?' · '+Math.round(ra[i].hr)+'♥':''}</div><div><span style="color:${GC}">●</span> ${T(fmtD(b.date))} <b>${B1?esc(fv(B1)):'-'}</b>${rb[i]&&rb[i].hr?' · '+Math.round(rb[i].hr)+'♥':''}</div>`;place(el3,tip,cx,W)};hit.onmouseleave=()=>tip.style.display='none'}}}
 
+/* drawer: side-by-side numbers of two sessions with % change */
+
 function cmpHTML(a,b){const s=a.st,t=b.st,run=a.sp==='R',bike=a.sp==='B',swim=a.sp==='S';const pct=(x,y,inv)=>{if(x==null||y==null||!y)return'';const v=(inv?(y-x)/y:(x-y)/y)*100;return`<span class="chip ${Math.abs(v)<1?'':v>0?'up':'dn'}"><bdi dir="ltr">${v>0?'+':v<0?'−':''}${Math.abs(v).toFixed(1)}%</bdi></span>`};
  const dHr=(x,y)=>x&&y?`<span class="chip ${Math.abs(x-y)<1.5?'':x<y?'up':'dn'}"><bdi dir="ltr">${x>y?'+':x<y?'−':''}${Math.abs(x-y).toFixed(0)}</bdi></span>`:'';
  const ef=(st,x)=>st.hr&&st.int?(run?60000/st.int/st.hr:bike?st.int/st.hr:6000/st.int/st.hr):null;const fmtI=v=>v==null?'':run||swim?pace(v):Math.round(v)+'W';
@@ -1414,6 +1465,7 @@ function cmpHTML(a,b){const s=a.st,t=b.st,run=a.sp==='R',bike=a.sp==='B',swim=a.
  else{v='בערך אותו דבר';vc=''}
  if(a.tp!=null&&b.tp!=null&&Math.abs(a.tp-b.tp)>=5)v+=' · הפרש של '+Math.abs(Math.round(a.tp-b.tp))+'° בטמפרטורה משפיע על הדופק';
  return`<table class="mtab cmpt"><thead><tr><th></th><th class="n">${T(fmtD(a.date))} (זה)</th><th class="n">${T(fmtD(b.date))}</th><th class="n">שינוי</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${T(r[0])}</td><td class="n cur"><bdi dir="ltr">${esc(r[1])}</bdi></td><td class="n"><bdi dir="ltr">${esc(r[2])}</bdi></td><td class="n">${r[3]}</td></tr>`).join('')}</tbody></table>`}
+/* drawer: table of the reps (time, distance, pace or power, heart rate) with the rest after each */
 function repTab(a,b,ra,rb){const n=Math.max(ra.length,rb.length);if(n<2)return'';const run=a.sp==='R',bike=a.sp==='B',swim=a.sp==='S';
  const dist=m=>m==null?'':m<1000?Math.round(m)+' מ\'':(m/1000).toFixed(2)+' ק"מ';const iv=r=>bike?r.W:swim?(r.pace||r.sec/r.m*100):(r.pace||r.sec/r.m*1000);const fi=v=>v==null?'':bike?Math.round(v)+'W':pace(v);
  const hasR=ra.some(r=>r.rest)||rb.some(r=>r.rest);const rs=r=>r&&r.rest?N(mmss(r.rest.sec))+(r.rest.hr?' <span class="mut">'+N(Math.round(r.rest.hr))+'♥</span>':''):'<span class="mut">-</span>';
@@ -1423,29 +1475,29 @@ function repTab(a,b,ra,rb){const n=Math.max(ra.length,rb.length);if(n<2)return''
  return`<h3 style="margin-top:10px">${T(km?'השוואה ק"מ מול ק"מ':'השוואה חזרה מול חזרה')}</h3><div class="rtw"><table class="cmpt rept"><thead><tr><th rowspan="2">#</th><th colspan="${hasR?5:4}" class="ga">${T(fmtD(a.date)+' (זה)')}</th><th colspan="${hasR?5:4}" class="gb">${T(fmtD(b.date))}</th><th rowspan="2">${bike?'שינוי הספק':'שינוי קצב'}</th></tr><tr>${hd}${hd}</tr></thead><tbody>${[...Array(n)].map((_,i)=>`<tr><td class="mut">${i+1}</td>${cell(ra[i])}${cell(rb[i])}<td>${dl(ra[i],rb[i])}</td></tr>`).join('')}</tbody></table></div>`}
 
 /* ---------- recovery ---------- */
-const stat=(v,l,d,cls)=>`<div class="card kpi"><div class="l">${T(l)}</div><div class="row"><span class="v num" dir="ltr">${esc(v)}</span></div>${d?`<div class="d"><span class="chip ${cls||''}">${String(d).split(' · ').map(x=>`<span class="pt">${T(x)}</span>`).join('<i class="sep"> · </i>')}</span></div>`:''}</div>`;
+const stat=(v,l,d,cls)=>`<div class="card kpi"><div class="l">${T(l)}</div><div class="row"><span class="v num" dir="ltr">${esc(v)}</span></div>${d?`<div class="d"><span class="chip ${cls||''}">${String(d).split(' · ').map(x=>`<span class="pt${x.length>16?' w':''}">${T(x)}</span>`).join('<i class="sep"> · </i>')}</span></div>`:''}</div>`;
+/* recovery tab: readiness, HRV, sleep and resting HR tiles, what recovery says, 42-day charts with the 14-day mean, calories */
 function recovery(){
- const D=DAYS.slice(-42);const x=D.map(d=>d.date);const t=DAYS[DAYS.length-1];const ft=d=>WD[wd(d)]+' '+fmtD(d);const td=ymd(today),gd=d=>G[d]||{},gt=gd(td),gA=(k2,n,end)=>{const v=[...Array(n)].map((_,i)=>gd(addS(end||td,-i))[k2]).filter(v=>v!=null);return v.length?avg(v):null};
+ const D=DAYS.slice(-42);const x=D.map(d=>d.date);const t=DAYS[DAYS.length-1];const ft=d=>WD[wd(d)]+' '+fmtD(d);const td=ymd(today),gd=d=>G[d]||{},gt=gd(td);
  const na=(id,now,av,base)=>{const el=$(id);if(!el)return;const ph=el.closest('.panel').querySelector('.ph');let b=ph.querySelector('.na');if(!b){b=document.createElement('div');b.className='na';ph.insertBefore(b,ph.children[1]||null)}b.innerHTML=`<span>${T('היום')} <b>${now==null?'-':esc(String(now))}</b></span><span>${T('ממוצע 7')} <b>${av==null?'-':esc(String(av))}</b></span>`+(base!=null?`<span>${T('בסיס')} <b>${esc(String(base))}</b></span>`:'')};
- const sl14=avg(DAYS.slice(-14).map(d=>d.sl));const lowN=DAYS.slice(-14).filter(d=>d.sl!=null&&d.sl<6).length;
- const hN=gt.hrv??t.hrv,slN=gt.sleepH??t.sl,sl7=gA('sleepH',7)??t.s7,rs=readyNow(td);
- $('#r-stats').innerHTML=[stat(rs?rs.score:'','מוכנות לאימון היום',rs?rs.todo:'',rs&&rs.score>=75?'up':rs&&rs.score<55?'dn':'wa'),stat(hN??'','HRV הלילה','ממוצע 7: '+r1(t.h7)+' · בסיס '+r1(t.bm),hN!=null&&t.bm!=null&&hN<t.bm-.5*(t.bs||0)?'wa':'up'),stat(slN!=null?hm(slN):'','שינה הלילה','ממוצע 7: '+(sl7!=null?hm(sl7):'-'),slN<6?'dn':slN<7?'wa':'up'),stat(t.rhr??'','דופק מנוחה היום','ממוצע 7: '+r1(t.r7)+' · בסיס '+r1(t.rb),t.rhr>=t.rb+5?'dn':t.rhr>=t.rb+3?'wa':'')].join('');
- {const ar=v=>v>0?'▲':v<0?'▼':'=',L=[],lo=t.bm!=null?t.bm-.5*(t.bs||0):null,hi=t.bm!=null?t.bm+.5*(t.bs||0):null,n14=DAYS.slice(-14).filter(d=>d.sl!=null).length;
-  if(rs)L.push({id:'rdy',imp:6,k:'מוכנות',st:rs.score>=75?'up':rs.score<55?'dn':'wa',a:'',s:`${rs.score}. ${rs.todo}`,b:rs.score>=75?'מוכן לאימון':rs.score<55?'מוכנות נמוכה':'מוכנות בינונית',act:rs.score<55?rs.todo:'',w:`ציון 0-100 מ-HRV, דופק מנוחה, שינה ו-Body Battery של הלילה מול הבסיס האישי.${rs.why&&rs.why.length?' הורד בגלל: '+rs.why.join(', '):' אין הורדות'}`});
-  if(t.h7!=null&&lo!=null){const st=t.h7>=lo?'up':t.h7>=lo-3?'wa':'dn';L.push({id:'hrv',imp:5,k:'HRV',st,a:ar(r1(t.h7-t.bm)),s:`ממוצע 7 ימים ${r1(t.h7)} מול בסיס ${r1(t.bm)}. `+(st==='up'?'בטווח':'מתחת לטווח'),b:st==='up'?'HRV בטווח':'HRV נמוך',act:st==='dn'?'להקל יום-יומיים':'',w:`ממוצע 7 ימים של HRV לילי מול הבסיס של 60 יום. טווח רגיל ${r1(lo)}-${r1(hi)} (פלוס מינוס חצי סטיית תקן). כלל: מתחת לטווח = סימן עייפות. הלילה: ${hN??'-'}`})}
-  if(t.r7!=null&&t.rb!=null){const dd=r1(t.r7-t.rb),st=dd<=3?'up':dd<5?'wa':'dn';L.push({id:'rhr',imp:4,k:'דופק מנוחה',st,a:ar(dd),s:`ממוצע 7 ימים ${r1(t.r7)} מול בסיס ${r1(t.rb)} (${dd>0?'+':''}${dd})`,b:st==='up'?'':'דופק מנוחה גבוה',act:st==='dn'?'להקל יום-יומיים':'',w:`ממוצע 7 ימים מול הבסיס של 60 יום. היום: ${t.rhr??'-'}. כלל: עד 3 מעל הבסיס תקין, 5 ומעלה יומיים = אזהרה`})}
-  if(sl7!=null){const st=sl7>=7?'up':sl7>=6.5?'wa':'dn';L.push({id:'sl',imp:4,k:'שינה',st,a:'',s:`ממוצע 7 ימים ${hm(sl7)}. `+(lowN?`${lowN} לילות מתחת ל-6 ב-14 יום`:'בלי לילות קצרים'),b:st==='up'?'':st==='wa'?'שינה גבולית':'שינה קצרה',act:st!=='up'?'ללכת לישון מוקדם יותר':'',w:`ממוצע 7 לילות (Garmin כשיש, אחרת Intervals), ו-${n14} לילות ב-14 יום. כלל: 7 שעות ומעלה טוב, 6.5-7 גבולי, פחות חלש. כמה לילות מתחת ל-6 = דגל אדום`})}
+ const lowN=DAYS.slice(-14).filter(d=>d.sl!=null&&d.sl<6).length;
+ const hN=gt.hrv??t.hrv,slN=gt.sleepH??t.sl,sl7=gAvg('sleepH',7)??t.s7,rs=readyNow(td);
+ $('#r-stats').innerHTML=[stat(rs?rs.score:'','מוכנות לאימון היום',rs?rs.todo:'',rs?rs.st:'wa'),stat(hN??'','HRV הלילה','ממוצע 7: '+r1(t.h7)+' · בסיס '+r1(t.bm),hN!=null&&t.bm!=null&&hN<t.bm-.5*(t.bs||0)?'wa':'up'),stat(slN!=null?hm(slN):'','שינה הלילה','ממוצע 7: '+(sl7!=null?hm(sl7):'-'),slN<6?'dn':slN<7?'wa':'up'),stat(t.rhr??'','דופק מנוחה היום','ממוצע 7: '+r1(t.r7)+' · בסיס '+r1(t.rb),t.rhr>=t.rb+5?'dn':t.rhr>=t.rb+3?'wa':'')].join('');
+ {const L=[],lo=t.bm!=null?t.bm-.5*(t.bs||0):null,hi=t.bm!=null?t.bm+.5*(t.bs||0):null,n14=DAYS.slice(-14).filter(d=>d.sl!=null).length;
+  if(rs)L.push({id:'rdy',imp:6,k:'מוכנות',st:rs.st,a:'',s:`${rs.score} · ${rs.todo}`,b:rs.score>=75?'מוכן לאימון':rs.score<55?'מוכנות נמוכה':'מוכנות בינונית',act:rs.score<55?rs.todo:'',w:`ציון 0-100 מ-HRV, דופק מנוחה, שינה ו-Body Battery של הלילה מול הבסיס האישי.${rs.why&&rs.why.length?' הורד בגלל: '+rs.why.join(', '):' אין הורדות'}`});
+  if(t.h7!=null&&lo!=null){const st=t.h7>=lo?'up':t.h7>=lo-3?'wa':'dn';L.push({id:'hrv',imp:5,k:'HRV',st,a:ar(r1(t.h7-t.bm)),s:`ממוצע 7 ימים ${r1(t.h7)} מול בסיס ${r1(t.bm)}. `+(st==='up'?'בטווח':'מתחת לטווח'),b:st==='up'?'HRV בטווח':'HRV נמוך',act:st==='dn'?'הגוף עוד לא התאושש':'',w:`ממוצע 7 ימים של HRV לילי מול הבסיס של 60 יום. טווח רגיל ${r1(lo)}-${r1(hi)} (פלוס מינוס חצי סטיית תקן). כלל: מתחת לטווח = סימן עייפות. הלילה: ${hN??'-'}`})}
+  if(t.r7!=null&&t.rb!=null){const dd=r1(t.r7-t.rb),st=dd<=3?'up':dd<5?'wa':'dn';L.push({id:'rhr',imp:4,k:'דופק מנוחה',st,a:ar(dd),s:`ממוצע 7 ימים ${r1(t.r7)} מול בסיס ${r1(t.rb)} (${dd>0?'+':''}${dd})`,b:st==='up'?'':'דופק מנוחה גבוה',act:st==='dn'?'הגוף עוד לא התאושש':'',w:`ממוצע 7 ימים מול הבסיס של 60 יום. היום: ${t.rhr??'-'}. כלל: עד 3 מעל הבסיס תקין, 5 ומעלה יומיים = אזהרה`})}
+  if(sl7!=null){const st=sl7>=7?'up':sl7>=6.5?'wa':'dn';L.push({id:'sl',imp:4,k:'שינה',st,a:'',s:`ממוצע 7 ימים ${hm(sl7)}. `+(lowN?`${lowN} לילות מתחת ל-6 ב-14 יום`:'בלי לילות קצרים'),b:st==='up'?'':st==='wa'?'שינה גבולית':'שינה קצרה',act:'',w:`ממוצע 7 לילות (Garmin כשיש, אחרת Intervals), ו-${n14} לילות ב-14 יום. כלל: 7 שעות ומעלה טוב, 6.5-7 גבולי, פחות חלש. כמה לילות מתחת ל-6 = דגל אדום`})}
   if(C.recovery)L.push({id:'coach',imp:0,k:'המאמן',st:'',a:'',s:String(C.recovery).split(/[.!?]\s/)[0],b:'',act:'',w:String(C.recovery)});
   renderIns(L,$('#r-list'),$('#r-bl'),'r')}
- na('#c-hrv',hN,r1(t.h7),r1(t.bm));na('#c-rhr',t.rhr,r1(t.r7),r1(t.rb));na('#c-sleep',slN!=null?hm(slN)+(gt.rem!=null?' (REM '+gt.rem+"', עמוקה "+gt.deep+"')":''):null,sl7!=null?hm(sl7)+(gA('rem',7)!=null?' (REM '+Math.round(gA('rem',7))+"', עמוקה "+Math.round(gA('deep',7))+"')":''):null);
- chart($('#c-hrv'),{x,fx:fmtD,ft,sync:'rec',series:[{type:'band',v:D.map(d=>d.bm!=null&&d.bs?d.bm+.5*d.bs:null),lo:D.map(d=>d.bm!=null&&d.bs?d.bm-.5*d.bs:null),c:'var(--ink)',o:.1},{type:'dot',v:D.map(d=>d.hrv),c:'var(--ink-3)',r:2.5,name:'HRV'},{type:'line',v:D.map(d=>d.h7),c:'var(--m-hrv)',w:2.6,name:'ממוצע 7'},seg14(D.map(d=>d.hrv))].filter(Boolean)});
+ na('#c-hrv',hN,r1(t.h7),r1(t.bm));na('#c-rhr',t.rhr,r1(t.r7),r1(t.rb));na('#c-sleep',slN!=null?hm(slN)+(gt.rem!=null?' (REM '+gt.rem+"', עמוקה "+gt.deep+"')":''):null,sl7!=null?hm(sl7)+(gAvg('rem',7)!=null?' (REM '+Math.round(gAvg('rem',7))+"', עמוקה "+Math.round(gAvg('deep',7))+"')":''):null);
+ chart($('#c-hrv'),{x,fx:fmtD,ft,sync:'rec',series:[{type:'band',v:D.map(d=>(hrvBand(d)||[])[1]??null),lo:D.map(d=>(hrvBand(d)||[])[0]??null),c:'var(--ink)',o:.1},{type:'dot',v:D.map(d=>d.hrv),c:'var(--ink-3)',r:2.5,name:'HRV'},{type:'line',v:D.map(d=>d.h7),c:'var(--m-hrv)',w:2.6,name:'ממוצע 7'},seg14(D.map(d=>d.hrv))].filter(Boolean)});
  chart($('#c-rhr'),{x,fx:fmtD,ft,sync:'rec',series:[{type:'dot',v:D.map(d=>d.rhr),c:'var(--ink-3)',r:2.5,name:'דופק מנוחה'},{type:'line',v:D.map(d=>d.r7),c:'var(--m-rhr)',w:2.4,name:'ממוצע 7'},seg14(D.map(d=>d.rhr),null,'var(--warn)')].filter(Boolean)});
  {const gs=(d,k2)=>{const g=G[d.date];return g&&g[k2]!=null?g[k2]/60:null},has=d=>G[d.date]&&G[d.date].deep!=null;
-  chart($('#c-sleep'),{x,fx:fmtD,ft,sync:'rec',min:0,max:10,hlines:[{v:7.5,c:'var(--warn)',t:'7.5'}],series:[{type:'bar',stack:true,v:D.map(d=>gs(d,'deep')),c:'var(--m-sleep)',o:1,name:'עמוקה',tf:v=>hm(v)},{type:'bar',stack:true,v:D.map(d=>gs(d,'rem')),c:'var(--m-sleep)',o:.62,name:'REM',tf:v=>hm(v)},{type:'bar',stack:true,v:D.map(d=>gs(d,'light')),c:'var(--m-sleep)',o:.3,name:'קלה',tf:v=>hm(v)},{type:'bar',stack:true,v:D.map(d=>has(d)?null:d.sl),c:'var(--m-sleep)',o:.55,name:'שינה',tf:v=>hm(v)},{type:'line',v:D.map(d=>d.s7),c:'var(--ink)',w:2.2,name:'ממוצע 7',tf:v=>hm(v)}]})}
+  chart($('#c-sleep'),{x,fx:fmtD,ft,sync:'rec',min:0,max:10,hlines:[{v:7.5,c:'var(--warn)',t:'7.5'}],series:[{type:'bar',stack:true,v:D.map(d=>gs(d,'deep')),c:'var(--m-sleep)',o:1,name:'עמוקה',tf:v=>hm(v)},{type:'bar',stack:true,v:D.map(d=>gs(d,'rem')),c:'var(--m-sleep)',o:.62,name:'REM',tf:v=>hm(v)},{type:'bar',stack:true,v:D.map(d=>gs(d,'light')),c:'var(--m-sleep)',o:.3,name:'קלה',tf:v=>hm(v)},{type:'bar',stack:true,v:D.map(d=>has(d)?null:d.sl),c:'var(--m-sleep)',o:.55,name:'שינה',tf:v=>hm(v)},{type:'bar',stack:true,v:D.map(d=>gs(d,'nap')),c:'var(--ink-2)',o:.85,name:'שנ"צ',tf:v=>hm(v)},{type:'line',v:D.map(d=>d.s7),c:'var(--ink)',w:2.2,name:'ממוצע 7',tf:v=>hm(v)}]})}
  {const gv=(d,k)=>G[d.date]&&G[d.date][k]!=null&&(!G[d.date].today||['bbHi','deep','rem','sleepH','hrv','sleepScore'].includes(k))?G[d.date][k]:null,has=D.some(d=>gv(d,'bbHi')!=null);$('#g-garmin').style.display=has?'':'none';
-  if(has){const g7=k2=>{const v=D.slice(-7).map(d=>gv(d,k2)).filter(v=>v!=null);return v.length?Math.round(avg(v)):null};na('#c-bb',gt.bbHi,g7('bbHi'));false&&na('#c-stages',gt.rem!=null?gt.rem+"' / "+gt.deep+"'":null,g7('rem')!=null?g7('rem')+"' / "+g7('deep')+"'":null);na('#c-stress',(G[addS(td,-1)]||{}).stress,g7('stress'));
+  if(has){const g7=k2=>{const v=D.slice(-7).map(d=>gv(d,k2)).filter(v=>v!=null);return v.length?Math.round(avg(v)):null};na('#c-bb',gt.bbHi,g7('bbHi'));na('#c-stress',(G[addS(td,-1)]||{}).stress,g7('stress'));
    chart($('#c-bb'),{x,fx:fmtD,ft,sync:'rec',min:0,max:100,hlines:[{v:50,c:'var(--warn)',t:'50'}],series:[{type:'bar',v:D.map(d=>gv(d,'bbHi')),c:'var(--m-bb)',o:.9,name:'בבוקר'}]});
-   false&&chart($('#c-stages'),{x,fx:fmtD,ft,sync:'rec',min:0,series:[{type:'bar',v:D.map(d=>gv(d,'deep')),c:'#8b7cf6',o:.75,name:'עמוקה',tf:v=>Math.round(v)+" דק'"},{type:'line',v:D.map(d=>gv(d,'rem')),c:'var(--swim)',w:2,name:'REM',tf:v=>Math.round(v)+" דק'"}]});
    chart($('#c-stress'),{x,fx:fmtD,ft,sync:'rec',min:0,max:60,series:[{type:'bar',v:D.map(d=>gv(d,'stress')),c:'var(--m-stress)',o:.92,name:'לחץ'}]})}}
  const Nu=C.nutrition||{};$('#nut').innerHTML=(Nu.items||[]).map(s=>`<li>${T(s)}</li>`).join('');$('#st-plan').innerHTML=T((C.stitch||{}).plan||'');
 }
@@ -1455,6 +1507,7 @@ function renderFuel(){$('#t-fuel').innerHTML=FUEL.length?'<thead><tr><th>תאר�
 function renderSt(){$('#st-list').innerHTML=ST.length?ST.map(s=>`<li><b>${esc(s.d)}</b> · ${esc(s.p)} · דקה ${esc(s.m)} · אכל ${esc(s.e)} ש' לפני · ${esc(s.n)}</li>`).join(''):'<li class="empty">עוד אין אירועים רשומים.</li>'}
 
 function inl(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>')}
+/* coach chat: small markdown to HTML (headings, lists, bold, code), text escaped first */
 function md(src){const L=String(src||'').replace(/\r/g,'').split('\n');let o='',i=0;
  while(i<L.length){let l=L[i];
   if(/^```/.test(l)){let c=[];i++;while(i<L.length&&!/^```/.test(L[i]))c.push(L[i++]);i++;o+=`<pre><code>${esc(c.join('\n'))}</code></pre>`;continue}
@@ -1473,22 +1526,24 @@ let NOTE=null;
 function noteHTML(){return NOTE?`<div class="note" role="alert"><span>${T(NOTE.t)}</span>${NOTE.retry?'<button class="btn ghost" type="button" id="retry">לנסות שוב</button>':''}</div>`:''}
 /* the chat opens on today's thread: a short greeting with today's readiness, older days behind a button */
 let SHOWOLD=false;const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
-function helloHTML(){const h=new Date().getHours(),hi=h<12?'בוקר טוב':h<17?'צהריים טובים':'ערב טוב';let r=null;try{r=readyNow(ymd(today))}catch(e){}
+function helloHTML(){const h=new Date().getHours(),hi=h<12?'בוקר טוב':h<17?'צהריים טובים':'ערב טוב';let r=null;try{r=readyNow(ymd(today))}catch(e){console.warn('readyNow',e)}
  return`<div class="m a hello"><div class="who"><i></i>המאמן</div><div class="md"><p>${hi}.${r?' <b>'+T('מוכנות '+r.score)+'</b>: '+T(r.todo)+(r.why.length?' · '+T(r.why.slice(0,2).join(' · ')):''):''}</p><p>${T('איך האכילס, ואיך אתה מרגיש? משהו שלא מופיע בנתונים?')}</p></div></div>`}
 function renderChat(){const m=$('#msgs');const stick=nearEnd();const all=CHAT.filter(c=>c.role==='user'||c.text||c.typing),t0=dayStart(),cur=all.filter(c=>(c.ts||0)>=t0),old=all.length-cur.length,list=SHOWOLD?all:cur;
  const top=old?`<button class="older" id="older" type="button">${SHOWOLD?'להסתיר שיחות קודמות':T('שיחות קודמות ('+old+')')}</button>`:'';
  if(!list.length){m.innerHTML=top+helloHTML()+noteHTML();return}
  m.innerHTML=top+(SHOWOLD?'':helloHTML())+list.map(c=>c.role==='user'?`<div class="m u" dir="auto">${esc(c.text)}</div>`:`<div class="m a">${aHTML(c.text,c.typing)}</div>`).join('')+noteHTML();m.querySelectorAll('.md').forEach(bidi);if(stick||busy)m.scrollTop=m.scrollHeight;$('#jump').classList.toggle('on',!nearEnd())}
 function renderQs(){const qs=C.questions||[];const qc=$('#qs-card');if(qc)qc.hidden=!qs.length;$('#qs').innerHTML=qs.length?qs.map(q=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="margin-bottom:6px">${esc(q.q)}</div><textarea data-q="${esc(q.id)}" aria-label="תשובה">${esc(ANS[q.id]||'')}</textarea><button class="btn ghost" data-save="${esc(q.id)}" style="margin-top:6px">שמירת תשובה</button></div>`).join(''):'<div class="empty">אין לי שאלות פתוחות כרגע.</div>'}
+/* live db collection -> callback (chat, fuel, stitch); no-op without a db */
 async function sub(path,set,order){if(!db)return;try{let q=db.collection(path);if(order)q=q.orderBy(order);q.onSnapshot(sn=>{set(sn.docs.map(d=>({id:d.id,...d.data()})))})}catch(e){}}
 
-const PROTO=`אתה המאמן האישי של יונתן לקראת Challenge ISRAMAN 113 (29.1.2027, אילת: 1.9 שחייה, 90 אופניים עם עליית נטפים 10 ק"מ 650 מ' עד 13%, 21.1 ריצה). עונה בעברית, קצר וברור, בלי תווים שאינם במקלדת (מקף רגיל). כללי עבודה: מצטטים מספרים מהנתונים כמו שהם ולא ממציאים; מגמה לפני נקודה; משווים אימון רק לאימון מאותו סוג ובתנאים דומים (חום, בית מול חוץ); גוף מעל גרף. עומס: ramp בטוח 4-8 נקודות CTL בשבוע; TSB בבנייה -10 עד -30; ACWR עד 1.3 תקין, 1.3-1.5 זהירות, מעל 1.5 סיכון. התאוששות: HRV ממוצע 7 ימים מול בסיס 60 יום; דופק מנוחה גבוה ב-5 יומיים = אזהרה; שני דגלים יחד = יום או יומיים קלים. חום מעלה דופק ומוריד הספק; לא משווים יעילות בין יום חם לקר. 80% זמן קל. ליום המרוץ: IF אופניים 0.75-0.85, ריצה 73-88% מקצב הסף, שחייה CSS+2-6 שנ' ל-100. תזונה: באימון מעל 90 דק' מתרגלים פחמימות כמו במרוץ (60-90 גרם לשעה כנקודת פתיחה, עולים בהדרגה אם הבטן סובלת), נתרן ונוזלים לפי הזעה; מגנזיום וקריאטין כתוספים (קריאטין מעלה מעט משקל מים). היסטוריה: פציעת אכילס קלה אחרי Brick ב-17.10, לשאול על האכילס בכל שאלה על ריצה. יש לו מאמן אנושי, טל, ושחייה עם טל: ההמלצות שלך משלימות את טל ולא מחליפות. סדר ניתוח קבוע: (1) מצב התאוששות היום (HRV 7 ימים מול הטווח, דופק מנוחה, שינה), (2) עומס (CTL, ATL, צורה Form, ramp, ACWR), (3) השוואת 7 הימים האחרונים לאותם 7 ימים שבוע, 4 ו-8 שבועות קודם (השבוע שלו קבוע, לכן לא משווים לפי שבוע בלוח השנה), (4) אימונים בודדים מול אותו סוג באותו יום בשבוע, (5) שורת מוכנות: עד כמה הגוף מוכן לאימון שטל קבע. אתה לא מציע אימונים ולא משנה תוכנית, רק אומר מוכנות ועל סמך אילו נתונים. ניתוח אימון בודד: קצב או הספק מול דופק, decoupling (מתחת ל-5% טוב, מעל 10% קשה מדי או חם), IF, טמפרטורה מורגשת, בית מול חוץ. כאב בצד הבטן בקצבים מהירים: עדיין רק מתעדים (קצב, דקה, צד, מה אכל ומתי, נשימה); נשימה עמוקה ונשיפה ארוכה, להאט עד שעובר. דגלים אדומים: כאב באכילס בבוקר או בעלייה, כאב חד, דופק מנוחה גבוה עם HRV נמוך כמה ימים, שינה מתחת ל-6 שעות כמה לילות ברצף. מחנה אילת 24-26.12: חמישי שחייה וריצה, שישי רכיבה ושחייה, שבת רכיבה ו-Brick כסימולציה של המרוץ. כוח: שלישי פול באדי שעה, שישי רגליים שעה אחרי הריצה, לא נרשמים בשעון. יש לך כלי get_laps שמחזיר את ההקפות והאינטרוולים של כל אימון לפי תאריך (מ-1.9 ואילך): השתמש בו לניתוח חזרה אחרי חזרה, למשל עקביות קצב באינטרוולים, דופק בחזרות האחרונות וסחיפה בריצות ארוכות. אם חסר לך מידע, שאל שאלה אחת. אל תתן עצה רפואית: כאב חד או מתמשך = רופא.`;
+const PROTO=`אתה המאמן האישי של יונתן לקראת Challenge ISRAMAN 113 (29.1.2027, אילת: 1.9 שחייה, 90 אופניים עם עליית נטפים 10 ק"מ 650 מ' עד 13%, 21.1 ריצה). עונה בעברית, קצר וברור, בלי תווים שאינם במקלדת (מקף רגיל). כללי עבודה: מצטטים מספרים מהנתונים כמו שהם ולא ממציאים; מגמה לפני נקודה; משווים אימון רק לאימון מאותו סוג ובתנאים דומים (חום, בית מול חוץ); גוף מעל גרף. עומס: ramp בטוח 4-8 נקודות CTL בשבוע; TSB בבנייה -10 עד -30; ACWR עד 1.3 תקין, 1.3-1.5 זהירות, מעל 1.5 סיכון. התאוששות: HRV ממוצע 7 ימים מול בסיס 60 יום; דופק מנוחה גבוה ב-5 יומיים = אזהרה; שני דגלים יחד = מוכנות נמוכה. חום מעלה דופק ומוריד הספק; לא משווים יעילות בין יום חם לקר. 80% זמן קל. ליום המרוץ: IF אופניים 0.75-0.85, ריצה 73-88% מקצב הסף, שחייה CSS+2-6 שנ' ל-100. תזונה: באימון מעל 90 דק' מתרגלים פחמימות כמו במרוץ (60-90 גרם לשעה כנקודת פתיחה, עולים בהדרגה אם הבטן סובלת), נתרן ונוזלים לפי הזעה; מגנזיום וקריאטין כתוספים (קריאטין מעלה מעט משקל מים). היסטוריה: פציעת אכילס קלה אחרי Brick ב-17.10, לשאול על האכילס בכל שאלה על ריצה. יש לו מאמן אנושי, טל, ושחייה עם טל: הניתוח שלך משלים את טל ולא מחליף אותו. סדר ניתוח קבוע: (1) מצב התאוששות היום (HRV 7 ימים מול הטווח, דופק מנוחה, שינה), (2) עומס (CTL, ATL, צורה Form, ramp, ACWR), (3) השוואת 7 הימים האחרונים לאותם 7 ימים שבוע, 4 ו-8 שבועות קודם (השבוע שלו קבוע, לכן לא משווים לפי שבוע בלוח השנה), (4) אימונים בודדים מול אותו סוג באותו יום בשבוע, (5) שורת מוכנות: עד כמה הגוף מוכן לאימון שטל קבע. אתה לא מציע אימונים ולא משנה תוכנית, רק אומר מוכנות ועל סמך אילו נתונים. ניתוח אימון בודד: קצב או הספק מול דופק, decoupling (מתחת ל-5% טוב, מעל 10% קשה מדי או חם), IF, טמפרטורה מורגשת, בית מול חוץ. כאב בצד הבטן בקצבים מהירים: עדיין רק מתעדים (קצב, דקה, צד, מה אכל ומתי, נשימה); נשימה עמוקה ונשיפה ארוכה, להאט עד שעובר. דגלים אדומים: כאב באכילס בבוקר או בעלייה, כאב חד, דופק מנוחה גבוה עם HRV נמוך כמה ימים, שינה מתחת ל-6 שעות כמה לילות ברצף. מחנה אילת 24-26.12: חמישי שחייה וריצה, שישי רכיבה ושחייה, שבת רכיבה ו-Brick כסימולציה של המרוץ. כוח: שלישי פול באדי שעה, שישי רגליים שעה אחרי הריצה, לא נרשמים בשעון. יש לך כלי get_laps שמחזיר את ההקפות והאינטרוולים של כל אימון לפי תאריך (מ-1.9 ואילך): השתמש בו לניתוח חזרה אחרי חזרה, למשל עקביות קצב באינטרוולים, דופק בחזרות האחרונות וסחיפה בריצות ארוכות. אם חסר לך מידע, שאל שאלה אחת. אל תתן עצה רפואית: כאב חד או מתמשך = רופא.`;
 const tools=[{name:'get_activities',description:'Returns workouts between two dates (YYYY-MM-DD), optionally filtered by sport (R,B,S,W) or category (easy,long,long_fast,tempo,intervals,race,brick,endur,long_ride,long_int,ss,thr,vo2,ftp,sim,swim_easy,swim_int,swim_long).',inputSchema:{type:'object',properties:{from:{type:'string'},to:{type:'string'},sport:{type:'string'},cat:{type:'string'}},required:['from','to']},execute:({from,to,sport,cat})=>A.filter(a=>a.date>=from&&a.date<=to&&(!sport||a.sp===sport)&&(!cat||a.cat===cat)).slice(-60).map(a=>({date:a.date,sport:a.sp,cat:a.cat,name:a.name,min:a.min,km:a.km,elev:a.el,load:a.L,hr:a.hr,pace_s_per_km_or_100m:a.pace,np:a.np,IF:a.IF,ef:a.ef,decoupling:a.dc,app_temp:a.tp,easy_pct:a.z12}))},
  {name:'get_days',description:'Returns daily wellness and load (ctl, atl, tsb, hrv, hrv 7-day avg, hrv baseline, resting HR, sleep hours, weight) between two dates.',inputSchema:{type:'object',properties:{from:{type:'string'},to:{type:'string'}},required:['from','to']},execute:({from,to})=>DAYS.filter(d=>d.date>=from&&d.date<=to).slice(-120).map(d=>({date:d.date,ctl:d.ctl,atl:d.atl,tsb:r1(d.tsb),hrv:d.hrv,hrv7:r1(d.h7),hrv_base:r1(d.bm),rhr:d.rhr,sleep:d.sl,weight:d.w}))}];
 const safeTools=()=>tools.map(t=>({...t,execute:async a=>{const ex=t.execute;let r;try{r=await ex(a||{})}catch(e){return{error:'שגיאה בשליפת הנתונים',empty:true}}return Array.isArray(r)&&!r.length?{empty:true,note:'אין נתונים בטווח הזה. אל תמציא, תגיד שאין נתון'}:r}}));
 let busy=false;
 const ERR={rate_limited:'יותר מדי שאלות ברצף. לנסות שוב בעוד דקה',not_granted:'צריך לאשר למאמן גישה כדי לענות',empty:'המאמן החזיר תשובה ריקה'};
 let lastQ='';
+/* coach chat: one question to the coach model with PROTO + context(), tools, answer saved to the db */
 async function ask(text){text=String(text||'').trim();if(busy||!text)return;NOTE=null;lastQ=text;
  const sample=await claude.use('sample').catch(()=>null);if(!sample){NOTE={t:'השיחה עם המאמן עובדת רק כשהעמוד פתוח ב-claude.ai בחשבון שלך'};renderChat();return}
  busy=true;$('#send').disabled=true;const um={role:'user',text,ts:Date.now()};CHAT.push(um);
@@ -1497,7 +1552,7 @@ async function ask(text){text=String(text||'').trim();if(busy||!text)return;NOTE
  const am={role:'assistant',text:'',typing:true,ts:um.ts+1};CHAT.push(am);renderChat();$('#msgs').scrollTop=1e9;const box=$('#msgs').querySelector('.m.a:last-of-type');let rq=0;
  try{const r=await sample(hist,{tools:safeTools(),cache:false,modelTier:'default',onText:({text:t})=>{am.text=t;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const st=nearEnd();if(box&&box.isConnected){box.innerHTML=aHTML(am.text,true);box.querySelectorAll('.md').forEach(bidi)}if(st)$('#msgs').scrollTop=1e9;$('#jump').classList.toggle('on',!nearEnd())})}});
   if(rq)cancelAnimationFrame(rq);const out=String((r&&r.text)||am.text||'').trim();if(!out)throw{code:'empty'};am.text=out;am.typing=false;renderChat();
-  if(db)try{await db.collection('chat').doc('m'+um.ts).set(um);await db.collection('chat').doc('m'+am.ts).set({role:'assistant',text:am.text,ts:am.ts})}catch(e){}}
+  if(db)try{await db.collection('chat').doc('m'+um.ts).set(um);await db.collection('chat').doc('m'+am.ts).set({role:'assistant',text:am.text,ts:am.ts})}catch(e){console.warn('chat save',e)}}
  catch(e){if(rq)cancelAnimationFrame(rq);console.warn('coach chat error',e);CHAT=CHAT.filter(c=>c!==um&&c!==am);const q=$('#q');if(!q.value.trim()){q.value=text;q.dispatchEvent(new Event('input'))}
   NOTE={t:(ERR[e&&e.code]||'המאמן לא הצליח לענות כרגע'+(e&&e.code?' ('+e.code+')':''))+'. השאלה חזרה לשורת הכתיבה',retry:true};renderChat();$('#msgs').scrollTop=1e9}
  busy=false;$('#send').disabled=false}
@@ -1512,6 +1567,7 @@ $('#f-fuel').addEventListener('submit',async e=>{e.preventDefault();if(!db)retur
 $('#f-st').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;const f={d:$('#fs-d').value,p:$('#fs-p').value,m:$('#fs-m').value,e:$('#fs-e').value,n:$('#fs-n').value,ts:Date.now()};try{await db.collection('stitch').doc('s'+f.ts).set(f);e.target.reset()}catch(err){}});
 $('#ff-d').value=ymd(today);$('#fs-d').value=ymd(today);
 
+/* coach chat: the numbers the model gets each question (7-day windows, fixed week, last 14 sessions, 10 recovery days, Garmin days) */
 function context(){const t=DAYS[DAYS.length-1];const e=lastDay();const ws=[0,7,14,21,28].map(k=>win(addS(e,-k)));
  const wk=ws.map(w=>`${w.s} עד ${w.e}: ${r1(w.H)}ש' (S${r1(w.S)} B${r1(w.B)} R${r1(w.R)} W${r1(w.W)}), TL ${Math.round(w.L)}, קל ${Math.round(w.z12||0)}%, איכות ${w.key}, HRV ${r1(w.hrv)}, שינה ${r1(w.sl)}`).join('\n');
  const last=A.filter(a=>!a.imp).slice(-14).map(a=>`${a.date} (${WD[wd(a.date)]}) ${SP[a.sp]} ${CAT[a.cat]||a.cat} "${a.name}" ${a.min}' ${a.km||''}km ${a.sp==='R'?pace(a.pace)+'/km':a.np?a.np+'W':''} HR${a.hr||''} TL${a.L}${a.dc!=null?' dc'+a.dc+'%':''}${a.tp!=null?' '+a.tp+'°':''}${a.st?' ['+a.st.label+']':''}`).join('\n');
@@ -1520,17 +1576,20 @@ function context(){const t=DAYS[DAYS.length-1];const e=lastDay();const ws=[0,7,1
 const gtxt=(()=>{const L=[];for(let k=7;k>=1;k--){const d=addS(ymd(today),-k),g=G[d];if(!g)continue;L.push(fmtD(d)+': '+[g.tot?'קלוריות '+g.tot+' ('+(g.act||0)+' אקטיביות)':'',g.sleepH?'שינה '+g.sleepH+" ש' (עמוקה "+(g.deep||0)+', REM '+(g.rem||0)+" דק')":'',g.bbHi!=null?'Body Battery '+g.bbLo+'-'+g.bbHi:'',g.stress!=null?'לחץ '+g.stress:'',g.hrvStatus?'HRV '+(g.hrv||'')+' '+g.hrvStatus:''].filter(Boolean).join(', '))}return L.length?'נתוני Garmin יומיים (7 ימים):\n'+L.join('\n')+'\n':''})();
  return gtxt+`היום ${ymd(today)}. ${days(today,RACE)} ימים למרוץ, ${days(today,CAMP)} ימים למחנה באילת (24-26.12).\nהשבוע של יונתן קבוע: כל יום בשבוע אותו אימון, ולכן משווים חלון של 7 ימים מול אותו חלון שבוע ו-4 שבועות קודם. כוח שלא נרשם: שלישי פול באדי שעה, שישי רגליים שעה אחרי הריצה.\nסיכום המאמן: ${C.status||''}\nיעד: ${(C.goal&&C.goal.total)||''}. eFTP ${C.eftp||''}W. פרופיל: ${(C.profile||[]).map(p=>p.join(': ')).join('; ')}.\nתוכנית: ${(C.plan||[]).join(' | ')}\nתשובות שלו: ${Object.entries(ANS).map(([k,v])=>{const q=(C.questions||[]).find(x=>x.id===k);return (q?q.q:k)+' -> '+v}).join(' | ')||'אין'}\nתזונה: ${((C.nutrition||{}).items||[]).join(' | ')}\nיומן תדלוק: ${FUEL.slice(-5).map(f=>f.d+' '+f.s+' '+f.c+'g/h '+f.n).join(' | ')||'ריק'}\nכאב בצד: ${ST.slice(-5).map(s=>s.d+' '+s.p+' דקה '+s.m+' '+s.n).join(' | ')||'אין'}\nהערות לאימונים: ${Object.entries(NOTES).slice(-8).map(([k,v])=>k+': '+v).join(' | ')||'אין'}\n\nהשבוע הקבוע שלו (8 השבועות האחרונים, כמה פעמים מתוך 8):\n${typ}\n\nחלונות 7 ימים אחרונים:\n${wk}\n\n14 אימונים אחרונים:\n${last}\n\n10 ימי התאוששות:\n${dd}`}
 tools.push({name:'get_laps',description:'Returns the laps / intervals of every session on a date (YYYY-MM-DD): per lap work or rest, seconds, meters, pace (sec per km for run, per 100 m for swim) or watts for bike, avg and max HR, cadence. Use it to analyze a session rep by rep.',inputSchema:{type:'object',properties:{date:{type:'string'}},required:['date']},execute:({date})=>A.filter(a=>a.date===date&&!a.imp).map(a=>({sport:a.sp,cat:a.cat,name:a.name,hour:a.hour,structure:a.st&&a.st.label,similar:similar(a,2).map(x=>x.b.date+' '+x.b.st.label),laps:lapRows(a).map(l=>({n:l.i,type:l.w?'work':'rest',sec:l.sec,m:l.m,pace:l.pace?Math.round(l.pace):null,watts:l.W,hr:l.hr,maxhr:l.mx,cad:l.cad}))}))});
-tools.push({name:'set_sleep',description:'Corrects the sleep duration of one night when Jonathan says the watch got it wrong (for example: I actually slept 6.5 hours). date = the morning date YYYY-MM-DD the night is recorded on (today if he says tonight or last night), hours = decimal hours. Saves the fix in the app and in Intervals.icu (right away when the Mac app is open, otherwise at the next Mac sync), so the shared site shows the same value. Use only when he explicitly states his real sleep, then confirm what you saved.',inputSchema:{type:'object',properties:{date:{type:'string'},hours:{type:'number'}},required:['date','hours']},execute:async({date,hours})=>{if(VIEW||!db)return{ok:false,error:'אין הרשאת כתיבה בתצוגה הזאת'};date=String(date||'').slice(0,10);hours=Math.round(+hours*100)/100;if(!/^\d{4}-\d\d-\d\d$/.test(date)||!(hours>0&&hours<16))return{ok:false,error:'תאריך או שעות לא תקינים'};await saveFix({[date]:hours},{[date]:1});let pushed=null;try{pushed=await pushFix()}catch(e){}setTimeout(()=>load(),50);return{ok:true,date,hours,intervals:pushed?'updated':'pending: will be written at the next sync from the Mac app'}}});
+tools.push({name:'set_sleep',description:'Corrects the sleep duration of one night when Jonathan says the watch got it wrong (for example: I actually slept 6.5 hours). date = the morning date YYYY-MM-DD the night is recorded on (today if he says tonight or last night), hours = decimal hours. Saves the fix in the app and in Intervals.icu (right away when the Mac app is open, otherwise at the next Mac sync), so the shared site shows the same value. Use only when he explicitly states his real sleep, then confirm what you saved.',inputSchema:{type:'object',properties:{date:{type:'string'},hours:{type:'number'}},required:['date','hours']},execute:async({date,hours})=>{if(VIEW||!db)return{ok:false,error:'אין הרשאת כתיבה בתצוגה הזאת'};date=String(date||'').slice(0,10);hours=Math.round(+hours*100)/100;if(!/^\d{4}-\d\d-\d\d$/.test(date)||!(hours>0&&hours<16))return{ok:false,error:'תאריך או שעות לא תקינים'};await saveFix({[date]:hours},{[date]:1});let pushed=null;try{pushed=await pushFix()}catch(e){console.warn('pushFix',e)}setTimeout(()=>load(),50);return{ok:true,date,hours,intervals:pushed?'updated':'pending: will be written at the next sync from the Mac app'}}});
 tools.push({name:'get_window',description:'Returns a 7-day window summary ending on a date (YYYY-MM-DD), plus the same window 7 and 28 days earlier, with every session per day.',inputSchema:{type:'object',properties:{end:{type:'string'}},required:['end']},execute:({end})=>[0,7,28].map(k=>{const w=win(addS(end,-k));return{from:w.s,to:w.e,hours:r1(w.H),swim:r1(w.S),bike:r1(w.B),run:r1(w.R),strength:r1(w.W),load:Math.round(w.L),easy_pct:Math.round(w.z12||0),key:w.key,hrv:r1(w.hrv),sleep:r1(w.sl),sessions:w.as.map(a=>({date:a.date,day:WD[wd(a.date)],sport:a.sp,cat:a.cat,name:a.name,min:a.min,km:a.km,pace:a.pace,np:a.np,hr:a.hr,load:a.L,implied:!!a.imp}))}})});
 
 
-function bidi(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode()){const n=w.currentNode;if(n.parentNode.closest('bdi'))continue;let hit=false;latEach(n.nodeValue,()=>hit=true);if(hit)ns.push(n)}
- ns.forEach(n=>{const s=n.nodeValue,f=document.createDocumentFragment();let l=0;latEach(s,(m,i)=>{if(i>l)f.append(s.slice(l,i));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m;f.append(b);l=i+m.length});if(l<s.length)f.append(s.slice(l));n.replaceWith(f)})}
+function bidi(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode()){const n=w.currentNode;if(!/[\u0590-\u05FF]/.test(n.nodeValue)||n.parentNode.closest('bdi,[dir=ltr],svg,textarea,script,style,option,.md'))continue;let hit=false;latEach(n.nodeValue,()=>hit=true);if(hit)ns.push(n)}
+ ns.forEach(n=>{const s=n.nodeValue,f=document.createDocumentFragment();let l=0;latEach(s,(m,i)=>{if(i>l)f.append(s.slice(l,i));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m;f.append(b);l=i+m.length});if(l<s.length)f.append(s.slice(l));if(/flex|grid/.test(getComputedStyle(n.parentNode).display)){const w=document.createElement('span');w.append(f);n.replaceWith(w)}else n.replaceWith(f)})}
 $$('details.how p').forEach(bidi);
 /* ---------- top bar, routing ---------- */
 function blocks(){BLK='all';const ps=periods(),el=$('#blk');if(!el)return;el.innerHTML=ps.map(x=>`<option value="${x[0]}" ${x[0]===BLK?'selected':''}>${esc(x[1])}</option>`).join('')}
 const VIEWS=['home','analysis','sessions','recovery','coach'];let cur='home';
-function render(){if(!A.length)return;if(cur==='home')home();if(cur==='analysis')analysis();if(cur==='sessions'){facets();sessions()}if(cur==='recovery')recovery();if(cur==='coach'){renderChat();renderQs()}}
+function render(){if(!A.length)return;if(cur==='home')home();if(cur==='analysis')analysis();if(cur==='sessions'){facets();sessions()}if(cur==='recovery')recovery();if(cur==='coach'){renderChat();renderQs()}
+ /* every Latin or number run next to Hebrew in a <bdi dir=ltr> (frontend.md), also text set with textContent and static headings */
+ bidi($('#v-'+cur));bidi($('#bar'));bidi($('#nav'))}
+/* hash routing: show one view, mark the nav, render it */
 function route(){closeS();const h=(location.hash||'#home').slice(1);cur=VIEWS.includes(h)?h:'home';$$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+cur));$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));scrollTo(0,0);bar();render()}
 const bar=()=>$('#bar').classList.toggle('solid',cur!=='home'||scrollY>40);
 addEventListener('scroll',bar,{passive:true});addEventListener('hashchange',route);
@@ -1571,38 +1630,40 @@ const mkDb=S=>{const snap=p=>({docs:(S.cols[p]||[]).map(x=>({id:x.id,data:()=>x.
 /* in the Mac app: write a full snapshot of the data for the shared read-only copy (viewer/) */
 async function buildSnap(){const S={docs:{},cols:{},at:new Date().toISOString()};for(const p of ['data/acts','data/well','coach/main']){const d=await db.doc(p).get();const v=d&&d.data?d.data():d;if(v)S.docs[p]=v}
   for(const c of ['inc','laps','notes','chat','fuel','stitch','answers','streams','kcal','garmin']){try{const q=await db.collection(c).get();S.cols[c]=(q.docs||[]).map(d=>({id:d.id||(d.ref&&d.ref.id)||'',data:d.data?d.data():d}))}catch(e){}}return S}
-async function exportSnap(){if(VIEW||!db)return;try{DESK=DESK||await claude.use('desktop')}catch(e){}if(!DESK||!DESK.fs)return;
+async function exportSnap(){if(VIEW||!db)return;await getDesk();if(!DESK||!DESK.fs)return;
  try{const S=await buildSnap();await DESK.fs.mkdir('~/Developer/israman-app/viewer',{recursive:true});await DESK.fs.writeFile('~/Developer/israman-app/viewer/data.json',JSON.stringify(S),'utf8')}catch(e){console.error(e)}}
 function noData(msg,err){document.body.classList.add('nodata');const p=$('#h-ready');p.style.setProperty('--c',err?'var(--red)':'var(--warn)');p.innerHTML='<i></i><span>'+T(msg)+'</span>';
  $$('.view>.wrap').forEach(w=>{let b=w.querySelector('.nodata-b');if(!b){b=document.createElement('div');const h=w.querySelector('.head');w.insertBefore(b,h?h.nextSibling:w.firstChild)}b.className='card nodata-b'+(err?' err':'');b.setAttribute('role','status');
   b.innerHTML=`<b>${T(msg)}</b><p>${T(err?'לא הצלחנו לקרוא את הנתונים. בודקים את החיבור ומנסים שוב.':'הנתונים יופיעו כאן אחרי הסנכרון הראשון מ-Intervals.')}</p><button class="btn ghost" type="button">לנסות שוב</button>`;b.querySelector('button').onclick=()=>load()})}
 function hasData(){document.body.classList.remove('nodata');$$('.nodata-b').forEach(b=>b.parentNode.removeChild(b))}
+/* read db (or data.json on the site) -> parse -> render; sets the last-sync time; noData() on empty or error */
 async function load(){const b=$('#sync');b.classList.add('spin');
  try{$('#h-days').textContent=Math.max(0,days(today,RACE))}catch(e){}
  try{if(!db)db=VIEW?mkDb(await fetch('data.json',{cache:'no-store'}).then(r=>r.json())):await claude.use('db');if(!db){noData('הנתונים לא זמינים בתצוגה הזאת');return}
   const[a,w,c]=await Promise.all([db.doc('data/acts').get(),db.doc('data/well').get(),db.doc('coach/main').get()]);
   const ad=a&&a.data?a.data():a,wd_=w&&w.data?w.data():w,cd=c&&c.data?c.data():c;if(!ad||!ad.rows){noData('עוד אין נתונים');return}
-  let ia=[],iw=[],up=ad.updated||'',uts=ad.syncedAt||null;const meta=s=>s&&(s.updatedAt||s.updateTime||(s.metadata&&s.metadata.updatedAt));uts=uts||meta(a);try{const inc=await db.collection('inc').get();(inc.docs||[]).map(d=>{const x=d.data?d.data():d;const m=x.syncedAt||meta(d);if(m&&(!uts||String(m)>String(uts)))uts=m;return x}).sort((x,y)=>(x.date||'')<(y.date||'')?-1:1).forEach(x=>{ia=ia.concat((x.acts||[]).map(r=>withYr(r,x.date)));iw=iw.concat((x.well||[]).map(r=>withYr(r,x.date)));if(x.date&&x.date.slice(0,10)>up)up=x.date.slice(0,10)})}catch(e){}
+  let ia=[],iw=[],up=ad.updated||'',uts=ad.syncedAt||null;const meta=s=>s&&(s.updatedAt||s.updateTime||(s.metadata&&s.metadata.updatedAt));uts=uts||meta(a);try{const inc=await db.collection('inc').get();(inc.docs||[]).map(d=>{const x=d.data?d.data():d;const m=x.syncedAt||meta(d)||(d.id==='gh'&&/^\d{4}-\d\d-\d\d$/.test(x.date||'')?x.date+'T23:59':null);if(m&&(!uts||tMs(m)>tMs(uts)))uts=m;return x}).sort((x,y)=>(x.date||'')<(y.date||'')?-1:1).forEach(x=>{ia=ia.concat((x.acts||[]).map(r=>withYr(r,x.date)));iw=iw.concat((x.well||[]).map(r=>withYr(r,x.date)));if(x.date&&x.date.slice(0,10)>up)up=x.date.slice(0,10)})}catch(e){}
   try{const lp=await db.collection('laps').get();LAPS=readLaps((lp.docs||[]).map(d=>({id:d.id||(d.ref&&d.ref.id)||'',...(d.data?d.data():d)})))}catch(e){}
   try{KC=await fetch('kcal.json',{cache:'no-store'}).then(r=>r.ok?r.json():{})}catch(e){KC={}}try{const kq=await db.collection('kcal').get();(kq.docs||[]).map(d=>d.data?d.data():d).sort((x,y)=>(x.at||'')<(y.at||'')?-1:1).forEach(x=>Object.assign(KC,x.m||{}))}catch(e){}
   G={};try{Object.assign(G,(await fetch('garmin.json',{cache:'no-store'}).then(r=>r.ok?r.json():{})).d||{})}catch(e){}
-  try{const gq=await db.collection('garmin').get();(gq.docs||[]).map(d=>d.data?d.data():d).forEach(x=>Object.assign(G,x.d||{}))}catch(e){}
+  /* Garmin docs merge field by field, oldest doc first, so a doc with some fields (history, naps) never wipes a day */
+  try{const gq=await db.collection('garmin').get();(gq.docs||[]).map(d=>d.data?d.data():d).sort((x,y)=>(x.at||'')<(y.at||'')?-1:1).forEach(x=>Object.entries(x.d||{}).forEach(([d,v])=>{G[d]=Object.assign(G[d]||{},v)}))}catch(e){}
   PUSH={};try{if(VIEW)PUSH=await fetch('push.json',{cache:'no-store'}).then(r=>r.ok?r.json():{});else{const px=await db.doc('push/main').get();PUSH=(px&&px.data?px.data():px)||{}}}catch(e){PUSH={}}
    FIX={};FIXP={};try{const fx=await db.doc('fix/main').get();const fd=fx&&fx.data?fx.data():fx;if(fd){Object.assign(FIX,fd.sleep||{});Object.assign(FIXP,fd.pending||{})}}catch(e){}
   for(const[d,h]of Object.entries(FIX)){const g=Object.assign({},G[d]||{},{sleepH:+h,fix:1});['deep','rem','light','awake'].forEach(k=>delete g[k]);G[d]=g}
   try{const ns=await db.collection('notes').get();NOTES={};(ns.docs||[]).map(d=>d.data?d.data():d).forEach(n=>{if(n&&n.k)NOTES[n.k]=n.t})}catch(e){}
-  C=cd||{};RAWW=((wd_&&wd_.rows)||[]).concat(iw).flatMap(c=>c.split(';')).filter(Boolean);parse(ad.rows.concat(ia),((wd_&&wd_.rows)||[]).concat(iw));A.forEach(a=>{try{a.st=structOf(a)}catch(e){a.st=null}a.kcal=a.sp==='W'?kcStr():(KC[a.date.slice(5)+' '+a.hour+'|'+a.sp]??null)});UPD=up;$('#upd').textContent=up?'עודכן '+fmtD(up):'סנכרון';{let s='';if(uts){const d=new Date(typeof uts==='object'&&uts.seconds?uts.seconds*1000:uts);if(!isNaN(d))s=d.getDate()+'.'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}$('#c-upd').textContent='סונכרן לאחרונה: '+(s||(up?fmtD(up):'לא ידוע'))}hasData();blocks();render();
+  C=cd||{};RAWW=((wd_&&wd_.rows)||[]).concat(iw).flatMap(c=>c.split(';')).filter(Boolean);parse(ad.rows.concat(ia),((wd_&&wd_.rows)||[]).concat(iw));A.forEach(a=>{try{a.st=structOf(a)}catch(e){a.st=null}a.kcal=a.sp==='W'?kcStr():(KC[a.date.slice(5)+' '+a.hour+'|'+a.sp]??null)});UPD=up;$('#upd').textContent=up?'עודכן '+fmtD(up):'סנכרון';{let s='';const ud=uts?new Date(typeof uts==='object'&&uts.seconds?uts.seconds*1000:uts):null;if(ud){const d=ud;if(!isNaN(d))s=d.getDate()+'.'+(d.getMonth()+1)+(/T23:59$/.test(String(uts))?'':' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))}$('#c-upd').textContent='סונכרן לאחרונה: '+(s||(up?fmtD(up):'לא ידוע'));SYNC_AT=s?ud:up?addD(pd(fullD(up)),1):null}hasData();blocks();render();
  }catch(e){console.error('load',e);noData('שגיאה בטעינת הנתונים',1)}finally{b.classList.remove('spin')}}
 /* manual sleep fixes: saved in fix/main {sleep:{date:hours},pending:{date:1}}, pushed to Intervals.icu (wellness sleepSecs + comment 'sleep fix') from the Mac app, so the shared site reads the same value */
 const PUSHPY='aW1wb3J0IGJhc2U2NCxqc29uLG9zLHN5cyx1cmxsaWIucmVxdWVzdAplbnY9e30KZm9yIGwgaW4gb3Blbihvcy5wYXRoLmV4cGFuZHVzZXIoJ34vLmNvbmZpZy9pbnRlcnZhbHMvLmVudicpKToKICAgIGlmICc9JyBpbiBsOgogICAgICAgIGssdj1sLnN0cmlwKCkuc3BsaXQoJz0nLDEpO2VudltrXT12LnN0cmlwKCkuc3RyaXAoJyJcJycpCmE9ZW52WydJTlRFUlZBTFNfQVRITEVURV9JRCddO2g9eydBdXRob3JpemF0aW9uJzonQmFzaWMgJytiYXNlNjQuYjY0ZW5jb2RlKCgnQVBJX0tFWTonK2VudlsnSU5URVJWQUxTX0FQSV9LRVknXSkuZW5jb2RlKCkpLmRlY29kZSgpLCdDb250ZW50LVR5cGUnOidhcHBsaWNhdGlvbi9qc29uJywnVXNlci1BZ2VudCc6J2lzcmFtYW4tc3luYy8xLjAnfQpvdXQ9e30KZm9yIGQsaHJzIGluIGpzb24ubG9hZHMoc3lzLmFyZ3ZbMV0pLml0ZW1zKCk6CiAgICB1PSdodHRwczovL2ludGVydmFscy5pY3UvYXBpL3YxL2F0aGxldGUvJXMvd2VsbG5lc3MvJXMnJShhLGQpCiAgICB0cnk6CiAgICAgICAgdz1qc29uLmxvYWRzKHVybGxpYi5yZXF1ZXN0LnVybG9wZW4odXJsbGliLnJlcXVlc3QuUmVxdWVzdCh1LGhlYWRlcnM9aCksdGltZW91dD0zMCkucmVhZCgpIG9yIGIne30nKQogICAgICAgIGM9dy5nZXQoJ2NvbW1lbnRzJykgb3IgJycKICAgICAgICBpZiAnc2xlZXAgZml4JyBub3QgaW4gYzogYz0oYysnXG4nIGlmIGMgZWxzZSAnJykrJ3NsZWVwIGZpeCAobWFudWFsKScKICAgICAgICBiPWpzb24uZHVtcHMoeydpZCc6ZCwnc2xlZXBTZWNzJzppbnQocm91bmQoZmxvYXQoaHJzKSozNjAwKSksJ2NvbW1lbnRzJzpjLCdsb2NrZWQnOlRydWV9KS5lbmNvZGUoKQogICAgICAgIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4odXJsbGliLnJlcXVlc3QuUmVxdWVzdCh1LGRhdGE9YixoZWFkZXJzPWgsbWV0aG9kPSdQVVQnKSx0aW1lb3V0PTMwKS5yZWFkKCk7b3V0W2RdPVRydWUKICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZToKICAgICAgICBvdXRbZF09c3RyKGUpWzo4MF0KcHJpbnQoanNvbi5kdW1wcyh7J29rJzpUcnVlLCdyJzpvdXR9KSkK';
 async function saveFix(add,pend,clear){const r=await db.doc('fix/main').get().catch(()=>null);const o=(r&&r.data?r.data():r)||{};const sl=Object.assign({},o.sleep||{},add||{}),pd=Object.assign({},o.pending||{},pend||{});(clear||[]).forEach(d=>delete pd[d]);await db.doc('fix/main').set({sleep:sl,pending:pd,at:new Date().toISOString()})}
-async function pushFix(){try{DESK=DESK||await claude.use('desktop')}catch(e){}if(VIEW||!db||!DESK||!DESK.childProcess)return null;const r0=await db.doc('fix/main').get().catch(()=>null);const o=(r0&&r0.data?r0.data():r0)||{};const P={};Object.keys(o.pending||{}).forEach(d=>{if((o.sleep||{})[d]!=null)P[d]=o.sleep[d]});if(!Object.keys(P).length)return 0;
+async function pushFix(){await getDesk();if(VIEW||!db||!DESK||!DESK.childProcess)return null;const r0=await db.doc('fix/main').get().catch(()=>null);const o=(r0&&r0.data?r0.data():r0)||{};const P={};Object.keys(o.pending||{}).forEach(d=>{if((o.sleep||{})[d]!=null)P[d]=o.sleep[d]});if(!Object.keys(P).length)return 0;
  const r=await DESK.childProcess.exec("$([ -x /opt/homebrew/bin/python3 ] && echo /opt/homebrew/bin/python3 || echo /usr/bin/python3) -I -c \"import base64;exec(base64.b64decode('"+PUSHPY+"'))\" '"+JSON.stringify(P)+"'",{cwd:'~/Developer/israman-app',timeout:60000});let j=null;try{j=JSON.parse(String(r.stdout||'').trim().split('\n').pop())}catch(e){}const done=j&&j.r?Object.keys(j.r).filter(d=>j.r[d]===true):[];if(done.length)await saveFix(null,null,done);return done.length}
 /* live sync: only in the installed Mac app, which can run sync/intervals_sync.py (key stays on disk) */
 async function liveSync(){
- try{DESK=DESK||await claude.use('desktop')}catch(e){}
+ await getDesk();
  if(!DESK||!DESK.childProcess||!db)return null;
- try{await pushFix()}catch(e){}
+ try{await pushFix()}catch(e){console.warn('pushFix',e)}
  const r=await DESK.childProcess.exec('$([ -x /opt/homebrew/bin/python3 ] && echo /opt/homebrew/bin/python3 || echo /usr/bin/python3) -I sync/intervals_sync.py 10',{cwd:'~/Developer/israman-app',timeout:90000});
  let o=null;try{o=JSON.parse(String(r.stdout||'').trim().split('\n').pop())}catch(e){}
  if(!o)throw new Error((r.stderr||'no output').slice(0,80));if(!o.ok)throw new Error(o.error||'error');
@@ -1612,12 +1673,13 @@ async function liveSync(){
  const now=new Date(),hh=n=>String(n).padStart(2,'0');
  try{const pr=await DESK.childProcess.exec('curl -s --max-time 15 https://jonathanshefer.github.io/israman-113/push.json',{timeout:20000});const pj=JSON.parse(String(pr.stdout||''));if(pj&&(pj.morning||pj.post)){await db.doc('push/main').set(pj);PUSH=pj}}catch(e){}
  await db.doc('inc/live').set({date:ymd(now)+'T'+hh(now.getHours())+':'+hh(now.getMinutes()),acts:o.acts||[],well:[well],syncedAt:now.toISOString()});
- if(o.streams)for(const [k,v] of Object.entries(o.streams)){try{await db.doc('streams/'+k.replace(/[^0-9A-Za-z]/g,'_')).set({k,h:v.h||null,v:v.v||null,w:v.w||null,syncedAt:now.toISOString()})}catch(e){}}
- if(o.kcal&&Object.keys(o.kcal).length){try{await db.doc('kcal/'+ymd(today)).set({m:o.kcal,at:now.toISOString()})}catch(e){}}
+ if(o.streams)for(const [k,v] of Object.entries(o.streams)){try{await db.doc('streams/'+k.replace(/[^0-9A-Za-z]/g,'_')).set({k,h:v.h||null,v:v.v||null,w:v.w||null,syncedAt:now.toISOString()})}catch(e){console.warn('streams write',e)}}
+ if(o.kcal&&Object.keys(o.kcal).length){try{await db.doc('kcal/'+ymd(today)).set({m:o.kcal,at:now.toISOString()})}catch(e){console.warn('kcal write',e)}}
  try{const g=await DESK.childProcess.exec('$([ -x /opt/homebrew/bin/python3 ] && echo /opt/homebrew/bin/python3 || echo /usr/bin/python3) -I sync/garmin_sync.py 3',{cwd:'~/Developer/israman-app',timeout:60000});const go=JSON.parse(String(g.stdout||'').trim().split('\n').pop());if(go&&go.ok&&go.d)await db.doc('garmin/live').set({d:go.d,at:now.toISOString()})}catch(e){}
  STR=null;STRP=null;
  if(o.laps&&Object.keys(o.laps).length)await db.doc('laps/live').set({rows:Object.entries(o.laps).map(([k,v])=>k+'#'+v),syncedAt:now.toISOString()});
  return (o.acts||[]).length}
+/* sync button: Mac app pulls Intervals now (liveSync), then reloads; browser and iPhone just reload */
 async function doSync(btn){btn.classList.add('spin');let n=null,err=null;
  try{n=await liveSync()}catch(e){err=e}
  await load();btn.classList.remove('spin');exportSnap();
@@ -1626,11 +1688,13 @@ async function doSync(btn){btn.classList.add('spin');let n=null,err=null;
 $('#sync').onclick=()=>doSync($('#sync'));
 $('#c-sync').onclick=()=>doSync($('#c-sync'));
 /* auto sync when the Mac app opens, at most every 2 hours */
-if(!VIEW)setTimeout(async()=>{let last=0;try{last=+localStorage.getItem('autoSync')||0}catch(e){}if(Date.now()-last<7200000)return;try{DESK=DESK||await claude.use('desktop')}catch(e){}if(!DESK||!DESK.childProcess)return;try{localStorage.setItem('autoSync',String(Date.now()))}catch(e){}doSync($('#sync'))},2500);
+if(!VIEW)setTimeout(async()=>{let last=0;try{last=+localStorage.getItem('autoSync')||0}catch(e){}if(Date.now()-last<7200000)return;await getDesk();if(!DESK||!DESK.childProcess)return;try{localStorage.setItem('autoSync',String(Date.now()))}catch(e){}doSync($('#sync'))},2500);
 route();
 (async()=>{await load();sub('fuel',r=>{FUEL=r.sort((a,b)=>a.ts-b.ts);renderFuel()});sub('stitch',r=>{ST=r.sort((a,b)=>a.ts-b.ts);renderSt()});sub('chat',r=>{r=r.filter(x=>x&&x.role&&typeof x.text==='string'&&x.ts);const ids=new Set(r.map(x=>x.ts));CHAT=[...r,...CHAT.filter(c=>!ids.has(c.ts))].sort((a,b)=>a.ts-b.ts);if(!busy&&cur==='coach')renderChat()});sub('answers',r=>{ANS={};r.forEach(x=>ANS[x.id]=x.a);if(cur==='coach')renderQs()})})();
 /* auto sync in the Mac app (Dock): on open, every 30 min, and when the window comes back; only once full-access is granted */
-let AUTO=0;async function autoSync(){if(VIEW||Date.now()-AUTO<25*60e3)return;try{DESK=DESK||await claude.use('desktop')}catch(e){}if(!DESK||!DESK.childProcess||!DESK.permissions)return;let st='';try{st=await DESK.permissions.state('full-access')}catch(e){}if(st!=='granted')return;AUTO=Date.now();const b=$('#sync');b.classList.add('spin');try{await liveSync();await load();exportSnap()}catch(e){console.error(e)}finally{b.classList.remove('spin')}}
+let AUTO=0;async function autoSync(){if(VIEW||Date.now()-AUTO<25*60e3)return;await getDesk();if(!DESK||!DESK.childProcess||!DESK.permissions)return;let st='';try{st=await DESK.permissions.state('full-access')}catch(e){}if(st!=='granted')return;AUTO=Date.now();const b=$('#sync');b.classList.add('spin');try{await liveSync();await load();exportSnap()}catch(e){console.error(e)}finally{b.classList.remove('spin')}}
+/* test hook, only with ?qa in the url: read-only view of the parsed data for test/spot.js */
+if(/[?&]qa\b/.test(location.search))window.__qa=()=>({A,DAYS,DM,G,readyScore,readyNow});
 setTimeout(autoSync,4000);setInterval(autoSync,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoSync()});
 }
 </script>

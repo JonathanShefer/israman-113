@@ -194,6 +194,32 @@ def test_record_survives_a_broken_file():
     M.record('morning', {'title': 'm', 'body': 'b'}, path, at='2026-12-12T07:00')
     assert json.load(open(path))['morning'][0]['title'] == 'm'
 
+def test_one_very_short_night_caps_at_64():
+    # 19.12.2026: 4.2 h and sleep score 62 still read 83 "high". Under 5 h is a sleep flag on its own.
+    data, g = snap(sl={0: 4.2}, garmin={TODAY.isoformat(): {'sleepH': 4.2, 'sleepScore': 62}})
+    r = M.ready(data, g, TODAY)
+    assert r['score'] <= 64 and 'שינה קצרה מאוד' in r['why'], r
+
+
+def test_five_hours_is_not_the_very_short_flag():
+    data, g = snap(sl={0: 5.2}, garmin={TODAY.isoformat(): {'sleepH': 5.2}})
+    r = M.ready(data, g, TODAY)
+    assert r['score'] == 88 and r['why'] == ['שינה קצרה'], r
+
+
+
+def test_hrv_far_above_normal_costs_5():
+    # 19.12.2026, Jonathan: an unusually high night HRV counts too (base mean + 1 SD), a small penalty, no flag.
+    data, g = snap(hrv={0: 60})
+    r = M.ready(data, g, TODAY)
+    assert r['score'] == 95 and r['why'] == ['HRV הלילה גבוה מהרגיל'], r
+
+
+def test_hrv_a_bit_high_is_normal():
+    data, g = snap(hrv={0: 51.5})
+    r = M.ready(data, g, TODAY)
+    assert r['score'] == 100, r
+
 if __name__ == '__main__':
     bad = 0
     for k, f in list(globals().items()):
