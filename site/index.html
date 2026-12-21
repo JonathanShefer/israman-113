@@ -739,6 +739,7 @@ body{background:radial-gradient(900px 760px at 100% 0,rgba(232,120,60,.15),trans
 .sxl button.rl:hover,.sxl button.rl.on{background:rgba(243,245,249,.1);color:var(--ink)}
 .sxl button.rl.off{opacity:.35}
 /* tables like Intervals: unit under the header, numbers right-aligned in tabular figures, zebra, key column bold */
+.deepr{gap:8px}.deepr p,.deepr li{font-size:14px;line-height:1.6;color:var(--ink-2);margin:0}.deepr b{color:var(--ink)}.deepr .dph{margin:14px 0 2px;color:var(--ink)}.deepr .dpl{margin:0;padding-inline-start:20px;display:grid;gap:6px}.deepr code{font-size:12.5px;color:var(--ink-3)}.deepr .dpi{display:block;width:100%;height:auto;border-radius:12px;background:var(--sxbg)}.deepr .sxt td{white-space:nowrap}
 .sxtw{border-radius:12px;box-shadow:inset 0 0 0 1px rgba(243,245,249,.12);background:var(--sxbg);overflow-x:auto}
 .sxt{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
 .sxt th{position:sticky;top:0;font:600 12px/1.25 var(--text);color:var(--ink-2);text-align:right;padding:8px 12px 7px;background:rgba(243,245,249,.07);white-space:nowrap;vertical-align:bottom}
@@ -1651,6 +1652,24 @@ const engMonth=ym=>{if(!(ym in ENG.m))ENG.m[ym]=engDoc('engine/m/'+ym).then(v=>{
 const engThr=()=>{if(ENG.thr===undefined)ENG.thr=engDoc('engine/thr').then(v=>v&&v.today?v.today:null);return ENG.thr};
 const engSer=id=>{if(!(id in ENG.s))ENG.s[id]=engDoc('engine/s/'+id).then(v=>v&&v.s&&v.step_s?v:null);return ENG.s[id]};
 const SPK={B:'bike',R:'run',S:'swim'};
+/* super-analysis reports (docs/analysis, sync/engine/export_analysis.py): the site reads analysis/ files; the app reads db deepa/<id> and deepi/<id>_<n>, written by liveSync. No report = no tab */
+const deepImgs=md=>[...new Set([...md.matchAll(/!\[[^\]]*\]\(img\/([^)\s]+)\)/g)].map(m=>m[1]))];
+const DEEP={i:undefined,r:{}};
+const deepFor=id=>{if(!(id in DEEP.r))DEEP.r[id]=(async()=>{try{
+ if(VIEW){if(DEEP.i===undefined)DEEP.i=fetch('analysis/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));const e=(await DEEP.i)[id];if(!e)return null;const r=await fetch('analysis/'+e.md,{cache:'no-store'});return r.ok?{md:await r.text(),img:n=>'analysis/img/'+n}:null}
+ if(!db)return null;const g=async p=>{const d=await db.doc(p).get().catch(()=>null);return d&&d.exists!==false?(d.data?d.data():d):null};const v=await g('deepa/'+id);if(!v||!v.md)return null;
+ const src={};await Promise.all(deepImgs(v.md).map(async(nm,n)=>{const x=await g('deepi/'+id+'_'+n);if(x&&x.name===nm&&/^data:image\//.test(x.src||''))src[nm]=x.src}));return{md:v.md,img:n=>src[n]}}catch(e){return null}})();return DEEP.r[id]};
+/* safe markdown: every text piece goes through esc(); headings, paragraphs, lists, bold, code, tables (app table style, own scroll box), images */
+const mdInl=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+function mdHtml(md,img){const L=md.split('\n'),o=[],LI=/^\s*([-*]|\d+\.)\s+/,IM=/^\s*!\[([^\]]*)\]\(img\/([^)\s]+)\)/;let i=0,m;
+ while(i<L.length){const l=L[i];if(!l.trim()){i++;continue}
+  if(m=/^(#{1,4})\s+(.*)/.exec(l)){const h=Math.min(m[1].length+2,5);o.push('<h'+h+' class="dph">'+mdInl(m[2])+'</h'+h+'>');i++;continue}
+  if(m=IM.exec(l)){const u=img(m[2]);if(u)o.push('<img class="dpi" loading="lazy" decoding="async" alt="'+esc(m[1])+'" src="'+esc(u)+'">');i++;continue}
+  if(/^\s*\|/.test(l)){const R=[];while(i<L.length&&/^\s*\|/.test(L[i]))R.push(L[i++]);const rows=R.filter(r=>!/^\s*\|[\s:|-]+\|?\s*$/.test(r)).map(r=>r.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));if(!rows.length)continue;
+   o.push('<div class="scroll sxtw"><table class="sxt"><thead><tr>'+rows[0].map(c=>'<th>'+mdInl(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+r.map(c=>'<td>'+mdInl(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');continue}
+  if(LI.test(l)){const ol=/^\s*\d/.test(l),R=[];while(i<L.length&&LI.test(L[i]))R.push(L[i++].replace(LI,''));const t=ol?'ol':'ul';o.push('<'+t+' class="dpl">'+R.map(x=>'<li>'+mdInl(x)+'</li>').join('')+'</'+t+'>');continue}
+  const P=[];while(i<L.length&&L[i].trim()&&!/^(#{1,4}\s|\s*\|)/.test(L[i])&&!LI.test(L[i])&&!IM.test(L[i]))P.push(L[i++]);o.push('<p>'+mdInl(P.join(' '))+'</p>')}
+ return o.join('')}
 async function engFor(a){const L=await engMonth(a.date.slice(0,7));const sp=SPK[a.sp];if(!L||!sp)return null;
  const c=L.filter(x=>x&&x.d===a.date&&x.sp===sp&&!x.merged_into&&x.h),H=+a.hour;
  return c.find(x=>+x.h.slice(0,2)===H)||c.find(x=>{const s=+x.h.slice(0,2)+(+x.h.slice(3,5))/60;return s<=H+.99&&H<s+(x.el||0)/3600+.01})||null}
@@ -2473,8 +2492,9 @@ async function sxCompare(a,s,th,ser,sm,host){const pool=(await engPool(a,12)).fi
 /* fill the window: kind sentence, header strip, tabs, compare button, and the folded "expand" block; does nothing when there is no engine summary */
 async function engDrawer(a){ENG.cur=a.id;const host=$('#d-eng');if(!host||a.sp==='W'||a.imp)return;
  const s=await engFor(a);if(!s||ENG.cur!==a.id||!$('#d-eng'))return;
- const[th,ser]=await Promise.all([engThr(),engSer(s.id)]);if(ENG.cur!==a.id||!$('#d-eng'))return;
- const sm=innerWidth<768;let tabs;try{tabs=eTabs(a,s,th,ser,sm).map(t=>[t[0],t[1]()]).filter(t=>t[1].h).slice(0,4)}catch(e){console.error(e);return}if(tabs.length<1)return;
+ const[th,ser,dr]=await Promise.all([engThr(),engSer(s.id),deepFor(s.id)]);if(ENG.cur!==a.id||!$('#d-eng'))return;
+ const sm=innerWidth<768;let tabs;try{tabs=eTabs(a,s,th,ser,sm).map(t=>[t[0],t[1]()]).filter(t=>t[1].h).slice(0,4)}catch(e){console.error(e);return}
+ if(dr)tabs.push(['סופר ניתוח',{h:'<section class="sxsec deepr" dir="rtl">'+mdHtml(dr.md,dr.img)+'</section>'}]);if(tabs.length<1)return;
  const k=engKind(s,th,ser);if(k&&$('#d-kind'))$('#d-kind').innerHTML=T(k);{const tg=engTag(s,ser),el=$('#d-xtra .bd.c');if(el){if(tg){el.innerHTML=T(tg);el.setAttribute('dir','rtl')}else el.remove()}}if(s.gi&&$('#d-fix .dl'))$('#d-fix .dl').insertAdjacentHTML('beforeend','<span class="gichip" title="'+esc('סימנת בטן בהערה של הריצה')+'">'+T('בטן')+'</span>');
  {const w=$('#d-cmpw');if(w)w.remove();const kv=document.querySelector('#d-body .kv');if(kv)kv.remove()}
  const ids=tabs.map((t,i)=>'et-t'+i),cell=(l,v,u,x)=>v==null||v===''?'':'<div'+(x?' class="'+(x===2?'xp':'xs')+'"':'')+'><small>'+T(l)+'</small><b>'+N(v)+(u?' <small style="display:inline">'+T(u)+'</small>':'')+'</b></div>';
@@ -3060,6 +3080,14 @@ async function liveSync(){
  /* engine docs (sync/engine/pipeline.py --sync): own try, own 90 s limit; any failure leaves everything as before */
  try{const py=await DESK.childProcess.exec('[ -x /opt/anaconda3/bin/python3 ] && /opt/anaconda3/bin/python3 -I sync/engine/pipeline.py --sync 10',{cwd:'~/Developer/israman-app',timeout:90000});const eo=JSON.parse(String(py.stdout||'').trim().split('\n').pop());
   if(eo&&eo.ok){const at=now.toISOString();for(const[ym,list]of Object.entries(eo.months||{}))await db.doc(engP('engine/m/'+ym)).set({s:list,at});if(eo.thr)await db.doc('engine/thr').set(eo.thr);for(const[id,sr]of Object.entries(eo.series||{}))await db.doc(engP('engine/s/'+id)).set(sr);ENG.m={};ENG.s={};ENG.thr=undefined}}catch(e){}
+ /* super-analysis reports: the site's analysis/ files into db deepa/<id> {md,v,date,sport,at} and deepi/<id>_<n> {name,src}; images first, deepa last (its v marks it complete); own try, a failure leaves everything as before */
+ try{const G='https://jonathanshefer.github.io/israman-113/analysis/',ok=x=>/^[A-Za-z0-9_.-]+$/.test(x||''),cx=c=>DESK.childProcess.exec(c,{timeout:30000}).then(r=>String(r.stdout||''));
+  const ix=JSON.parse(await cx('curl -sf --max-time 15 '+G+'index.json'))||{};
+  for(const[id,e]of Object.entries(ix)){if(!ok(id)||!e||!ok(e.md))continue;const d=await db.doc('deepa/'+id).get().catch(()=>null),v=d&&d.exists!==false&&(d.data?d.data():d);if(v&&v.v===e.v)continue;
+   const md=await cx('curl -sf --max-time 15 '+G+e.md);if(md.length<50)continue;const nm=deepImgs(md);
+   for(let n=0;n<nm.length;n++){if(!ok(nm[n]))continue;const b=(await cx('curl -sf --max-time 15 '+G+'img/'+nm[n]+' | base64')).replace(/\s/g,'');if(b&&b.length<=240*1024)await db.doc('deepi/'+id+'_'+n).set({name:nm[n],src:'data:image/jpeg;base64,'+b})}
+   await db.doc('deepa/'+id).set({md,v:e.v,date:e.date||null,sport:e.sport||null,at:now.toISOString()})}
+  DEEP.r={}}catch(e){}
  STR=null;STRP=null;
  if(o.laps&&Object.keys(o.laps).length)await db.doc('laps/live').set({rows:Object.entries(o.laps).map(([k,v])=>k+'#'+v),syncedAt:now.toISOString()});
  return (o.acts||[]).length}
