@@ -1645,7 +1645,8 @@ const engMissTxt=m=>{const p=m.includes('power'),h=m.includes('hr');return(p&&h?
 const ENG={m:{},s:{},thr:undefined,cur:null};
 /* db docs need an even number of path segments (odd = collection): engine/m/X and engine/s/X live at engm/X and engs/X */
 const engP=p=>p.replace(/^engine\/([ms])\//,'eng$1/');
-const engDoc=async p=>{try{if(!db)return null;const d=await db.doc(engP(p)).get();if(!d||d.exists===false)return null;return(d.data?d.data():d)||null}catch(e){return null}};
+const engFile=async p=>{if(!VIEW)return null;try{const r=await fetch('eng/'+engP(p).replace('/','-')+'.json',{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}};/* site: engine docs are files (sync/engine/export_site.py) */
+const engDoc=async p=>{try{if(!db)return await engFile(p);const d=await db.doc(engP(p)).get();if(!d||d.exists===false)return await engFile(p);return(d.data?d.data():d)||await engFile(p)}catch(e){return await engFile(p)}};
 const engMonth=ym=>{if(!(ym in ENG.m))ENG.m[ym]=engDoc('engine/m/'+ym).then(v=>{const L=v&&(Array.isArray(v)?v:v.s);return Array.isArray(L)&&L.length&&L[0]&&L[0].d?L:null});return ENG.m[ym]};
 const engThr=()=>{if(ENG.thr===undefined)ENG.thr=engDoc('engine/thr').then(v=>v&&v.today?v.today:null);return ENG.thr};
 const engSer=id=>{if(!(id in ENG.s))ENG.s[id]=engDoc('engine/s/'+id).then(v=>v&&v.s&&v.step_s?v:null);return ENG.s[id]};
