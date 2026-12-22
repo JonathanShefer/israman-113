@@ -22,6 +22,8 @@ def build(data, garmin, today):
     d = today.isoformat()
     rows = [DM[k] for k in sorted(DM) if k <= d and DM[k]['ctl'] is not None and DM[k]['atl'] is not None][-42:]
     rd = mn.ready(data, garmin, today) or {}
+    if len(rd.get('miss') or []) >= 3:   # 22.12: today's row has load only (no HRV, resting HR or sleep yet): '-' on the watch, like the app and the widget, never 100
+        rd = {}
     last = DM.get(d) or DM.get(mn.add(d, -1)) or {}
     bm, bs = last.get('bm'), last.get('bs')
     done = ''.join(sorted({a['sp'] for a in mn.acts(data) if a['date'] == d}))
