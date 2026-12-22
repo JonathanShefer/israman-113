@@ -192,10 +192,17 @@ def reps(s, LAPS):
     """Work reps: consecutive W laps with no R between are one rep; a slow leading W lap over 5' is the warm-up."""
     L = laps_of(s, LAPS)
     spd = lambda l: l['W'] if s['sp'] == 'B' else (l['m'] / l['sec'] if l['m'] else None)
-    while L and L[0]['w'] and L[0]['sec'] > 300:
+    while L and L[0]['w'] and (s['sp'] == 'R' or L[0]['sec'] > 300):
         rest = [spd(l) for l in L[1:] if l['w'] and spd(l)]
         if rest and spd(L[0]) is not None and spd(L[0]) < .85 * med(rest):
             L = L[1:]
+        else:
+            break
+    # 22.12: the easy run home after the last rest is marked work too (21.12: a 9th "rep" at 6:51)
+    while s['sp'] == 'R' and len(L) > 2 and L[-1]['w']:
+        rest = [spd(l) for l in L[:-1] if l['w'] and spd(l)]
+        if len(rest) > 1 and (spd(L[-1]) is None or spd(L[-1]) < .85 * med(rest)):
+            L = L[:-1]
         else:
             break
     out, cur = [], None

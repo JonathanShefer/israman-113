@@ -326,6 +326,10 @@ def main():
         IF = IF / 100.0 if IF is not None else None
         z = a.get('icu_hr_zone_times')
         spd = a.get('average_speed') or 0
+        # 22.12: a run's pace = moving time over distance, as the session window. average_speed counts standing rests in some runs
+        # (21.12: 5:45 instead of 5:10)
+        if sp == 'R' and a.get('moving_time') and a.get('distance'):
+            spd = a['distance'] / a['moving_time']
         pace = ''
         if spd > 0 and sp == 'R':
             pace = str(rint(1000 / spd))
