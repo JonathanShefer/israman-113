@@ -236,7 +236,7 @@ th.s.on.asc::after{content:" ↑"}
 .wo .wt{font:600 13px/1.3 var(--text);text-wrap:balance}
 .wo .wm{font:500 12px/1.3 var(--display);color:var(--ink-2);font-variant-numeric:tabular-nums}
 .wo .wm{display:flex;flex-wrap:wrap;gap:0 10px}.wo .wm>span{white-space:nowrap}/* loop N6: two values a line, whole or on the next line, never cut */
-@media(max-width:760px){#t-sess .nm{min-width:150px}}
+.nm2{display:none}@media(max-width:760px){/* loop N10: on the phone the name sits under the type, not in a column cut at the edge */#t-sess .nm,#t-sess th[data-k=name]{display:none}#t-sess td:nth-child(3){min-width:calc(100vw - 210px);box-sizing:border-box}#t-sess .nm2{display:block;max-width:150px;white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.35;color:var(--ink-3)}}
 @media(min-width:761px){.wo .wm{font-size:11.5px;column-gap:7px;justify-content:space-between}}
 .wpd{visibility:hidden}/* loop N6: the engine name is on its way: an empty place, never the old name first */
 .wo svg{width:100%;height:16px;display:block;margin-top:2px}
@@ -736,7 +736,7 @@ body{background:radial-gradient(900px 760px at 100% 0,rgba(232,120,60,.15),trans
 .sxtip .r b{font:700 13px var(--display);font-variant-numeric:tabular-nums;color:var(--ink);direction:ltr;white-space:nowrap}
 /* loop 9: value = number, then unit, in Hebrew reading order: the number is an LTR isolate on the right, a Hebrew unit after it on the left */
 .sxtip .r b.vb{direction:rtl;unicode-bidi:isolate}.sxtip .vn{direction:ltr;unicode-bidi:isolate}.sxtip .vu{font:500 11.5px var(--text);color:var(--ink-2)}
-.sxtip .r span{white-space:nowrap}
+.sxtip .r span{white-space:nowrap}.sxtip .rm em{font-style:normal}.sxtip:not(.pin) .rm{margin-top:4px;padding-top:4px;border-top:1px solid rgba(243,245,249,.16)}
 @media (max-width:767px){.sxtip{min-width:0;max-width:164px;padding:6px 8px;font-size:11.5px}.sxtip .r{gap:8px}.sxtip .t{font-size:12px}.sxtip .r b{font-size:12px}.sxix svg text{font-size:11px}}
 .sxtip .r b.na{font:500 12px var(--text);color:var(--ink-3);direction:rtl;display:block;margin:0}
 .sxl{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-2);margin:0 2px 2px}
@@ -789,7 +789,7 @@ body{background:radial-gradient(900px 760px at 100% 0,rgba(232,120,60,.15),trans
 .sxbb .ax b{display:block;color:var(--ink);font-weight:700}
 .sxbb .rw .tr{overflow:visible}.sxbb .rw .tr s:first-child{border-radius:5px 0 0 5px}.sxbb .rw .tr s:last-of-type{border-radius:0 5px 5px 0}
 .zbar2{display:flex;height:30px;border-radius:7px;overflow:hidden;gap:2px;direction:ltr;box-shadow:0 0 0 1px rgba(243,245,249,.13)}
-.zbar2 s{display:flex;align-items:center;justify-content:center;text-decoration:none;font:700 12.5px var(--display);color:#fff;white-space:nowrap;overflow:hidden;min-width:2px}
+.zbar2 s{display:flex;gap:.35em;align-items:center;justify-content:center;text-decoration:none;font:700 12.5px var(--display);color:#fff;white-space:nowrap;overflow:hidden;min-width:2px}
 .zbar2.sm{height:22px}
 .sxkv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .sxkv>div{background:var(--sxbg);border-radius:12px;padding:10px 12px;box-shadow:inset 0 0 0 1px rgba(243,245,249,.12)}
@@ -1075,10 +1075,10 @@ body{background:radial-gradient(900px 760px at 100% 0,rgba(232,120,60,.15),trans
  .d-lead{font-size:17px;margin-top:12px}
  .tlrow{gap:6px 12px}.tlrow .sxchips{gap:6px 5px}.tlrow .sxchip{font-size:12px;padding:0 8px;letter-spacing:-.02em}
  .sxt th small,.sxiv td small,.sxiv th small,.fr b small,.sxkv small,.sxall small{font-size:11px}
- .sxtip.pin{min-height:0;align-content:flex-start;row-gap:2px;column-gap:10px}
+ .sxtip.pin{min-height:0;align-content:flex-start;row-gap:0;column-gap:10px;padding:4px 10px 3px}
  .sxtip.pin.idle .t{font:700 12.5px var(--display);color:var(--ink)}
  .sxtip.pin .r>span{font-size:11.5px;gap:4px}.sxtip.pin .r .vu{display:none}
- .sxtip.pin .hint{font-size:12px;color:var(--ink-3)}
+ .sxtip.pin .hint{font-size:12.5px;color:var(--ink-2)}.sxtip.pin.idle{align-content:center;background:none;box-shadow:none}
 }
 @media(prefers-reduced-motion:reduce){.tlrow .sxchip{transition:none}}
 /* ===== loop N4: home tiles. Readiness leads, seven equal quiet tiles; number, word, last days ===== */
@@ -1115,7 +1115,11 @@ body{background:radial-gradient(900px 760px at 100% 0,rgba(232,120,60,.15),trans
 #kpis .kpi:active,#kpis2 .kpi:active{background:rgba(38,43,54,.8)!important}
 #kpis .kpi:focus-visible,#kpis2 .kpi:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:12px}
 #kpis .kpi.open,#kpis2 .kpi.open{box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tc) 55%,transparent)!important}
-#kpis:has(.open),#kpis2:has(.open){align-items:start}
+/* loop N10, desktop: the details open as a layer under the tile, over the page, so no neighbour moves and no hole opens */
+@media (min-width:1081px){.card.kpi.open{z-index:6;overflow:visible!important}#kpis:has(.open){z-index:7}#kpis2:has(.open){position:relative;z-index:6}
+.card.kpi.open>.kx{position:absolute;top:calc(100% + 6px);inset-inline-start:0;width:max(100%,340px);box-sizing:border-box;margin:0;padding:12px 16px 14px;border:0;border-radius:12px!important;background:#141820;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tc) 45%,transparent),0 18px 44px rgba(0,0,0,.6)}
+#kpis>.kpi.open:last-child>.kx,#kpis2>.kpi.open:last-child>.kx{inset-inline:auto 0}}
+@media (max-width:1080px){#kpis:has(.open),#kpis2:has(.open){align-items:start}}
 .kpi.open .kx{animation:kxin .18s ease-out}@keyframes kxin{from{opacity:0}}
 @media (max-width:1080px){#kpis,#kpis2,#kpis2:not(:has(>.kpi:nth-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))}#kpis [data-kpi=ready]{grid-column:1/-1}#kpis2>.kpi:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:760px){#kpis,#kpis2{gap:10px}#kpis2{margin-top:10px!important}
@@ -1717,7 +1721,7 @@ const GL={easy:[[100,.35]],recovery:[[100,.22]],endur:[[100,.45]],swim_easy:[[10
 function glyph(a){let p=GL[a.cat];if(!p&&['intervals','vo2','thr','swim_int','long_int'].includes(a.cat)){const hi=a.cat==='long_int'?.7:a.cat==='thr'?.8:.95,n=a.cat==='long_int'?3:6,w=a.cat==='long_int'?18:8,g=a.cat==='long_int'?6:3;p=[[14,.3]];for(let k=0;k<n;k++)p.push([w,hi],[g,.28]);p.push([100-14-n*(w+g),.3])}
  if(a.cat==='brick')p=[[64,.55,'B'],[36,.6,'R']];p=p||[[100,.4]];let x=0,s='';p.forEach(q=>{const h=Math.max(2,q[1]*16);s+=`<rect x="${x}" y="${16-h}" width="${Math.max(.5,q[0]-.8)}" height="${h}" rx="1" fill="${SPC[q[2]||a.sp]}" opacity="${.45+q[1]*.5}"/>`;x+=q[0]});return`<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`}
 /* ===== loop N6: a session card says what the window says. Source: the engine month summary (engPick), the same rules as engLead / engKind in a short form ===== */
-const WOS={};let woT=0;/* the pace of a run in the list = moving time over distance, as in the window (the source's own average counts some of the standing time) */const runP=a=>{const s=a.sp==='R'&&WOS[a.id];return s&&s.mv&&s.dist&&!(s.ids&&s.ids.length>1)?s.mv/s.dist*1000:a.pace};/* last known summary per session: a sync clears the months, the names stay */
+const WOS={};let woT=0;/* the pace of a run in the list = moving time over distance, as in the window (the source's own average counts some of the standing time) */const runP=a=>{if(a.sp==='S'){/* loop N10: a swim's pace = the window header's */const w=WOS[a.id];return(w&&swP(w))||a.pace}const s=a.sp==='R'&&WOS[a.id];return s&&s.mv&&s.dist&&!(s.ids&&s.ids.length>1)?s.mv/s.dist*1000:a.pace};/* last known summary per session: a sync clears the months, the names stay */
 const woOld=a=>a.st&&a.st.fam!=='steady'&&a.st.fam!=='swim_cont'?a.st.label.split(' ב-')[0]:(CAT[a.cat]||a.name);
 /* {s: summary or null, wait: its month is still loading} */
 function woEng(a){const p=ENG.m[a.date.slice(0,7)];if(p&&p.L!==undefined)return{s:WOS[a.id]=engPick(p.L,a)};return a.id in WOS?{s:WOS[a.id]}:{s:null,wait:1}}
@@ -1726,7 +1730,8 @@ function woSpan(a,s){const el=s.el||s.mv||a.min*60;if(!(s.ids&&s.ids.length>1))r
  const t=i===L.length-1?Math.max(0,el-d):sum(L.slice(0,i).map(x=>x.min*60));return[t,t+d,1]}
 const woPart=(a,s)=>A.filter(x=>x.date===a.date&&x.sp===a.sp&&engPick([s],x)).sort((x,y)=>x.hour-y.hour).indexOf(a);
 /* {t: name, n: rep count when the name states one, b: [start, seconds] of the work blocks, x: [from, to], c: climb} */
-function woName(a,s){const k=s.k,x=woSpan(a,s),part=!!x[2],inn=(t,d)=>!part||t>=x[0]-300&&t+d<=x[1]+300,md=v=>{const m=v.length?avg(v):0;return m&&v.every(q=>Math.abs(q-m)<=m*.1)?m:null},o={x,k},mn=d=>d<60?Math.round(d)+" ש'":d%60<8||d%60>52||d>=300?Math.round(d/60)+" דק'":mmss(d)+" דק'";
+function woName(a,s){const o=woName0(a,s);/* loop N10: two files of one ride always say which part */if(o&&s.sp==='bike'&&o.x[2]&&!/חלק \d/.test(o.t))o.t+=', חלק '+(woPart(a,s)+1);return o}
+function woName0(a,s){const k=s.k,x=woSpan(a,s),part=!!x[2],inn=(t,d)=>!part||t>=x[0]-300&&t+d<=x[1]+300,md=v=>{const m=v.length?avg(v):0;return m&&v.every(q=>Math.abs(q-m)<=m*.1)?m:null},o={x,k},mn=d=>d<60?Math.round(d)+" ש'":d%60<8||d%60>52||d>=300?Math.round(d/60)+" דק'":mmss(d)+" דק'";
  if(k==='excluded')return null;
  if(s.sp==='swim'){const L=s.st||[],G={};let c=0;L.forEach(r=>{(G[r[1]]=G[r[1]]||[]).push([c,r[2]]);c+=r[2]+(r[4]||0)});o.x=[0,c||1];const M=Object.entries(G).sort((p,q)=>q[1].length*q[0]-p[1].length*p[0])[0];
   if(M&&M[1].length>1&&M[1].length*M[0]>=sum(L.map(r=>r[1]))*.35)return{...o,t:M[1].length+' x '+M[0]+" מ'",n:M[1].length,b:M[1]};return{...o,t:'שחייה בסטים'}}
@@ -1756,9 +1761,9 @@ const woIn=(a,v)=>`<span class="wt${v.wait?' wpd':''}">${T(v.t)}</span><span cla
 const woReps=v=>v.o&&v.o.n&&!v.wait?` data-reps="${v.o.n}"`:'';
 /* load the months on screen once and fill the names in place (focus and scroll stay); after 1.5 s without an answer the old names show */
 function woLoad(){const on=()=>[...document.querySelectorAll('#s-cal .wo[data-id],#t-sess tr[data-id]')].map(e=>[e,A.find(a=>a.id===e.dataset.id)]).filter(q=>q[1]&&SPK[q[1].sp]),
-  fill=late=>on().forEach(([e,a])=>{const v=woView(a);if(v.wait&&!late)return;v.wait=0;if(e.tagName==='TR'){const c=e.querySelector('.wtl');c.innerHTML=T(v.t);c.classList.remove('wpd')}else{e.innerHTML=woIn(a,v);if(v.o&&v.o.n)e.dataset.reps=v.o.n;else delete e.dataset.reps}});
- const M=[...new Set(on().map(q=>q[1].date.slice(0,7)))].filter(m=>!ENG.m[m]||ENG.m[m].L===undefined);if(!M.length)return;const id=++woT;
- M.forEach(m=>engMonth(m).then(()=>fill()));setTimeout(()=>{if(id===woT&&M.some(m=>!ENG.m[m]||ENG.m[m].L===undefined))fill(1)},1500)}
+  fill=late=>on().forEach(([e,a])=>{const v=woView(a);if(v.wait&&!late)return;v.wait=0;if(e.tagName==='TR'){const c=e.querySelector('.wtl');c.innerHTML=T(v.t);c.classList.remove('wpd');const q=e.querySelector('.lpc');if(q){q.textContent=lPace(a);e.querySelector('.lkm').textContent=lKm(a)}}else{e.innerHTML=woIn(a,v);if(v.o&&v.o.n)e.dataset.reps=v.o.n;else delete e.dataset.reps}});
+ /* sorted by pace: every month in the list counts, and the order is made again once they are in */const byP=sMode==='list'&&sortK==='int',M=[...new Set((byP?FILT:on().map(q=>q[1])).map(a=>a.date.slice(0,7)))].filter(m=>!ENG.m[m]||ENG.m[m].L===undefined);if(!M.length)return;const id=++woT;
+ const LD=M.map(m=>engMonth(m).then(()=>fill()));if(byP)Promise.all(LD).then(()=>{if(id===woT&&sMode==='list'&&sortK==='int'){FILT.forEach(a=>{if(SPK[a.sp])woEng(a)});sessions()}});setTimeout(()=>{if(id===woT&&M.some(m=>!ENG.m[m]||ENG.m[m].L===undefined))fill(1)},1500)}
 let sMode='cal',wLim=8;
 /* sessions: Intervals-style week rows Sunday to Saturday, one card per session, week summary card */
 function calView(){const[b0,e]=blkRange();const sun=d=>addS(d,-wd(d));let w=sun(lastDay());const first=sun(b0);const W=[];while(w>=first&&W.length<wLim){W.push(w);w=addS(w,-7)}
@@ -1772,17 +1777,19 @@ function calView(){const[b0,e]=blkRange();const sun=d=>addS(d,-wd(d));let w=sun(
  $('#s-cal').innerHTML=html;woLoad();const more=w>=first;$('#s-more').style.display=more?'':'none';$('#s-more').textContent='עוד שבועות';
  $('#s-count').innerHTML=T(`${W.length} שבועות אחרונים בתקופה`)}
 /* sessions: calendar or sortable list mode with the side filters */
+const lKm=a=>{const w=a.sp==='S'&&WOS[a.id];return w&&w.dist?(w.dist/1000).toFixed(2):a.km?(+a.km).toFixed(a.sp==='S'?2:1):''},lPace=a=>a.sp==='B'?(a.np?a.np+'W':''):runP(a)?pace(runP(a))+(a.sp==='S'?'/100':''):'',
+ /* loop N10: a name keeps the direction of its first letter */nmB=s=>{s=String(s??'');const m=/[A-Za-z\u0590-\u05ff]/.exec(s);return'<bdi dir="'+(m&&/[A-Za-z]/.test(m[0])?'ltr':'rtl')+'">'+esc(s)+'</bdi>'};
 function sessions(){
  if(sMode==="cal"){$("#s-cal").hidden=false;$("#s-list").hidden=true;calView();return}$("#s-cal").hidden=true;$("#s-list").hidden=false;$("#s-more").textContent="עוד אימונים";
  const q=F.q.trim().toLowerCase();FILT=A.filter(a=>inBlk(a.date)&&a.sp!=='W'&&(!F.sp.size||F.sp.has(a.sp))&&(!F.cat.size||F.cat.has(a.cat))&&(F.env==='all'||(F.env==='in')===!!(a.v||a.sp==='S'||a.sp==='W'))&&(!F.key||KEY.has(a.cat))&&(!q||(a.name||'').toLowerCase().includes(q)||(CAT[a.cat]||'').includes(q)));
- const kv=a=>sortK==='int'?(a.sp==='B'?a.np:a.pace?1e4-runP(a):null):sortK==='date'?a.date+a.hour:a[sortK];
+ const kv=a=>sortK==='int'?(a.sp==='B'?a.np:runP(a)?1e4-runP(a):null):sortK==='date'?a.date+a.hour:a[sortK];
  FILT.sort((a,b)=>{const x=kv(a),y=kv(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return(x<y?-1:x>y?1:0)*(sortAsc?1:-1)});
  const mxM=Math.max(1,...FILT.map(a=>a.min)),mxL=Math.max(1,...FILT.map(a=>a.L));
  const dcB=d=>d==null?'':`<span class="bd ${d<5&&d>-5?'g':Math.abs(d)<=10?'y':'r'}"><bdi dir="ltr">${d>0?'+':''}${d}%</bdi></span>`;
  const mk=a=>a.mark==='peak'?'<span class="bd c" title="שיא: יעילות או עומס בין הגבוהים מסוגו">▲ שיא</span>':a.mark==='anom'?'<span class="bd r" title="חריג: דופק נסחף או יעילות נמוכה מהרגיל">▼ חריג</span>':'';
  $('#t-sess').innerHTML='<thead><tr>'+COLS.map(c=>`<th class="${c[2]||''} ${c[0]!=='mark'?'s':''} ${sortK===c[0]?'on':''} ${sortK===c[0]&&sortAsc?'asc':''}" data-k="${c[0]}" ${c[0]==='name'||c[0]==='IF'||c[0]==='tp'?'':''}>${T(c[1])}</th>`).join('')+'</tr></thead><tbody>'+
-  FILT.slice(0,lim).map(a=>`<tr tabindex="0" data-id="${a.id}"><td class="num" style="white-space:nowrap">${WS[wd(a.date)]} ${fmtD(a.date)}</td><td><span class="sp"><i style="background:${SPC[a.sp]}"></i>${SP[a.sp]}</span></td><td style="white-space:nowrap">${(v=>`<span class="wtl${v.wait?' wpd':''}">${T(v.t)}</span>`)(woView(a))}${a.imp?' <span class="bd m" title="לא נרשם, נוסף לפי השגרה">משוער</span>':''}</td><td class="nm">${T(a.name)}</td>`+
-  `<td class="n"><span class="mb"><bdi dir="ltr">${hm(a.min/60)}</bdi><s style="width:${Math.max(3,a.min/mxM*46)}px;--c:${SPC[a.sp]}"></s></span></td><td class="n">${a.km?a.km:''}</td><td class="n">${a.sp==='B'?(a.np?a.np+'W':''):a.pace?pace(runP(a))+(a.sp==='S'?'/100':''):''}</td><td class="n">${a.hr||''}</td>`+
+  FILT.slice(0,lim).map(a=>`<tr tabindex="0" data-id="${a.id}"><td class="num" style="white-space:nowrap">${WS[wd(a.date)]} ${fmtD(a.date)}</td><td><span class="sp"><i style="background:${SPC[a.sp]}"></i>${SP[a.sp]}</span></td><td style="white-space:nowrap">${(v=>`<span class="wtl${v.wait?' wpd':''}">${T(v.t)}</span>`)(woView(a))}${a.imp?' <span class="bd m" title="לא נרשם, נוסף לפי השגרה">משוער</span>':''}<small class="nm2">${nmB(a.name)}</small></td><td class="nm">${nmB(a.name)}</td>`+
+  `<td class="n"><span class="mb"><bdi dir="ltr">${hm(a.min/60)}</bdi><s style="width:${Math.max(3,a.min/mxM*46)}px;--c:${SPC[a.sp]}"></s></span></td><td class="n"><span class="lkm">${lKm(a)}</span></td><td class="n"><span class="lpc">${lPace(a)}</span></td><td class="n">${a.hr||''}</td>`+
   `<td class="n"><span class="mb"><bdi dir="ltr">${Math.round(a.L)}</bdi><s style="width:${Math.max(3,a.L/mxL*46)}px;--c:var(--cyan)"></s></span></td><td class="n">${a.IF||''}</td><td class="n">${dcB(a.dc)}</td><td class="n">${a.tp!=null?a.tp+'°':''}</td><td>${mk(a)}</td></tr>`).join('')+'</tbody>';woLoad();
  const hs=sum(FILT.map(a=>a.min))/60;$('#s-count').innerHTML=T(`${FILT.length} אימונים · ${hm(hs)} שעות · עומס ${Math.round(sum(FILT.map(a=>a.L)))}`);
  $('#s-more').style.display=FILT.length>lim?'':'none';
@@ -2009,7 +2016,7 @@ function engLead(s,th,ser,finding){const sp=s.sp,k=s.k,isB=sp==='bike',S=ser&&se
   if(M&&M.length>1&&M.length*M[0][1]>=tot*.35){const y=M.map(r=>r[3]).filter(v=>v!=null),t=y.length>1?repTrend(y,3):null,ok=t&&Math.max(...y)<=1.4*Math.min(...y);
    return'עיקר השחייה: '+M.length+' חזרות של '+M[0][1]+" מ'"+(ok?' בקצב '+rg(y,mmss)+' ל-100'+(t.d?', '+(t.d>0?'האט ב-'+t.d:'השתפר ב-'+(-t.d))+' שניות':t.w<=5?', הקצב נשמר':''):'')+hrT(mean(M,5))}
   return'שחייה של '+Math.round(s.dist)+" מ'"+(s.p?' בקצב '+mmss(s.p)+' ל-100':'')+hrT(s.hr)}
- const hh=S&&st?halves(S.hr,st):null,hd=hh?Math.round(hh[1]-hh[0]):0,hT=Math.abs(hd)>=3?(hd>0?'גבוה':'נמוך')+' ב-'+Math.abs(hd):'',two=(a,same)=>a?', ובחצי השני '+a+(hT?' והדופק '+hT:''):same+(hT?', ובחצי השני הדופק '+hT:'');
+ const hh=S&&st?halves(S.hr,st):null,hd=hh?Math.round(hh[1]-hh[0]):0,hT=Math.abs(hd)>=3?(hd>0?'גבוה':'נמוך')+' ב-'+Math.abs(hd)+' פעימות':'',two=(a,same)=>a?', ובחצי השני '+a+(hT?' והדופק '+hT:''):same+(hT?', ובחצי השני הדופק '+hT:'');
  if(isB){const cl=(s.cl||[]).slice().sort((x,y)=>y[1]-x[1])[0],sg=(s.seg||[]).slice().sort((x,y)=>y[1]-x[1])[0],SP=((ser&&ser.x&&ser.x.sg)||[]).filter(g=>g[1]==='s').flatMap(g=>g[4]&&g[4].length?g[4]:[g[2]]).map(r=>r[7]).filter(Boolean);
   if(k==='intervals')return engKind(s,th,ser).replace(/^אימון חזרות: /,'')+(SP.length?' עד '+Math.max(...SP)+' וואט':'')+(()=>{/* review N3: heart rate of the efforts, not of the ride */const W=((ser&&ser.x&&ser.x.sg)||[]).filter(g=>g[1]==='w'||g[1]==='m').flatMap(g=>g[4]&&g[4].length?g[4]:[g[2]]).filter(r=>r&&r[4]);return W.length?', דופק '+Math.round(sum(W.map(r=>r[4]*r[2]))/sum(W.map(r=>r[2])))+' במאמצים':''})();
   if(cl&&cl[9]>=900)return'העלייה '+(s.cl.length>1?'הארוכה':'')+(s.cl.length>1?'':'המרכזית')+': '+r1(cl[1]/1000)+' ק"מ'+(cl[3]!=null?' בשיפוע '+cl[3]+'%':'')+', '+sxFtime(cl[9])+(cl[9]<3600?" דק'":' שעות')+(cl[4]?' ב-'+cl[4]+' וואט':'')+hrT(cl[6]);
@@ -2112,6 +2119,7 @@ const rcPct=(r,th)=>{const vm=th&&th.run_pace&&th.run_pace.value_ms;let p=r[5];i
 const isReps=s=>!!s&&(!!(s.rp&&s.rp.length>1)||['intervals','fartlek','broken_tempo'].includes(s.k));
 /* seconds above a value, from the engine's 1-unit counts of the raw seconds (series doc tz: {h|p:[first value,[seconds]]}); null on an old doc */
 const secOver=(ser,k,v)=>{const q=ser&&ser.tz&&ser.tz[k];return q&&v?sum(q[1].filter((_,i)=>q[0]+i>v)):null};
+const hillTags=s=>{const k={u:0,d:0};/* loop 9: each hill named in order (עלייה 1, ירידה 1), with its length and grade */return s.pt.filter(p=>p[0]!=='f'&&p[1]!=null&&p[2]).map(p=>{const nm=(p[0]==='u'?'עלייה ':'ירידה ')+(k[p[0]]=(k[p[0]]||0)+1),ln=p[3]>=1000?r1(p[3]/1000)+' ק"מ':Math.round(p[3])+" מ'";return{a:p[1],b:p[1]+p[2],l:nm+' · '+ln+(p[6]!=null?' · '+Math.abs(p[6])+'%':''),s:nm}})};
 /* the tab bodies; each returns html (or '' to hide the tab) */
 function eTabs(a,s,th,ser,sm){const sp=s.sp,T_=[],isR=sp==='run',isB=sp==='bike',z=s.z||{},C0=sxCol(sp);
  const S=ser?ser.s:null;
@@ -2132,7 +2140,9 @@ function eTabs(a,s,th,ser,sm){const sp=s.sp,T_=[],isR=sp==='run',isB=sp==='bike'
  const t1=()=>{const R=repsOf(),nrep=s.rp&&s.rp.length>1?s.rp.length:0,segsI0=ser?sxSegs(s,ser,th):null;let finding;
   const nbk=isB&&s.rp?s.rp.filter(r=>r[8]):[],rpP=isB&&s.rp?s.rp.filter(r=>!r[8]):s.rp||[];
   const egF=isB&&nrep?engSets(s,ser,th):null;
-  if(egF){const L=egF.slice().sort((x,y)=>y.n*y.d-x.n*x.d)[0],V=L.V.filter(v=>v!=null);finding=chipTxt(egF)+(V.length<2?'':', '+(repTrend(V,5).d||Math.max(...V)-Math.min(...V)>10?powTr(V,'ההספק ב-'+L.n+' החזרות של '+(L.d<60?Math.round(L.d)+" ש'":mmss(Math.round(L.d)))):'ההספק נשמר'))}
+  if(egF){const L=egF.slice().sort((x,y)=>y.n*y.d-x.n*x.d)[0],V=L.V.filter(v=>v!=null);/* loop N10: sprints that fill a block are said with the block, and the trend names its reps */const MB=((ser.x&&ser.x.sg)||[]).filter(g=>g[1]==='m'&&g[4]&&g[4].length>1&&s.rp.some(r=>r[8]&&Math.abs(r[1]-g[2][1])<=30&&Math.abs(r[2]-g[2][2])<=30)),mb=egF.map(x=>[x,MB.find(g=>g[4].length===x.n&&Math.abs(avg(g[4].map(r=>r[2]))-x.d)<=2)]).find(q=>q[1]&&q[0]!==L&&q[0].d<=40);
+   if(mb)finding=chipTxt(egF.filter(x=>x!==mb[0]))+', ו'+bkW([[0,0,mb[1][2][2]]])+' עם '+mb[0].n+' ספרינטים של '+Math.round(mb[0].d)+" ש'"+(V.length<2?'':', '+powTr(V,'ההספק ב-'+L.n+' החזרות של '+(L.d<60?Math.round(L.d)+" ש'":mmss(Math.round(L.d)))));
+   else finding=chipTxt(egF)+(V.length<2?'':', '+(repTrend(V,5).d||Math.max(...V)-Math.min(...V)>10?powTr(V,'ההספק ב-'+L.n+' החזרות של '+(L.d<60?Math.round(L.d)+" ש'":mmss(Math.round(L.d)))):'ההספק נשמר'))}
   else if(nrep&&nbk.length){finding=bkW(nbk)+(rpP.length?' ו-'+rpP.length+' חזרות':'')+(rpP.length<2?'':', '+powTr(rpP.map(r=>r[3]),'ההספק בחזרות'))}
   else if(nrep&&!isB&&rSets(s,ser&&ser.x)){/* boss H loop 33: sets are compared set with set (same distance), never rep 1 with the last rep of another set */const S=rSets(s,ser&&ser.x);let i=0;const P=S.map(g=>{const L=s.rp.slice(i,i+=g.n);return sum(L.map(r=>r[3]))/L.length}),txt=setTxt(S);
    if(txt.includes(' סטים של ')){const d=Math.round(P[P.length-1]-P[0]);finding=txt+', '+(Math.abs(d)<=3?'הקצב נשמר בין הסטים':(S.length===2?'הסט השני ':'הסט האחרון ')+(d>0?'איטי':'מהיר')+' ב-'+Math.abs(d)+' שניות לק"מ מהראשון')}else finding=txt}
@@ -2155,10 +2165,10 @@ function eTabs(a,s,th,ser,sm){const sp=s.sp,T_=[],isR=sp==='run',isB=sp==='bike'
   const tst=isR&&s.k==='test'?engKind(s,th,ser).split('. ').slice(1).join('. '):'';
   return{h:'<h3 class="d-lead" data-lead>'+T(lead)+'</h3><!--xtra-->'+nhNote+(tst?'<p class="small cap">'+T(tst)+'</p>':'')+(ser?sxSec('','<div class="tlrow">'+sxChips(X_,segsI,s)+lg+'</div><div id="et-tl" data-tl></div>',capM?[noBx(capM[0]),noBx(capM[1]),capM[2]]:noBx(cap)):'')+'<div id="et-ef-host"></div>'+(segsI?sxSec(nrep?'החזרות וכל הקטעים':'הקטעים','<div id="et-iv"></div>',(nrep?'המספרים הם החזרות, כמו בגרף ובלשונית מול הספים. ':'')+(gAdj.length?'עצימות מתוקנת לשיפוע ב'+(gAdj.length===nrep?'כל החזרות':(gAdj.length===1?'חזרה ':'חזרות מס\' ')+gAdj.join(', '))+', הקצב הוא האמיתי. ':'')+'כל שורה היא קטע. "הכול" מראה גם מנוחות וחימום. מסמנים שורה והיא נשארת מודגשת בגרף.'+(isB?' מומנט: כמה חזק לחצת על הדוושה.':'')):'')+(!segsI||isR&&!nrep?rowsHTML():'')+flatWalk+(ser?sxFields(a,s,X_,th):''),after:async host=>{
    if(segsI&&$('#et-iv'))sxIvTable(segsI,sp,$('#et-iv'));
-   if(ser){const tl=$('#et-tl'),Pn=sxPanels2(s,ser,th,sm),SG=(segsI||R.map(r=>({n:r.n,a:r.a,b:r.b,k:'w',bx:r.bx}))).filter(q=>!q.nobox).filter((q,_,L)=>!(q.tag!=='c'&&q.b-q.a<60&&L.some(c=>c.tag==='c'&&c.bx&&c.a<=q.a&&q.b<=c.b)));/* boss H loop 8 (review-3 1.4): inside a climb box no mark under 60 s; its efforts stay in the table */const CHP=isB&&s.cl&&s.cl.length?s.cl.filter(c=>c[11]!=null&&c[9]).map((c,i)=>({a:c[11],b:c[11]+c[9],l:'עלייה '+(i+1)+' · '+c[3]+'%',s:'עלייה '+(i+1)})):isR&&!nrep&&s.pt&&s.pt.length?(()=>{const k={u:0,d:0};/* loop 9: each hill named in order (עלייה 1, ירידה 1), with its length and grade */return s.pt.filter(p=>p[0]!=='f'&&p[1]!=null&&p[2]).map(p=>{const nm=(p[0]==='u'?'עלייה ':'ירידה ')+(k[p[0]]=(k[p[0]]||0)+1),ln=p[3]>=1000?r1(p[3]/1000)+' ק"מ':Math.round(p[3])+" מ'";return{a:p[1],b:p[1]+p[2],l:nm+' · '+ln+(p[6]!=null?' · '+Math.abs(p[6])+'%':''),s:nm}})})():null;
+   if(ser){const tl=$('#et-tl'),Pn=sxPanels2(s,ser,th,sm),SG=(segsI||R.map(r=>({n:r.n,a:r.a,b:r.b,k:'w',bx:r.bx}))).filter(q=>!q.nobox).filter((q,_,L)=>!(q.tag!=='c'&&q.b-q.a<60&&L.some(c=>c.tag==='c'&&c.bx&&c.a<=q.a&&q.b<=c.b)));/* boss H loop 8 (review-3 1.4): inside a climb box no mark under 60 s; its efforts stay in the table */const CHP=isB&&s.cl&&s.cl.length?s.cl.filter(c=>c[11]!=null&&c[9]).map((c,i)=>({a:c[11],b:c[11]+c[9],l:'עלייה '+(i+1)+' · '+c[3]+'%',s:'עלייה '+(i+1)})):isR&&!nrep&&s.pt&&s.pt.length?hillTags(s):null;
     /* loop 12 (review-5 1.4): swim sets (same length, rests under 90 s, as swimSets) get a light border on the strip */
     const GR=s.sp==='swim'&&s.st&&s.st.length>1?(()=>{const Q=SG.filter(q=>q.n>0).sort((x,y)=>x.a-y.a);if(Q.length!==s.st.length)return null;const G=[];s.st.forEach((r,i)=>{const g=G[G.length-1],pr=s.st[i-1];if(g&&g.m===r[1]&&pr&&(pr[4]||0)<=90){g.b=Q[i].b;g.c++}else G.push({m:r[1],a:Q[i].a,b:Q[i].b,c:1})});return G.filter(g=>g.c>1)})():null;
-    if(tl&&Pn.length>1)sxTL2(tl,{step:ser.step_s,segs:SG,groups:GR,noIdle:s.sp==='swim',col:C0,panels:Pn,word:nrep?'חזרה':'קטע',noRest:isB,chips:CHP,chipNote:isR&&nrep?'בריצת חזרות השיפוע של כל חזרה בטבלה למטה':isR&&!(CHP&&CHP.length)?'אין בריצה הזו עליות או ירידות ארוכות':null,aria:lead+'. '+cap});else if(tl)tl.closest('section').remove()}
+    if(tl&&Pn.length>1)sxTL2(tl,{step:ser.step_s,segs:SG,groups:GR,col:C0,panels:Pn,word:nrep?'חזרה':'קטע',noRest:isB,chips:CHP,chipNote:isR&&nrep?'בריצת חזרות השיפוע של כל חזרה בטבלה למטה':isR&&!(CHP&&CHP.length)?'אין בריצה הזו עליות או ירידות ארוכות':null,aria:lead+'. '+cap});else if(tl)tl.closest('section').remove()}
    if(isB&&ser&&!nrep&&!(s.cl&&s.cl.length)&&(s.mv||0)>=3600&&(s.k==='steady'||s.k==='long'))eSteady(a,s,ser,$('#et-ef-host'));
    /* loop N5 (20, 21): nothing on a rep session; no drift when it is zero or less; an uneven ride (normalized 10% over average) has halves that cannot be compared */
    if(isB&&!isReps(s)&&s.dec&&!Array.isArray(s.dec)&&s.dec.v!=null&&(s.mv||0)>=5400){const v=s.dec.v,un=X_&&X_.f&&X_.f.vi>=1.1,dt=v<=0?'הדופק לא נסחף לאורך הרכיבה.':un?'בחצי השני יצאו '+v+'% פחות וואט לכל פעימה, אבל החצאים היו שונים. לכן זה לא מדד לסחיפת דופק.':'הדופק נסחף ב-'+v+'% לאורך הרכיבה. מתחת ל-5% נחשב יציב.';
@@ -2185,8 +2195,8 @@ function eTabs(a,s,th,ser,sm){const sp=s.sp,T_=[],isR=sp==='run',isB=sp==='bike'
   else if(sp==='swim'&&SGn.length>1)Rr=SGn.filter(q=>q.row[7]&&!(q.bx||[]).some(b=>b[0]==='תרגיל')).map(q=>[String(q.n),swCss()*q.row[7]/100,q.a]);
   else if(sp==='swim'&&s.st)Rr=s.st.filter(r=>r[3]&&r[1]>=25).map(r=>[String(r[0]),swCss()/r[3]*100]);
   const lt1p=isB&&ftp?SXLT1.bike/ftp*100:isR&&vm?1000/SXLT1.run/vm*100:null;
-  if(Rr.length&&lt1p&&Rr.every(r=>r[1]<lt1p)){rsec+=sxSec('כל '+(unit==='החזרות'?'החזרות':'הקטעים')+' מתחת לסף האירובי','<p class="sxone">'+Rr.map(r=>'<span>'+N(r[0])+': <b>'+N(Math.round(r[1])+'%')+'</b></span>').join(' · ')+'</p>','באחוזים מ'+(isB?'כוח':'קצב')+' הסף. הסף האירובי ('+(isB?SXLT1.bike+' וואט':mmss(SXLT1.run)+' לק"מ')+') הוא הערכה.');Rr=[]}
-  if(Rr.length>6&&Rr.every(r=>r[1]<=100)){const w1=unit==='החזרות'?'חזרה':'קטע',mx=Rr.reduce((m,r)=>r[1]>m[1]?r:m,Rr[0]);rsec+=sxSec('אף '+w1+' לא מעל הסף','<p class="sxone">'+T('הכי קרוב: '+w1+' '+mx[0]+', ')+N(Math.round(mx[1])+'%')+T(' מהסף. ')+Rr.map(r=>'<span>'+N(r[0])+': <b>'+N(Math.round(r[1])+'%')+'</b></span>').join(' · ')+'</p><details class="deep"><summary>'+T('כל '+unit+' על פס הספים')+'</summary>'+sxThrBars(Rr,sp,th)+'</details>','באחוזים מ'+(isB?'כוח':'קצב')+' הסף.');Rr=[]}
+  if(Rr.length&&lt1p&&Rr.every(r=>r[1]<lt1p)){rsec+=sxSec('כל '+(unit==='החזרות'?'החזרות':'הקטעים')+' מתחת לסף האירובי','<p class="sxone">'+Rr.map(r=>'<span>'+T(unit==='החזרות'?'חזרה ':'קטע ')+N(r[0])+' <b>'+N(Math.round(r[1])+'%')+'</b></span>').join(' · ')+'</p>','באחוזים מ'+(isB?'כוח':'קצב')+' הסף. הסף האירובי ('+(isB?SXLT1.bike+' וואט':mmss(SXLT1.run)+' לק"מ')+') הוא הערכה.');Rr=[]}
+  if(Rr.length>6&&Rr.every(r=>r[1]<=100)){const w1=unit==='החזרות'?'חזרה':'קטע',mx=Rr.reduce((m,r)=>r[1]>m[1]?r:m,Rr[0]);rsec+=sxSec('אף '+w1+' לא מעל הסף','<p class="sxone">'+T('הכי קרוב: '+w1+' '+mx[0]+', ')+N(Math.round(mx[1])+'%')+T(' מהסף')+(sm||Rr.length>12?T('. ')+Rr.map(r=>'<span>'+T(w1+' ')+N(r[0])+' <b>'+N(Math.round(r[1])+'%')+'</b></span>').join(' · ')+'</p><details class="deep"><summary>'+T('כל '+unit+' על פס הספים')+'</summary>'+sxThrBars(Rr,sp,th)+'</details>':/* loop N10: on a desktop the bars themselves, not a list and an empty column */'</p>'+sxThrBars(Rr,sp,th)),'באחוזים מ'+(isB?'כוח':'קצב')+' הסף.');Rr=[]}
   if(Rr.length){const over=Rr.filter(r=>r[1]>100).length;rsec+=sxSec(over+' מתוך '+Rr.length+' '+unit+' מעל הסף',sxThrBars(Rr,sp,th),['כל נקודה היא '+(unit==='החזרות'?'חזרה':'קטע')+', והקו הלבן הוא הסף שלך: מעליו קשה יותר ממה שמחזיקים בערך שעה.',(isR?'באחוזים מהקצב בסף, לפי הקצב המתוקן לעליות. ':'')+'הסף האירובי הוא הערכה: בריצה 5:03 לק"מ, ברכיבה 190-200 וואט.'])}
   /* boss H loop 2 (B3): the tab opens with the session against the SAME thresholds as the home block (engine/thr), then reps and zones side by side */
   {const L=[],ov=Rr.length?Rr.filter(r=>r[1]>100).length:null;
@@ -2235,7 +2245,9 @@ function eTabs(a,s,th,ser,sm){const sp=s.sp,T_=[],isR=sp==='run',isB=sp==='bike'
   if(!s.bk&&hills)T_.push(['עליות והליכה',()=>{let o='';const rows=terr(),up=pt.find(p=>p[0]==='u');
    if(rows.length>=2)o+=sxSec(up?'בעליות הקצב ירד ל-'+mmss(up[4])+', הקצב המתוקן '+mmss(up[5]):'שטוח, עלייה, ירידה',sxTable([{h:'',key:1},{h:'מרחק',u:'ק"מ'},{h:'זמן',u:'דקות'},{h:'קצב',u:'לק"מ',key:1},{h:'קצב מתוקן לעליות',u:'לק"מ'},{h:'דופק',u:'פעימות'}],rows),'כך עלייה לא נראית כמו יום איטי');
    if(wk.sh!=null){const w=Math.round(wk.sh*100);o+=sxSec((100-w)+'% ריצה, '+w+'% הליכה','<div class="zbar2" role="img" aria-label="'+esc((100-w)+'% ריצה, '+w+'% הליכה')+'"><s style="flex:'+(100-w)+';background:color-mix(in oklab,var(--dc) 70%,#0d1015)">'+(100-w>=10?T('ריצה')+' '+N((100-w)+'%'):'')+'</s><s style="flex:'+Math.max(w,.5)+';background:#59627a">'+(w>=10?T('הליכה')+' '+N(w+'%'):'')+'</s></div>','איפה הלכת. בריצה עם הליכה מתוכננת זה חלק מהאימון')}
-   return{h:o}}]);
+   /* loop N10: the ground itself under the numbers, so the tab is not two small tables and a hole */const HP=ser&&pt.length?sxPanels2(s,ser,th,sm).filter((p,i)=>i===0||p.nm==='גובה'):[],hp=HP.length>1&&HP[1].v.some(v=>v!=null);
+   if(hp)o+=sxSec('איפה זה היה','<div id="et-hl"></div>','הקצב למעלה (בלבן: מתוקן לעליות), הגובה למטה. התוויות הן העליות והירידות שבטבלה.');
+   return{h:o,after:hp?()=>{const e=$('#et-hl');if(e)sxTL2(e,{step:ser.step_s,segs:[],col:C0,panels:HP,chips:hillTags(s),aria:'הקצב והגובה לאורך הריצה, והעליות והירידות'})}:null}}]);
   if((s.fm&&Object.keys(s.fm).length)||(ser&&ser.pt&&ser.pt.length>8))T_.push(['צורת ריצה',()=>sxForm(a,s,th,ser,sm)])}
  return T_}
 /* the 4 pedalling views: force vs pedal speed per rep, cadence per grade against the research and his own band */
@@ -2429,7 +2441,7 @@ function tkStep(lo,hi,want,pace,rnd){const C=pace?[5,10,15,20,30,60,120,300]:(()
 /* Hebrew inside an svg text (a left-to-right line) keeps its own order */const rtlT=t=>/[\u0590-\u05ff]/.test(t)?'\u2067'+t+'\u2069':t;
 /* the session timeline, Intervals style: stacked panels on one time axis, segment boxes on top, numbered strip and chips below, one crosshair and tooltip */
 function sxTL2(host,o){const NS='http://www.w3.org/2000/svg';host.innerHTML='';host.classList.add('sxc','sxix');host.setAttribute('data-hscroll','');
- const wrap=document.createElement('div');wrap.className='sxsc';const s=document.createElementNS(NS,'svg');s.setAttribute('role','img');s.setAttribute('aria-label',o.aria||'גרף');const tip=document.createElement('div');tip.className='sxtip';wrap.append(s,tip);host.append(wrap);if(o.chipNote){const cn=document.createElement('p');cn.className='chipnote';cn.textContent=o.chipNote;host.append(cn)}
+ const wrap=document.createElement('div');wrap.className='sxsc';const s=document.createElementNS(NS,'svg');s.setAttribute('role','img');s.setAttribute('aria-label',o.aria||'גרף');const tip=document.createElement('div');tip.className='sxtip';tip.setAttribute('data-readout','');tip.dataset.mode='idle';wrap.append(s,tip);host.append(wrap);if(o.chipNote){const cn=document.createElement('p');cn.className='chipnote';cn.textContent=o.chipNote;host.append(cn)}
  const P=o.panels,st=o.step,n=Math.max(...P.map(p=>p.v.length)),tmax=Math.max(1,(n-1)*st),i0=(()=>{/* the first minutes may hold a stray sample, then nothing for a long time */const on=i=>P.some(p=>p.v[i]!=null);let i=0,last=0,at=0;for(;i<n;i++)if(on(i)){if((i-last)*st>300&&last*st<180)at=i;last=i;if(i*st>=180&&at<i)break}return at})(),t0=i0*st,R=o.segs||[],uid=++SXID;let G=null,hl=null;
  if(t0){const cn=document.createElement('p');cn.className='chipnote';cn.innerHTML=T('ב-'+Math.round(t0/60)+' הדקות הראשונות אין נתונים, הגרף מתחיל אחריהן');host.append(cn)}
  /* the height left for the drawing from the chart's top to the bottom of the window, measured without the opening scale */const roomH=()=>{const bd=host.closest('#d-body'),dr=host.closest('.drawer');if(!bd)return 0;const k=dr&&dr.offsetWidth?dr.getBoundingClientRect().width/dr.offsetWidth:1,y=(host.getBoundingClientRect().top-bd.getBoundingClientRect().top)/k+bd.scrollTop;return bd.clientHeight-y-(host.offsetHeight-wrap.offsetHeight)-10};
@@ -2441,7 +2453,13 @@ function sxTL2(host,o){const NS='http://www.w3.org/2000/svg';host.innerHTML='';h
   if(sm){const cx=NR.map(r=>(X(r.a)+X(r.b))/2),hw=NR.map(r=>r.cnt>1?17:9),ok=f=>{let p=null;return cx.every((v,i)=>{if(!f[i])return true;const g=p==null||v-cx[p]>=hw[i]+hw[p]+2;p=i;return g})};let k=1,f=SHN;for(;k<=NR.length;k++){f=NR.map((_,i)=>i%k===0?1:0);if(ok(f))break}
    if(k>NR.length){let p=null;f=cx.map(v=>{if(p==null||v-p>=20){p=v;return 1}return 0})}else if(k>1){const j=NR.length-1;if(!f[j]){let p=null;cx.forEach((v,i)=>{if(f[i]&&i<j)p=v});if(p==null||cx[j]-p>=20)f[j]=1}}
    f.forEach((v,i)=>{SHN[i]=v;lane.push(0)});if(NR.length)last.push(0)}
-  else NR.forEach(r=>{const cx=(X(r.a)+X(r.b))/2;let L=last.findIndex(v=>cx-v>=20);if(L<0)L=last.length<4?last.length:last.indexOf(Math.min(...last));lane.push(L);last[L]=cx});const nl=Math.max(1,last.length),SH=R.length&&!sm?6+nl*18:0,CH=o.chips&&o.chips.length?o.chips:null,rest=axh+SH+(CH?26:0)+4;
+  else NR.forEach(r=>{const cx=(X(r.a)+X(r.b))/2;let L=last.findIndex(v=>cx-v>=20);if(L<0)L=last.length<4?last.length:last.indexOf(Math.min(...last));lane.push(L);last[L]=cx});const nl=Math.max(1,last.length),SH=R.length&&!sm?6+nl*18:0,CH=o.chips&&o.chips.length?o.chips:null;
+  /* loop N10: every climb has a tag and no two tags touch. In order: the name inside its bar, the name beside it, both on the first free row; when two rows are full, the number alone */
+  const cw=t=>t.length*6.3+10,GL=[],GM=(CH||[]).map(c=>{const xb0=X(c.b),w=Math.min(W-2,Math.max(18,xb0-X(c.a))),xa=Math.max(1,Math.min(X(c.a),W-1-w)),sh=c.s||c.l,n=(/^ירידה/.test(sh)?'↓':/^עלייה/.test(sh)&&CH.some(q=>/^ירידה/.test(q.s||''))?'↑':'')+((sh.match(/\d+/)||[''])[0]),nw=Math.max(18,cw(n)),nx=Math.max(1,Math.min(xa+w/2-nw/2,W-1-nw)),tx=cw(c.l)<=w?c.l:cw(sh)<=w?sh:null,
+    O=tx?[{lo:xa,hi:xa+w,tx}]:[{lo:xa,hi:xa+w+4+cw(sh),side:'r'},{lo:xa-4-cw(sh),hi:xa+w,side:'l'}],free=(q,L)=>q.lo>=0&&q.hi<=W-1&&!(GL[L]||[]).some(z=>q.lo<z[1]+3&&z[0]<q.hi+3);
+   let g=null;for(let L=0;L<2&&!g;L++)for(const q of O)if(free(q,L)){g={...q,L};break}
+   if(!g){const q={lo:nx,hi:nx+nw,num:n};let L=0;while(!free(q,L)&&L<8)L++;g={...q,L}}
+   (GL[g.L]=GL[g.L]||[]).push([g.lo,g.hi]);return{...g,xa:g.num?nx:xa,w:g.num?nw:w,sh,full:c.l}}),rest=axh+SH+(CH?4+22*GL.length:0)+4;
   /* loop N3: on a desktop the lanes share the height left in the window (main lane and heart rate 20% taller), 70 px at least */{const wt=P.map((p,k)=>big(p,k)?1.2:1),un=sm?0:Math.max(innerHeight<820?46:70,Math.min(230,(roomH()-top-rest)/sum(wt)));PH=P.map((p,k)=>sm?(big(p,k)?84:60):Math.floor(un*wt[k]));let ac=top;PH.forEach(h=>{ac+=LH;OFF.push(ac);ac+=h});yEnd=ac}const H=yEnd+rest;
   wrap.style.width=W+'px';G={pl,iw,W,X,sm,pan:[]};let g='<defs>';
   P.forEach((p,k)=>{if(p.zfill)g+='<clipPath id="zc'+uid+'_'+k+'"><rect x="'+pl+'" y="'+OFF[k]+'" width="'+iw+'" height="'+PH[k]+'"/></clipPath>'});g+='</defs>';
@@ -2484,14 +2502,10 @@ function sxTL2(host,o){const NS='http://www.w3.org/2000/svg';host.innerHTML='';h
   if(R.length){const yn=sm?bxh+3:yEnd+axh+5;if(NR.length)g+='<text class="ln" x="'+(pl-4)+'" y="'+(yn+11.5)+'" text-anchor="end" font-size="11" fill="#c3cad6" style="font-family:var(--text)">'+esc(o.word||'קטע')+'</text>';if(!sm)R.forEach(r=>{const xa=X(r.a),xb=X(r.b);g+='<rect x="'+xa+'" y="'+(yEnd+axh)+'" width="'+Math.max(2,xb-xa)+'" height="3" rx="1.5" fill="'+(r.k==='w'?(o.col||'#fff'):'#7aa2c8')+'" opacity="'+(r.k==='w'?.75:.45)+'"/>'});
    NR.forEach((r,i)=>{const cx=(X(r.a)+X(r.b))/2,y=yn+lane[i]*18;g+='<g data-sn="'+r.n+'" data-repn="'+r.n+'" data-a="'+Math.round(r.a)+'"'+(SHN[i]?'':' class="skip" visibility="hidden"')+'><rect x="'+(cx-(r.cnt>1?17:9))+'" y="'+y+'" width="'+(r.cnt>1?34:18)+'" height="15" rx="4" fill="#0a0d12" stroke="rgba(243,245,249,.55)"/><text x="'+cx+'" y="'+(y+11.5)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">'+(r.cnt>1?r.n+'×'+r.cnt:r.n)+'</text></g>'})}
   /* hill and climb pills: the full name when it fits inside, else the short name inside or beside; never outside the chart box (clamped after drawing) */
-  if(CH){const y=yEnd+axh+SH+2,cw=t=>t.length*6.3+10,ts='font-size:11px;font-family:var(--text)';
-   /* loop 11, phone: a pill too narrow for its name is a thin line (never an empty box) and its name goes to the free side, away from every other pill and name */
-   const GM=CH.map(c=>{const xb0=X(c.b),w=Math.min(W-2,Math.max(18,xb0-X(c.a))),xa=Math.max(1,Math.min(X(c.a),W-1-w)),sh=c.s||c.l;return{xa,w,sh,tx:cw(c.l)<=w?c.l:cw(sh)<=w?sh:null}}),occ=GM.map(m=>[m.xa,m.xa+m.w]),free=(a,b)=>a>=2&&b<=W-2&&!occ.some(o=>a<o[1]+2&&o[0]<b+2);
-   GM.forEach(m=>{if(!sm||m.tx)return;const c=cw(m.sh),R=m.xa+m.w+4,Lx=m.xa-4;if(free(R,R+c)){m.side='r';occ.push([R,R+c])}else if(free(Lx-c,Lx)){m.side='l';occ.push([Lx-c,Lx])}else{m.side='c';const n=(m.sh.match(/\d+/)||[''])[0];m.num=n}});
-   GM.forEach(m=>{const{xa,w,sh,tx}=m;if(sm&&!tx)g+='<line class="cpl" x1="'+xa+'" x2="'+(xa+w)+'" y1="'+(y+9)+'" y2="'+(y+9)+'" stroke="rgba(243,245,249,.55)" stroke-width="3" stroke-linecap="round"/>';else g+='<rect class="cpr" x="'+xa+'" y="'+y+'" width="'+w+'" height="18" rx="5" fill="rgba(243,245,249,.07)" stroke="rgba(243,245,249,.22)"/>';
-    if(tx)g+='<text class="cpt" x="'+(xa+w/2)+'" y="'+(y+13)+'" text-anchor="middle" fill="#dfe4ec" style="'+ts+'">'+esc('\u200f'+tx+'\u200f')+'</text>';
-    else if(sm&&m.side==='c')g+='<text class="cpt" x="'+(xa+w/2)+'" y="'+(y+13)+'" text-anchor="middle" fill="#dfe4ec" style="'+ts+'">'+esc('\u200f'+(m.num||sh)+'\u200f')+'</text>';
-    else g+=(sm?m.side==='l':!(xa+w+4+cw(sh)<W-2))?'<text class="cpt" x="'+(xa-4)+'" y="'+(y+13)+'" text-anchor="end" fill="#dfe4ec" style="'+ts+'">'+esc('\u200f'+sh+'\u200f')+'</text>':'<text class="cpt" x="'+(xa+w+4)+'" y="'+(y+13)+'" fill="#dfe4ec" style="'+ts+'">'+esc('\u200f'+sh+'\u200f')+'</text>'})}
+  if(CH){const ts='font-size:11px;font-family:var(--text)',tx=(x,y,an,q)=>'<text class="cpt" x="'+x+'" y="'+(y+13)+'"'+(an?' text-anchor="'+an+'"':'')+' fill="#dfe4ec" style="'+ts+'">'+esc('\u200f'+q+'\u200f')+'</text>';
+   /* loop 11, phone: a pill too narrow for its name is a thin line (never an empty box) and its name goes to the free side */
+   GM.forEach(m=>{const{xa,w,sh}=m,y=yEnd+axh+SH+2+m.L*22,box='<rect class="cpr" x="'+xa+'" y="'+y+'" width="'+w+'" height="18" rx="5" fill="rgba(243,245,249,.07)" stroke="rgba(243,245,249,.22)"/>',bar='<line class="cpl" x1="'+xa+'" x2="'+(xa+w)+'" y1="'+(y+9)+'" y2="'+(y+9)+'" stroke="rgba(243,245,249,.55)" stroke-width="3" stroke-linecap="round"/>';
+    g+='<g data-climb-tag="'+esc(sh)+'"><title>'+esc(m.full)+'</title>'+(m.tx||m.num?box+tx(xa+w/2,y,'middle',m.tx||m.num):bar+(m.side==='l'?tx(xa-4,y,'end',sh):tx(xa+w+4,y,'',sh)))+'</g>'})}
   g+='<line class="xh" y1="'+top+'" y2="'+yEnd+'" stroke="#fff" stroke-width="1" visibility="hidden" opacity=".8"/><g class="hd"></g>';
   /* loop 23 (review-8 6.3): set frames go under everything, so the panel names (with a dark halo) sit on top of them */(o.groups||[]).forEach(q=>{const x1=X(q.a)-2,x2=X(q.b)+2;g='<rect class="sgrp" x="'+x1.toFixed(1)+'" y="'+(1+NB)+'" width="'+Math.max(4,x2-x1).toFixed(1)+'" height="'+(yEnd-1-NB)+'" rx="6" fill="none" stroke="rgba(243,245,249,.38)" stroke-width="1.2" pointer-events="none"/>'+g});/* loop 12: swim set borders */s.setAttribute('viewBox','0 0 '+W+' '+H);s.style.height=H+'px';s.style.width=W+'px';s.innerHTML=g;G.H=H;G.top=top;G.yEnd=yEnd;s.dataset.pt=top;s.dataset.pb=yEnd;
   /* loop 9, after drawing (real text widths): on a phone a box whose lines do not fit shows only its rep number, horizontal (a rest box stays empty); a pill name is pulled inside the chart box */
@@ -2500,17 +2514,19 @@ function sxTL2(host,o){const NS='http://www.w3.org/2000/svg';host.innerHTML='';h
   s.querySelectorAll('text.cpt').forEach(t=>{const bb=t.getBBox(),x=+t.getAttribute('x');if(bb.x<2)t.setAttribute('x',x+2-bb.x);else if(bb.x+bb.width>W-2)t.setAttribute('x',x-(bb.x+bb.width-W+2))});
   setHL(hl)};
  /* loop 10: the phone pins the values in a strip above the chart (never over a trace) */
- /* loop N3: on a phone the strip starts with the values of the first rep (or the middle of the session), never an empty box, so touching the chart moves nothing */
- const pinIdle=()=>{if(o.noIdle){tip.classList.add('idle');tip.style.setProperty('display','none','important');return}if(!G)return;const f=R.find(r=>r.n>0),i=Math.max(0,Math.min(n-1,Math.round((f?(f.a+f.b)/2:tmax/2)/st)));show(i);tip.classList.add('idle');tip.insertAdjacentHTML('beforeend','<div class="hint">'+T('גע בגרף לרגע אחר')+'</div>')};
- const draw=()=>{const sm_=host.clientWidth<560;if(sm_&&!tip.classList.contains('pin')){tip.classList.add('pin');host.insertBefore(tip,wrap)}else if(!sm_&&tip.classList.contains('pin')){tip.classList.remove('pin','idle');tip.style.display='none';wrap.append(tip)}
-  const live=tip.classList.contains('pin')&&tip.style.display==='block'&&!tip.classList.contains('idle');draw0(false);if(G&&G.needC)draw0(true);if(sm_&&!live)pinIdle()};
+ /* loop N10: before a touch the strip says what a touch does, no numbers; its height is already the height of the values, so touching the chart moves nothing */
+ let lastI=null;const clr=()=>{const xh=s.querySelector('.xh'),hd=s.querySelector('.hd');if(xh)xh.setAttribute('visibility','hidden');if(hd)hd.innerHTML=''};
+ const pinIdle=()=>{if(!G)return;const f=R.find(r=>r.n>0);tip.style.minHeight='';show(Math.max(0,Math.min(n-1,Math.round((f?(f.a+f.b)/2:tmax/2)/st))));tip.style.minHeight=tip.offsetHeight+'px';lastI=null;clr();tip.classList.add('idle');tip.dataset.mode='idle';tip.innerHTML='<div class="hint">'+T('גע בגרף כדי לראות את הערכים באותו רגע')+'</div>'};
+ const draw=()=>{const sm_=host.clientWidth<560;if(sm_&&!tip.classList.contains('pin')){tip.classList.add('pin');host.insertBefore(tip,wrap)}else if(!sm_&&tip.classList.contains('pin')){tip.classList.remove('pin','idle');tip.style.display='none';tip.style.minHeight='';wrap.append(tip)}
+  const live=tip.classList.contains('pin')&&tip.style.display==='block'&&!tip.classList.contains('idle');draw0(false);if(G&&G.needC)draw0(true);if(sm_){if(live&&lastI!=null)show(lastI);else pinIdle()}};
  const idx=e=>{const r=s.getBoundingClientRect(),x=(e.clientX-r.left)*G.W/r.width;return Math.max(i0,Math.min(n-1,i0+Math.round((x-G.pl)/G.iw*(n-1-i0))))};
  const show=(i,cy)=>{if(!G)return;const xh=s.querySelector('.xh'),hd=s.querySelector('.hd'),X=G.X(i*st);xh.setAttribute('x1',X);xh.setAttribute('x2',X);xh.setAttribute('visibility','visible');let dots='',rows='';
   let got=0;G.pan.forEach((q,k)=>{if(!q)return;let v=q.p.v[i];for(let d=1;v==null&&d<=2;d++)v=q.p.v[i-d]!=null?q.p.v[i-d]:q.p.v[i+d];const lab='<span><i style="background:'+q.p.c+'"></i>'+T(q.p.nm0||q.p.nm)+'</span>';
    /* a value the chart hides (walking pace slower than 9:00) is still told; no value at all says so in words */
    if(v==null&&q.p.raw&&q.p.raw[i]!=null){rows+='<div class="r">'+lab+''+sxV(q.p.f(q.p.raw[i]))+'</div>';got++;return}
    if(v==null){rows+='<div class="r">'+lab+'<b class="na">'+T(k===0?'בלי תנועה':'אין נתון')+'</b></div>';return}got++;dots+='<circle cx="'+X+'" cy="'+q.ys(v)+'" r="3.8" fill="'+q.p.c+'" stroke="#fff" stroke-width="1.4"/>';rows+='<div class="r">'+lab+''+sxV(q.p.f(v))+'</div>';if(q.p.v2&&q.p.v2[i]!=null)rows+='<div class="r"><span><i style="background:#fff;opacity:.6"></i>'+T(q.p.nm2||'')+'</span>'+sxV(q.p.f(q.p.v2[i]))+'</div>'});
-  hd.innerHTML=dots;const t=i*st,rp=R.find(r=>t>=r.a&&t<=r.b);tip.classList.remove('idle');tip.innerHTML='<div class="t">'+sxFtime(t)+(rp?' · '+T(rp.n>0?(o.word||'קטע')+' '+rp.n:rp.k==='r'?'מנוחה':'קל, לא חזרה'):'')+(got?'':' · '+T('עצירה'))+'</div>'+rows;tip.style.display='block';if(tip.classList.contains('pin'))return;
+  hd.innerHTML=dots;const t=i*st,rp=R.find(r=>t>=r.a&&t<=r.b);lastI=i;tip.classList.remove('idle');tip.dataset.mode='touch';/* loop N10: values of one instant are named so; inside a rep its own mean from its row stands beside them */const mv=rp&&rp.n>0&&rp.bx?rp.bx.filter(l=>l[1]==='var(--mt-pow)'||l[1]==='var(--mt-pace)'||l[1]==='var(--mt-hr)'):[];
+  tip.innerHTML='<div class="t">'+T('ברגע הזה')+' · '+N(sxFtime(t))+(rp?' · '+T(rp.n>0?(o.word||'קטע')+' '+rp.n:rp.k==='r'?'מנוחה':'קל, לא חזרה'):'')+(got?'':' · '+T('עצירה'))+'</div>'+rows+(mv.length?'<div class="r rm"><span>'+T(rp.lb&&/ספרינט/.test(rp.lb)?'ממוצע הספרינט':o.word==='חזרה'?'ממוצע החזרה':'ממוצע הקטע')+'</span><b class="vb"><span class="vn">'+mv.map(l=>'<em style="color:'+l[1]+'">'+esc(l[0].replace(/[^\d:. W]/g,'').trim())+'</em>').join(' · ')+'</span></b></div>':'');tip.style.display='block';if(tip.classList.contains('pin'))return;
   /* flip to the other side of the line when it would leave the visible part of the chart (phone scroller), never clipped */
   const sr=s.getBoundingClientRect(),vr=host.getBoundingClientRect(),wr=wrap.getBoundingClientRect(),cx=sr.left+X*sr.width/G.W,tw=tip.offsetWidth;let L=cx+14;if(L+tw>vr.right-4)L=cx-tw-14;
   /* loop 9: never over the touched point. Phone: the card goes to the side of the line with more room; when neither side has room it keeps clear of every dot up and down (below) */
@@ -2523,10 +2539,10 @@ function sxTL2(host,o){const NS='http://www.w3.org/2000/svg';host.innerHTML='';h
    if(!side){/* the card crosses the line: find a height where it covers none of the dots (8 px margin), nearest to the finger */const D=[...hd.querySelectorAll('circle')].map(c=>{const b=c.getBoundingClientRect();return[b.top-8,b.bottom+8]}),ok=t=>D.every(d=>t+th_<=d[0]||t>=d[1]);
     if(!ok(Tp)){const C=[vt,vb-th_,...D.flatMap(d=>[d[0]-th_,d[1]])].filter(t=>t>=vt-.5&&t+th_<=vb+.5&&ok(t)).sort((a,b)=>Math.abs(a-Tp)-Math.abs(b-Tp));if(C.length)Tp=C[0]}}
    tip.style.top=(Tp-wr.top)+'px'}};
- const hide=()=>{if(tip.classList.contains('pin')&&!o.noIdle){pinIdle();return}tip.style.display='none';if(tip.classList.contains('pin'))pinIdle();const xh=s.querySelector('.xh'),hd=s.querySelector('.hd');if(xh)xh.setAttribute('visibility','hidden');if(hd)hd.innerHTML=''};
+ const hide=()=>{/* a finger that left keeps its last values */if(tip.classList.contains('pin'))return;tip.style.display='none';tip.dataset.mode='idle';clr()};
  /* the whole chart box listens, so the last seconds at the right edge (inside the box padding) still show the tooltip */host.onpointermove=e=>{if(G)show(idx(e),e.clientY)};host.onpointerleave=hide;host.onpointerdown=e=>{if(G)show(idx(e),e.clientY)};
  function setHL(m){hl=m;const on=x=>m!=null&&(Array.isArray(m)?m.includes(x):x===m);s.querySelectorAll('.rp').forEach(r=>{const w=R.find(q=>q.n===+r.dataset.n),b=w&&w.k==='r'?.06:.05;r.setAttribute('fill-opacity',on(+r.dataset.n)?.42:b);if(on(+r.dataset.n)){r.setAttribute('fill',o.col||'#fff');r.setAttribute('stroke','#fff');r.setAttribute('stroke-width','1.5')}else{r.setAttribute('fill',w&&w.k==='r'?'#7aa2c8':'#fff');r.removeAttribute('stroke')}});s.querySelectorAll('[data-sn]').forEach(g=>{const rc=g.querySelector('rect');if(rc)rc.setAttribute('fill',on(+g.dataset.sn)?(o.col||'#3a4250'):'#0a0d12')});s.querySelectorAll('.bx').forEach(r=>r.setAttribute('stroke',on(+r.dataset.n)?'#fff':(R.find(q=>q.n===+r.dataset.n)||{}).k==='r'?'rgba(243,245,249,.2)':'rgba(243,245,249,.34)'))}
- sxHL.f.push(setHL);host._ro&&host._ro.disconnect();host._ro=new ResizeObserver(draw);host._ro.observe(host);{const bd=host.closest('#d-body');if(bd)host._ro.observe(bd)}draw()}
+ sxHL.f.push(setHL);host._ro&&host._ro.disconnect();host._ro=new ResizeObserver(draw);host._ro.observe(host);{const bd=host.closest('#d-body');if(bd)host._ro.observe(bd)}draw();/* the strip's height is measured again once the fonts are in */if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(tip.isConnected&&tip.classList.contains('idle'))pinIdle()})}
 /* Intervals-style panel list for one session */
 function sxPanels2(s,ser,th,sm){const S={...ser.s},RAW=ser.s,sp=s.sp,P=[],st=ser.step_s;
  {const cl=(k,m)=>{if(S[k])S[k]=S[k].map(v=>v!=null&&v>m?null:v)};if(sp==='run'){/* loop 23 (review-8 1.4): a rep run draws no pace in the walk/jog rests (the boxes give duration and HR), so the axis stays on the work paces */const rc=s.rp&&s.rp.length>1?400:540;cl('pace',rc);cl('gap',rc)}if(sp==='swim')cl('p100',240)}
@@ -2562,7 +2578,7 @@ function sxSegsEng(s,sg,th){if(!sg.length)return null;/* review N3: a climb's ro
   if(bike){if(main)bx.push([main+' W','var(--mt-pow)'])}else if(drl.has(r))bx.push(['תרגיל','#aab2c0']);else if(main)bx.push([mmss(pcF/main),'var(--mt-pace)']);
   if(hr)bx.push([String(hr),'var(--mt-hr)']);if(zn)bx.push(['Z'+zn,ZR[Math.min(6,zn-1)]]);if(int)bx.push([int+'%','#e879f9']);return bx};
  const out=sg.map(([n,tag,row,lb,sub])=>{const k=tag==='r'?'r':tag==='e'?'o':tag==='c'?'c':'w',q={n:n>0?n:--hid,a:row[1],b:row[1]+row[2],k,tag,row,parts:sub&&sub.length?sub:[row],lb:lb||null,sub:sub||null};q.ep=sxEffPct(s,q,th);
-  if(tag==='m'){const L=String(lb||'').split(' · ');q.bx=L.map((t,i)=>[t,i===1?'var(--mt-pow)':i===2?'#aab2c0':null])}
+  if(tag==='m'){const L=String(lb||'').split(' · ');const pw=(sub||[]).map(r=>r[7]).filter(v=>v!=null);if(L[1]&&pw.length>1)L[1]=Math.round(avg(pw))+' W';/* loop N10: the mean of the sprints, as the chip */if(L[0])L[0]=L[0].replace(' x ',' \u200fx\u200f ');q.cnt=(sub||[]).length||null;q.bx=L.map((t,i)=>[t,i===1?'var(--mt-pow)':i===2?'#aab2c0':null])}
   else if(tag==='b')q.bx=[[lb||'טמפו'],[sxDur(row[2])],row[7]?[mmss(pcF/row[7]),'var(--mt-pace)']:null,row[4]?[String(row[4]),'var(--mt-hr)']:null].filter(Boolean);
   else if(tag==='w')q.bx=box(row,q.ep);
   else if(tag==='r'&&sg.some(g=>g[1]==='m'))q.nobox=1;/* boss H loop 33: the rest between two sets is not a box */
@@ -3413,7 +3429,9 @@ $('#t-sess').onkeydown=e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[dat
 $('#d-x').onclick=()=>closeS();$('#scrim').onclick=()=>closeS();addEventListener('popstate',()=>{if($('#drawer').classList.contains('on'))closeS(true)});addEventListener('keydown',e=>{/* an open popup takes Escape first */if(e.key==='Escape'&&!document.querySelector('dialog[open]'))closeS()});$('#img-x').onclick=()=>$('#img-dlg').close();$('#img-dlg').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
 document.addEventListener('click',e=>{const m=e.target.closest('.mtog');if(m){const x=document.getElementById(m.dataset.for);if(x){const o=!x.classList.contains('popen');x.classList.toggle('popen',o);m.setAttribute('aria-expanded',o);if(m.dataset.open)m.textContent=o?m.dataset.open:m.dataset.closed}return}});
 matchMedia('(max-width:760px)').addEventListener('change',()=>render());
-document.addEventListener('click',e=>{const c=e.target.closest('.kpi');if(c&&c.querySelector('.kx')){c.classList.toggle('open');c.setAttribute('aria-expanded',c.classList.contains('open'))}});
+const kpiShut=x=>document.querySelectorAll('.kpi.open').forEach(k=>{if(k!==x){k.classList.remove('open');k.setAttribute('aria-expanded','false')}});
+document.addEventListener('click',e=>{const c=e.target.closest('.kpi');if(innerWidth>1080)kpiShut(c);if(c&&c.querySelector('.kx')&&!(innerWidth>1080&&e.target.closest('.kx'))){c.classList.toggle('open');c.setAttribute('aria-expanded',c.classList.contains('open'))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open],.drawer.on'))kpiShut()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('kpi')){e.preventDefault();e.target.click()}});
 $('#exp').onclick=async ev=>{if(ev&&ev.shiftKey&&!VIEW&&db){const dl=await claude.use('downloads');if(dl){try{await dl.save({filename:'israman-data.json',data:JSON.stringify(await buildSnap())});toast('נשמר קובץ נתונים לעותק המשותף')}catch(e){toast('השמירה בוטלה')}}return}const L=(FILT.length&&cur==='sessions'?FILT:A.filter(a=>inBlk(a.date)));const h=['date','weekday','sport','category','name','minutes','km','pace_s','np_w','hr','load','IF','decoupling_pct','app_temp_c','easy_pct','implied'];
  const rows=L.map(a=>[a.date,WD[wd(a.date)],SP[a.sp],CAT[a.cat]||a.cat,a.name,a.min,a.km,a.pace,a.np,a.hr,a.L,a.IF,a.dc,a.tp,a.z12,a.imp?1:0].map(v=>v==null?'':'"'+String(v).replace(/"/g,'""')+'"').join(','));
