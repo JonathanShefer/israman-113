@@ -233,8 +233,12 @@ th.s.on.asc::after{content:" ↑"}
 .cday.fut{opacity:.5}
 .wo{border:0;text-align:start;color:inherit;border-radius:9px;background:rgba(243,245,249,.06);padding:6px 7px 5px;border-inline-start:3px solid var(--c);cursor:pointer;display:grid;gap:2px;min-width:0;font:inherit}
 .wo:hover{background:rgba(243,245,249,.12)}
-.wo .wt{font:600 12px/1.3 var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wo .wm{font:500 12px/1.2 var(--display);color:var(--ink-2);font-variant-numeric:tabular-nums;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wo .wt{font:600 13px/1.3 var(--text);text-wrap:balance}
+.wo .wm{font:500 12px/1.3 var(--display);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.wo .wm{display:flex;flex-wrap:wrap;gap:0 10px}.wo .wm>span{white-space:nowrap}/* loop N6: two values a line, whole or on the next line, never cut */
+@media(max-width:760px){#t-sess .nm{min-width:150px}}
+@media(min-width:761px){.wo .wm{font-size:11.5px;column-gap:7px;justify-content:space-between}}
+.wpd{visibility:hidden}/* loop N6: the engine name is on its way: an empty place, never the old name first */
 .wo svg{width:100%;height:16px;display:block;margin-top:2px}
 .wo.s{padding:3px 7px;display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--ink-2);background:rgba(243,245,249,.035)}
 .wsum{position:relative;margin-inline-start:8px;border-radius:12px;background:linear-gradient(165deg,rgba(229,32,46,.30),rgba(120,14,22,.18) 55%,rgba(22,25,31,.6));box-shadow:inset 0 0 0 1px rgba(229,32,46,.45);padding:8px 10px;font-size:11.5px;display:grid;gap:3px;align-content:start;color:#f1d6d8}
@@ -1703,11 +1707,54 @@ function facets(){
  $('#f-cat').innerHTML=cs.map(c=>`<button type="button" data-v="${c}" class="${F.cat.has(c)?'on':''}">${T(CAT[c]||c)}</button>`).join('');
  $('#f-env').innerHTML=[['all','הכל'],['in','בבית (טריינר / בריכה)'],['out','בחוץ']].map(e=>`<button type="button" data-v="${e[0]}" class="${F.env===e[0]?'on':''}">${e[1]}</button>`).join('');
  $('#f-key').classList.toggle('on',F.key)}
-const COLS=[['date','תאריך'],['sp','ענף'],['cat','סוג'],['name','שם'],['min','זמן','n'],['km','מרחק','n'],['int','קצב / הספק','n'],['hr','דופק','n'],['L','עומס','n'],['IF','IF','n'],['dc','Decoupling','n'],['tp','°C','n'],['mark','','']];
+const COLS=[['date','תאריך'],['sp','ענף'],['cat','אימון'],['name','שם'],['min','זמן','n'],['km','מרחק','n'],['int','קצב / הספק','n'],['hr','דופק','n'],['L','עומס','n'],['IF','IF','n'],['dc','Decoupling','n'],['tp','°C','n'],['mark','','']];
 
 const GL={easy:[[100,.35]],recovery:[[100,.22]],endur:[[100,.45]],swim_easy:[[100,.35]],long:[[100,.4]],long_ride:[[100,.42]],swim_long:[[100,.4]],long_fast:[[68,.4],[32,.72]],tempo:[[20,.3],[60,.72],[20,.3]],grey:[[100,.6]],ss:[[15,.3],[30,.68],[10,.3],[30,.68],[15,.3]],sim:[[12,.4],[76,.78],[12,.4]],race:[[8,.35],[92,.92]],ftp:[[12,.3],[12,.42],[12,.54],[12,.66],[12,.78],[12,.9],[12,1],[16,.2]],strength:[[100,.3]]};
 function glyph(a){let p=GL[a.cat];if(!p&&['intervals','vo2','thr','swim_int','long_int'].includes(a.cat)){const hi=a.cat==='long_int'?.7:a.cat==='thr'?.8:.95,n=a.cat==='long_int'?3:6,w=a.cat==='long_int'?18:8,g=a.cat==='long_int'?6:3;p=[[14,.3]];for(let k=0;k<n;k++)p.push([w,hi],[g,.28]);p.push([100-14-n*(w+g),.3])}
  if(a.cat==='brick')p=[[64,.55,'B'],[36,.6,'R']];p=p||[[100,.4]];let x=0,s='';p.forEach(q=>{const h=Math.max(2,q[1]*16);s+=`<rect x="${x}" y="${16-h}" width="${Math.max(.5,q[0]-.8)}" height="${h}" rx="1" fill="${SPC[q[2]||a.sp]}" opacity="${.45+q[1]*.5}"/>`;x+=q[0]});return`<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`}
+/* ===== loop N6: a session card says what the window says. Source: the engine month summary (engPick), the same rules as engLead / engKind in a short form ===== */
+const WOS={};let woT=0;/* the pace of a run in the list = moving time over distance, as in the window (the source's own average counts some of the standing time) */const runP=a=>{const s=a.sp==='R'&&WOS[a.id];return s&&s.mv&&s.dist&&!(s.ids&&s.ids.length>1)?s.mv/s.dist*1000:a.pace};/* last known summary per session: a sync clears the months, the names stay */
+const woOld=a=>a.st&&a.st.fam!=='steady'&&a.st.fam!=='swim_cont'?a.st.label.split(' ב-')[0]:(CAT[a.cat]||a.name);
+/* {s: summary or null, wait: its month is still loading} */
+function woEng(a){const p=ENG.m[a.date.slice(0,7)];if(p&&p.L!==undefined)return{s:WOS[a.id]=engPick(p.L,a)};return a.id in WOS?{s:WOS[a.id]}:{s:null,wait:1}}
+/* the part of a merged summary (two files, one ride) that belongs to this card, in seconds from the start */
+function woSpan(a,s){const el=s.el||s.mv||a.min*60;if(!(s.ids&&s.ids.length>1))return[0,el];const L=A.filter(x=>x.date===a.date&&x.sp===a.sp&&engPick([s],x)).sort((x,y)=>x.hour-y.hour),i=L.indexOf(a),d=a.min*60;if(L.length<2||i<0)return[0,el];
+ const t=i===L.length-1?Math.max(0,el-d):sum(L.slice(0,i).map(x=>x.min*60));return[t,t+d,1]}
+const woPart=(a,s)=>A.filter(x=>x.date===a.date&&x.sp===a.sp&&engPick([s],x)).sort((x,y)=>x.hour-y.hour).indexOf(a);
+/* {t: name, n: rep count when the name states one, b: [start, seconds] of the work blocks, x: [from, to], c: climb} */
+function woName(a,s){const k=s.k,x=woSpan(a,s),part=!!x[2],inn=(t,d)=>!part||t>=x[0]-300&&t+d<=x[1]+300,md=v=>{const m=v.length?avg(v):0;return m&&v.every(q=>Math.abs(q-m)<=m*.1)?m:null},o={x,k},mn=d=>d<60?Math.round(d)+" ש'":d%60<8||d%60>52||d>=300?Math.round(d/60)+" דק'":mmss(d)+" דק'";
+ if(k==='excluded')return null;
+ if(s.sp==='swim'){const L=s.st||[],G={};let c=0;L.forEach(r=>{(G[r[1]]=G[r[1]]||[]).push([c,r[2]]);c+=r[2]+(r[4]||0)});o.x=[0,c||1];const M=Object.entries(G).sort((p,q)=>q[1].length*q[0]-p[1].length*p[0])[0];
+  if(M&&M[1].length>1&&M[1].length*M[0]>=sum(L.map(r=>r[1]))*.35)return{...o,t:M[1].length+' x '+M[0]+" מ'",n:M[1].length,b:M[1]};return{...o,t:'שחייה בסטים'}}
+ if(s.sp==='run'){if(s.bk)return{...o,t:'ריצה אחרי רכיבה'};const R=s.rp||[];
+  if(R.length>1){const d=md(R.map(r=>r[2]));return{...o,t:d?R.length+' x '+repDist(d):(k==='fartlek'?'פארטלק, ':'')+R.length+' חזרות',n:R.length,b:R.map(r=>[r[10],r[1]])}}
+  if((k==='tempo_continuous'||k==='broken_tempo')&&s.block_s)return{...o,t:(k==='broken_tempo'?'טמפו עם הפסקות, ':'בלוק טמפו ')+mn(s.block_s),tb:s.block_s};
+  return{...o,t:{intervals:'אימון חזרות',progressive:'ריצה מתגברת',test:'מבחן ריצה',fartlek:'פארטלק',tempo_continuous:'ריצת טמפו',broken_tempo:'טמפו עם הפסקות',long:'ריצה ארוכה'}[k]||(a.cat==='race'?CAT.race:'ריצה רגילה')}}
+ if(k==='intervals'){const R=(s.rp||[]).filter(r=>inn(r[1],r[2])),B=R.filter(r=>r[8]),Q=R.filter(r=>!r[8]),b=R.map(r=>[r[1],r[2]]),d=md((Q.length?Q:B).map(r=>r[2]));
+  if(Q.length>1)return{...o,t:(d?Q.length+' x '+mn(d):Q.length+' חזרות')+(B.length?B.length>1?' + '+B.length+' בלוקים':' + בלוק':''),n:Q.length,b};
+  if(B.length>1&&!Q.length)return{...o,t:B.length+' בלוקים'+(d?' של '+mn(d):''),n:B.length,b};if(!part)return{...o,t:'אימון חזרות',b}}
+ const dur=c=>Math.min(x[1],c[11]+c[9])-Math.max(x[0],c[11]),cl=(s.cl||[]).filter(c=>c[11]!=null&&(!part||dur(c)>=300)).sort((p,q)=>q[1]-p[1])[0];
+ const pn=part?(x[0]<1?'חלק 1':'חלק '+(woPart(a,s)+1)):'';/* review N6: two files of one ride say so; a rise under 4% inside a long ride is not its name */if(cl&&cl[9]>=900&&dur(cl)>=900&&(cl[2]/cl[1]>=.04||!/^long/.test(k)))return{...o,t:inn(cl[11],cl[9])?'עלייה '+r1(cl[1]/1000)+' ק"מ':'עלייה ארוכה, '+pn,b:[[Math.max(x[0],cl[11]),dur(cl)]],c:1};
+ return{...o,t:k==='test'?'מבחן':k==='long'?'רכיבה ארוכה'+(pn?', '+pn:''):k==='endurance_efforts'?'רכיבה עם '+(!part&&s.ne?s.ne+' ':'')+'מאמצים':'רכיבה יציבה'}}
+/* the small picture: time runs left to right, the work blocks stand at their real place; blocks too close to tell apart are spread evenly over the same stretch */
+function woPic(a,o){const c=SPC[a.sp],R=(x,w,h)=>`<rect x="${x.toFixed(1)}" y="${(16-h*16).toFixed(1)}" width="${Math.max(.5,w).toFixed(1)}" height="${(h*16).toFixed(1)}" rx=".8" fill="${c}" opacity="${(.4+h*.5).toFixed(2)}"/>`,svg=s=>`<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
+ const T0=o.x[0],X=t=>Math.max(0,Math.min(100,(t-T0)/(o.x[1]-T0)*100));
+ if(o.tb){const w=Math.min(80,o.tb/(o.x[1]-T0)*100),l=(100-w)/2;return svg(R(0,l-.8,.3)+R(l,w-.8,.75)+R(l+w,l,.3))}
+ if(o.k==='progressive')return svg([.3,.42,.56,.72].map((h,i)=>R(i*25,24.2,h)).join(''));
+ if(!o.b||!o.b.length)return svg(R(0,100,o.k==='test'?.85:/^long/.test(o.k)?.5:.38));
+ let B=o.b.slice(0,30).map(q=>[X(q[0]),Math.max(1.6,X(q[0]+q[1])-X(q[0]))]);const n=B.length;
+ if(B.some((q,i)=>i&&q[0]-B[i-1][0]-B[i-1][1]<.7)){const p=Math.min(B[0][0],100-n*2.4),e=Math.max(p+n*2.4,B[n-1][0]+B[n-1][1]),st=(e-p)/n;B=B.map((q,i)=>[p+i*st,Math.max(1.4,st*.62)])}
+ let s='',at=0;B.forEach(q=>{if(q[0]-at>1.2)s+=R(at,q[0]-at-.6,.28);s+=o.c?`<path d="M${q[0].toFixed(1)} 16V10L${(q[0]+q[1]).toFixed(1)} 1V16Z" fill="${c}" opacity=".85"/>`:R(q[0],q[1],.95);at=q[0]+q[1]+.6});if(100-at>.8)s+=R(at,100-at,.28);return svg(s)}
+const woView=a=>{const e=woEng(a),o=e.s&&woName(a,e.s);return{o,s:e.s,wait:e.wait,t:o?o.t:woOld(a)}};
+const woDur=m=>Math.round(m)<60?Math.round(m)+" דק'":hm(m/60)+' שעות';
+const woP=L=>L.filter(Boolean).map(x=>`<span>${T(x)}</span>`).join(' ');
+const woIn=(a,v)=>`<span class="wt${v.wait?' wpd':''}">${T(v.t)}</span><span class="wm">${woP([woDur(a.min),a.km?(a.sp==='S'&&v.s&&v.s.dist?(v.s.dist/1000).toFixed(2):a.km)+' ק"מ':''])}</span><span class="${v.wait?'wpd':''}">${v.o?woPic(a,v.o):glyph(a)}</span><span class="wm">${woP([a.hr?'דופק '+a.hr:'',a.L?'עומס '+Math.round(a.L):''])}</span>`;
+const woReps=v=>v.o&&v.o.n&&!v.wait?` data-reps="${v.o.n}"`:'';
+/* load the months on screen once and fill the names in place (focus and scroll stay); after 1.5 s without an answer the old names show */
+function woLoad(){const on=()=>[...document.querySelectorAll('#s-cal .wo[data-id],#t-sess tr[data-id]')].map(e=>[e,A.find(a=>a.id===e.dataset.id)]).filter(q=>q[1]&&SPK[q[1].sp]),
+  fill=late=>on().forEach(([e,a])=>{const v=woView(a);if(v.wait&&!late)return;v.wait=0;if(e.tagName==='TR'){const c=e.querySelector('.wtl');c.innerHTML=T(v.t);c.classList.remove('wpd')}else{e.innerHTML=woIn(a,v);if(v.o&&v.o.n)e.dataset.reps=v.o.n;else delete e.dataset.reps}});
+ const M=[...new Set(on().map(q=>q[1].date.slice(0,7)))].filter(m=>!ENG.m[m]||ENG.m[m].L===undefined);if(!M.length)return;const id=++woT;
+ M.forEach(m=>engMonth(m).then(()=>fill()));setTimeout(()=>{if(id===woT&&M.some(m=>!ENG.m[m]||ENG.m[m].L===undefined))fill(1)},1500)}
 let sMode='cal',wLim=8;
 /* sessions: Intervals-style week rows Sunday to Saturday, one card per session, week summary card */
 function calView(){const[b0,e]=blkRange();const sun=d=>addS(d,-wd(d));let w=sun(lastDay());const first=sun(b0);const W=[];while(w>=first&&W.length<wLim){W.push(w);w=addS(w,-7)}
@@ -1716,23 +1763,23 @@ function calView(){const[b0,e]=blkRange();const sun=d=>addS(d,-wd(d));let w=sun(
  W.forEach(ws=>{const as=A.filter(a=>a.date>=ws&&a.date<=addS(ws,6));const v=as.filter(sel);const h=sum(as.map(a=>a.min))/60,L=sum(as.map(a=>a.L));const ed=DM[addS(ws,6)]||DM[lastDay()];
   html+='<div class="cvw">'+[0,1,2,3,4,5,6].map(i=>{const d=addS(ws,i);const ds=v.filter(a=>a.date===d);const fut=d>lastDay();
    return`<div class="cday ${d===lastDay()?'today':''} ${fut?'fut':''} ${ds.length?'':'e'}"><div class="dn" data-w="${WD[wd(d)]}"><span>${fmtD(d)}</span></div>${ds.map(a=>a.sp==='W'?`<button class="wo s" type="button" style="--c:var(--str)" data-id="${a.id}"><span>${T(a.imp?'כוח':a.name)}</span><span class="num">${hm(a.min/60)}</span></button>`:
-    `<button class="wo" type="button" style="--c:${SPC[a.sp]}" data-id="${a.id}"><span class="wt" title="${esc(a.st?a.st.label:a.name)}">${T(a.st&&a.st.fam!=='steady'&&a.st.fam!=='swim_cont'?a.st.label.split(' ב-')[0]:(CAT[a.cat]||a.name))}</span><span class="wm">${P([hm(a.min/60),a.km?a.km+' ק"מ':'',a.sp==='B'?(a.np?a.np+'W':''):a.pace?pace(a.pace)+(a.sp==='S'?'/100':''):''])}</span>${glyph(a)}<span class="wm">${P([a.L?'TL '+Math.round(a.L):'',a.hr?'♥'+a.hr:''])}</span></button>`).join('')}</div>`}).join('')+
+    (v=>`<button class="wo" type="button" style="--c:${SPC[a.sp]}" data-id="${a.id}"${woReps(v)}>${woIn(a,v)}</button>`)(woView(a))).join('')}</div>`}).join('')+
    `<div class="wsum"><span class="tt">סיכום שבוע</span><span>${T(fmtD(ws)+' - '+fmtD(addS(ws,6)))}</span><b class="num">${hm(h)}</b><div class="sb">${SPS.map(sp=>{const x=sum(as.filter(a=>a.sp===sp).map(a=>a.min));return x?`<s style="flex:${x};background:${SPC[sp]}"></s>`:''}).join('')}</div><div class="r"><span>עומס</span><b class="num" style="font-size:13px">${Math.round(L)}</b></div><div class="r" title="${esc('בסיס '+kcBase()+' ליום + אימונים')}"><span>קלוריות ליום</span><b class="num" style="font-size:13px">${(()=>{const n=Math.max(1,Math.min(7,days(pd(ws),pd(lastDay()))+1));return Math.round(sum([...Array(n)].map((_,i)=>dayKcal(addS(ws,i))))/n).toLocaleString('en')})()}</b></div>${ed&&ed.ctl!=null?`<div class="r"><span>CTL</span><b class="num" style="font-size:13px">${r1(ed.ctl)}</b></div>`:''}${SPS.filter(sp=>sp!=='W').map(sp=>{const x=as.filter(a=>a.sp===sp);return x.length?`<div class="r"><span>${SP[sp]}</span><span class="num">${P([hm(sum(x.map(a=>a.min))/60),sp!=='S'?Math.round(sum(x.map(a=>a.km)))+' ק"מ':r1(sum(x.map(a=>a.km)))+' ק"מ'])}</span></div>`:''}).join('')}</div></div>`});
- $('#s-cal').innerHTML=html;const more=w>=first;$('#s-more').style.display=more?'':'none';$('#s-more').textContent='עוד שבועות';
+ $('#s-cal').innerHTML=html;woLoad();const more=w>=first;$('#s-more').style.display=more?'':'none';$('#s-more').textContent='עוד שבועות';
  $('#s-count').innerHTML=T(`${W.length} שבועות אחרונים בתקופה`)}
 /* sessions: calendar or sortable list mode with the side filters */
 function sessions(){
  if(sMode==="cal"){$("#s-cal").hidden=false;$("#s-list").hidden=true;calView();return}$("#s-cal").hidden=true;$("#s-list").hidden=false;$("#s-more").textContent="עוד אימונים";
  const q=F.q.trim().toLowerCase();FILT=A.filter(a=>inBlk(a.date)&&a.sp!=='W'&&(!F.sp.size||F.sp.has(a.sp))&&(!F.cat.size||F.cat.has(a.cat))&&(F.env==='all'||(F.env==='in')===!!(a.v||a.sp==='S'||a.sp==='W'))&&(!F.key||KEY.has(a.cat))&&(!q||(a.name||'').toLowerCase().includes(q)||(CAT[a.cat]||'').includes(q)));
- const kv=a=>sortK==='int'?(a.sp==='B'?a.np:a.pace?1e4-a.pace:null):sortK==='date'?a.date+a.hour:a[sortK];
+ const kv=a=>sortK==='int'?(a.sp==='B'?a.np:a.pace?1e4-runP(a):null):sortK==='date'?a.date+a.hour:a[sortK];
  FILT.sort((a,b)=>{const x=kv(a),y=kv(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return(x<y?-1:x>y?1:0)*(sortAsc?1:-1)});
  const mxM=Math.max(1,...FILT.map(a=>a.min)),mxL=Math.max(1,...FILT.map(a=>a.L));
  const dcB=d=>d==null?'':`<span class="bd ${d<5&&d>-5?'g':Math.abs(d)<=10?'y':'r'}"><bdi dir="ltr">${d>0?'+':''}${d}%</bdi></span>`;
  const mk=a=>a.mark==='peak'?'<span class="bd c" title="שיא: יעילות או עומס בין הגבוהים מסוגו">▲ שיא</span>':a.mark==='anom'?'<span class="bd r" title="חריג: דופק נסחף או יעילות נמוכה מהרגיל">▼ חריג</span>':'';
  $('#t-sess').innerHTML='<thead><tr>'+COLS.map(c=>`<th class="${c[2]||''} ${c[0]!=='mark'?'s':''} ${sortK===c[0]?'on':''} ${sortK===c[0]&&sortAsc?'asc':''}" data-k="${c[0]}" ${c[0]==='name'||c[0]==='IF'||c[0]==='tp'?'':''}>${T(c[1])}</th>`).join('')+'</tr></thead><tbody>'+
-  FILT.slice(0,lim).map(a=>`<tr tabindex="0" data-id="${a.id}"><td class="num" style="white-space:nowrap">${WS[wd(a.date)]} ${fmtD(a.date)}</td><td><span class="sp"><i style="background:${SPC[a.sp]}"></i>${SP[a.sp]}</span></td><td style="white-space:nowrap">${T(CAT[a.cat]||a.cat)}${a.imp?' <span class="bd m" title="לא נרשם, נוסף לפי השגרה">משוער</span>':''}</td><td class="nm">${T(a.name)}</td>`+
-  `<td class="n"><span class="mb"><bdi dir="ltr">${hm(a.min/60)}</bdi><s style="width:${Math.max(3,a.min/mxM*46)}px;--c:${SPC[a.sp]}"></s></span></td><td class="n">${a.km?a.km:''}</td><td class="n">${a.sp==='B'?(a.np?a.np+'W':''):a.pace?pace(a.pace)+(a.sp==='S'?'/100':''):''}</td><td class="n">${a.hr||''}</td>`+
-  `<td class="n"><span class="mb"><bdi dir="ltr">${Math.round(a.L)}</bdi><s style="width:${Math.max(3,a.L/mxL*46)}px;--c:var(--cyan)"></s></span></td><td class="n">${a.IF||''}</td><td class="n">${dcB(a.dc)}</td><td class="n">${a.tp!=null?a.tp+'°':''}</td><td>${mk(a)}</td></tr>`).join('')+'</tbody>';
+  FILT.slice(0,lim).map(a=>`<tr tabindex="0" data-id="${a.id}"><td class="num" style="white-space:nowrap">${WS[wd(a.date)]} ${fmtD(a.date)}</td><td><span class="sp"><i style="background:${SPC[a.sp]}"></i>${SP[a.sp]}</span></td><td style="white-space:nowrap">${(v=>`<span class="wtl${v.wait?' wpd':''}">${T(v.t)}</span>`)(woView(a))}${a.imp?' <span class="bd m" title="לא נרשם, נוסף לפי השגרה">משוער</span>':''}</td><td class="nm">${T(a.name)}</td>`+
+  `<td class="n"><span class="mb"><bdi dir="ltr">${hm(a.min/60)}</bdi><s style="width:${Math.max(3,a.min/mxM*46)}px;--c:${SPC[a.sp]}"></s></span></td><td class="n">${a.km?a.km:''}</td><td class="n">${a.sp==='B'?(a.np?a.np+'W':''):a.pace?pace(runP(a))+(a.sp==='S'?'/100':''):''}</td><td class="n">${a.hr||''}</td>`+
+  `<td class="n"><span class="mb"><bdi dir="ltr">${Math.round(a.L)}</bdi><s style="width:${Math.max(3,a.L/mxL*46)}px;--c:var(--cyan)"></s></span></td><td class="n">${a.IF||''}</td><td class="n">${dcB(a.dc)}</td><td class="n">${a.tp!=null?a.tp+'°':''}</td><td>${mk(a)}</td></tr>`).join('')+'</tbody>';woLoad();
  const hs=sum(FILT.map(a=>a.min))/60;$('#s-count').innerHTML=T(`${FILT.length} אימונים · ${hm(hs)} שעות · עומס ${Math.round(sum(FILT.map(a=>a.L)))}`);
  $('#s-more').style.display=FILT.length>lim?'':'none';
 }
@@ -1788,7 +1835,7 @@ const ENG={m:{},s:{},thr:undefined,cur:null};
 const engP=p=>p.replace(/^engine\/([ms])\//,'eng$1/');
 const engFile=async p=>{if(!VIEW)return null;try{const r=await fetch('eng/'+engP(p).replace('/','-')+'.json',{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}};/* site: engine docs are files (sync/engine/export_site.py) */
 const engDoc=async p=>{try{if(!db)return await engFile(p);const d=await db.doc(engP(p)).get();if(!d||d.exists===false)return await engFile(p);return(d.data?d.data():d)||await engFile(p)}catch(e){return await engFile(p)}};
-const engMonth=ym=>{if(!(ym in ENG.m))ENG.m[ym]=engDoc('engine/m/'+ym).then(v=>{const L=v&&(Array.isArray(v)?v:v.s);return Array.isArray(L)&&L.length&&L[0]&&L[0].d?L:null});return ENG.m[ym]};
+const engMonth=ym=>{if(!(ym in ENG.m)){const p=ENG.m[ym]=engDoc('engine/m/'+ym).then(v=>{const L=v&&(Array.isArray(v)?v:v.s);return p.L=Array.isArray(L)&&L.length&&L[0]&&L[0].d?L:null})}return ENG.m[ym]};/* loop N6: .L = the settled month, for the session cards */
 const engThr=()=>{if(ENG.thr===undefined)ENG.thr=engDoc('engine/thr').then(v=>v&&v.today?v.today:null);return ENG.thr};
 const engSer=id=>{if(!(id in ENG.s))ENG.s[id]=engDoc('engine/s/'+id).then(v=>v&&v.s&&v.step_s?v:null);return ENG.s[id]};
 const SPK={B:'bike',R:'run',S:'swim'};
@@ -1824,7 +1871,8 @@ function deepHtml(md,img){const S=md.split(/^(?=## )/m),intro=/^## /.test(S[0])?
  const cnt=(n,a,b)=>n?[n>1?n+' '+b:a]:[],fold=(h,b,op)=>{const c=[...cnt(b.split('<table').length-1,'טבלה','טבלאות'),...cnt(b.split('class="dpz"').length-1,'גרף','גרפים')].join(' + ');return'<div class="dpx"><h4><button type="button" aria-expanded="'+!!op+'">'+mdInl(h)+(c?' <small>'+T(c)+'</small>':'')+'</button></h4><div class="dpb"'+(op?'':' hidden')+'>'+b+'</div></div>'};
  const top=B.map(x=>'<h4 class="dph dpt">'+mdInl(x.h)+'</h4>'+mdHtml(clean(x.b,x.h),img,1)).join(''),mid=sec.filter(x=>!isB(x)&&!isS(x)).map((x,i)=>fold(clean(x.h,x.h),mdHtml(clean(x.b,x.h),img),!B.length&&!i)).join('');
  const how=mdHtml(intro,img)+(files.length?mdHtml('**קבצים שמוזכרים בדוח**\n\n'+files.join('\n'),img):'')+src.map(x=>mdHtml('## '+x.h+x.b,img)).join('');return top+mid+(how?fold('איך זה חושב',how):'')}
-async function engFor(a){const L=await engMonth(a.date.slice(0,7));const sp=SPK[a.sp];if(!L||!sp)return null;
+const engFor=async a=>engPick(await engMonth(a.date.slice(0,7)),a);
+function engPick(L,a){const sp=SPK[a.sp];if(!L||!sp)return null;
  const c=L.filter(x=>x&&x.d===a.date&&x.sp===sp&&!x.merged_into&&x.h),H=+a.hour;
  return c.find(x=>+x.h.slice(0,2)===H)||c.find(x=>{const s=+x.h.slice(0,2)+(+x.h.slice(3,5))/60;return s<=H+.99&&H<s+(x.el||0)/3600+.01})||null}
 /* engine summaries of the last N months before and including a's month (for the compare modes) */
@@ -1910,7 +1958,7 @@ function engKind(s,th,ser){const k=s.k,km=s.dist?r1(s.dist/1000):0,hh=hm((s.mv||
  if(s.sp==='bike'){const cl=(s.cl||[]).slice().sort((x,y)=>y[1]-x[1])[0];
   if(k==='intervals'){const eg=engSets(s,ser,th);if(eg)return'אימון חזרות: '+chipTxt(eg)}
   if(s.rp&&s.rp.length>=2&&k==='intervals'){const nb=s.rp.filter(r=>r[8]).length,np=s.rp.length-nb,r=rec(s.rp.filter(x=>!x[8]).map(x=>x[7]));
-   return'אימון חזרות: '+(nb?(nb===1?'בלוק קצר':nb+' בלוקים קצרים')+(np?' ו-':''):'')+(np?np+' חזרות':'')+(r&&np>1?' עם מנוחה של '+durL(r):'')}
+   return'אימון חזרות: '+(nb?bkW(s.rp.filter(r=>r[8]))+(np?' ו-':''):'')+(np?np+' חזרות':'')+(r&&np>1?' עם מנוחה של '+durL(r):'')}
   if(k==='intervals'){/* loop 15: no reps found: say what was done, from the engine segments (07-14: a long easy climb + 3 sprints) */const sg=(ser&&ser.x&&ser.x.sg)||[],cs=sg.filter(g=>g[1]==='c'&&g[2]),ss=sg.filter(g=>g[1]==='s').reduce((t,g)=>t+(g[4]&&g[4].length?g[4].length:1),0),ez=v=>v==null?'':v<75?' בקלות':v<90?' בקצב בינוני':' במאמץ';
    const cp=cs.map(g=>(cs.length>1?'':'טיפוס ')+Math.floor(g[2][2]/60)+" דק'"+ez(g[2][10]));if(cs.length||ss)return(cs.length>1?cs.length+' טיפוסים ('+cp.join(', ')+')':cp.join(''))+(cs.length&&ss?' ו-':'')+(ss?ss+(ss===1?' ספרינט':' ספרינטים'):'');return'אימון חזרות'}
   if((s.sub==='climb'||k==='climb_effort')&&cl)return'רכיבה עם עלייה ארוכה: '+r1(cl[1]/1000)+' ק"מ, '+Math.round(cl[2])+' מטר גובה';
@@ -2079,7 +2127,7 @@ function eTabs(a,s,th,ser,sm){const sp=s.sp,T_=[],isR=sp==='run',isB=sp==='bike'
   const nbk=isB&&s.rp?s.rp.filter(r=>r[8]):[],rpP=isB&&s.rp?s.rp.filter(r=>!r[8]):s.rp||[];
   const egF=isB&&nrep?engSets(s,ser,th):null;
   if(egF){const L=egF.slice().sort((x,y)=>y.n*y.d-x.n*x.d)[0],V=L.V.filter(v=>v!=null);finding=chipTxt(egF)+(V.length<2?'':', '+(repTrend(V,5).d||Math.max(...V)-Math.min(...V)>10?powTr(V,'ההספק ב-'+L.n+' החזרות של '+(L.d<60?Math.round(L.d)+" ש'":mmss(Math.round(L.d)))):'ההספק נשמר'))}
-  else if(nrep&&nbk.length){finding=(nbk.length===1?'בלוק קצר':nbk.length+' בלוקים קצרים')+(rpP.length?' ו-'+rpP.length+' חזרות':'')+(rpP.length<2?'':', '+powTr(rpP.map(r=>r[3]),'ההספק בחזרות'))}
+  else if(nrep&&nbk.length){finding=bkW(nbk)+(rpP.length?' ו-'+rpP.length+' חזרות':'')+(rpP.length<2?'':', '+powTr(rpP.map(r=>r[3]),'ההספק בחזרות'))}
   else if(nrep&&!isB&&rSets(s,ser&&ser.x)){/* boss H loop 33: sets are compared set with set (same distance), never rep 1 with the last rep of another set */const S=rSets(s,ser&&ser.x);let i=0;const P=S.map(g=>{const L=s.rp.slice(i,i+=g.n);return sum(L.map(r=>r[3]))/L.length}),txt=setTxt(S);
    if(txt.includes(' סטים של ')){const d=Math.round(P[P.length-1]-P[0]);finding=txt+', '+(Math.abs(d)<=3?'הקצב נשמר בין הסטים':(S.length===2?'הסט השני ':'הסט האחרון ')+(d>0?'איטי':'מהיר')+' ב-'+Math.abs(d)+' שניות לק"מ מהראשון')}else finding=txt}
   else if(nrep&&!isB&&repAlt(s.rp)){/* boss H loop 2 (A6): reps that alternate (1 km up, 1 km down) are compared only with their own kind */const g=repAlt(s.rp),up=/up|עלי/i.test(a.name||''),pc=y=>{const t=repTrend(y,5),d=t.d;return d?(d>0?'האט ב-'+d:'השתפר ב-'+(-d))+' שנ\'':t.w<=10?'נשמר':'בלי מגמה'};finding=nrep+' חזרות לסירוגין: '+(up?'בעליות':'באיטיות')+' הקצב '+pc(g[0])+', '+(up?'בירידות':'במהירות')+' '+pc(g[1])}
@@ -2630,7 +2678,9 @@ function sxChipGroups(segs,s0){const bike=s0.sp==='bike';if(s0.sp==='run'&&!(s0.
  const Gm=G.filter(g=>g.L.length>=2),Gs=G.filter(g=>g.L.length<2);const GG=Gs.length>3?[...Gm,{d:0,L:Gs.flatMap(g=>g.L)}]:[...Gm,...Gs];
  return GG.map(g=>{const n=g.L.length,d=sum(g.L.map(i=>i.r[2]))/n,V=g.L.map(i=>bike?i.r[7]:i.r[4]),vv=V.filter(v=>v!=null),v=vv.length?Math.round(sum(vv)/vv.length):null,ids=[...new Set(g.L.map(i=>i.n))];return d<30&&n<3?null:{n,d,v,V,ids}}).filter(Boolean)}
 /* boss H loop 25 (review-9 item 2): tag and sentence name the same sets as the chips: "4 x 28 ש', 7 x 57 ש', 3 x 4:56" */
-function chipTxt(G){return G.map(g=>(g.n===1?'פעם אחת ':g.n+' פעמים ')+(g.d<60?Math.round(g.d)+" ש'":mmss(Math.round(g.d)))).join(', ')}/* words, not 'x': the chips under it carry the Nx form once (h24) */
+/* review N6: blocks are named by their length ("2 בלוקים של 8 דק'"), a 10 minute block is not "short" */
+function bkW(B){const d=B.map(r=>r[2]),m=avg(d),t=m<60?Math.round(m)+" ש'":Math.abs(m-Math.round(m/60)*60)<8||m>=300?Math.round(m/60)+" דק'":mmss(Math.round(m))+" דק'",eq=d.every(v=>Math.abs(v-m)<=m*.1);return(B.length===1?'בלוק':B.length+' בלוקים')+(eq?' של '+t:'')}
+function chipTxt(G0){const G=G0.slice().sort((x,y)=>y.n*y.d-x.n*x.d);/* review N6: the main work first, the sprints after it */return G.map(g=>(g.n===1?'פעם אחת ':g.n+' פעמים ')+(g.d<60?Math.round(g.d)+" ש'":mmss(Math.round(g.d)))).join(', ')}/* words, not 'x': the chips under it carry the Nx form once (h24) */
 function engSets(s,ser,th){try{const sg=ser&&ser.x&&ser.x.sg;if(s.sp!=='bike'||!Array.isArray(sg)||!sg.length)return null;const q=sxSegsEng(s,sg,th);const G=q?sxChipGroups(q,s):[];return G.length>=2?G:null}catch(e){return null}}
 function sxChipsEng(segs,s0){const bike=s0.sp==='bike';if(bike&&(s0.k==='long'||s0.k==='climb_effort'))return'';/* loop N3: a long ride is about its climbs, not about two efforts that happen to be as long */
  const fm=t=>{t=Math.round(t);const m=Math.floor(t/60),z=t%60;return m?m+':'+String(z).padStart(2,'0'):z+" ש'"};
