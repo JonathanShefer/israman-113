@@ -68,6 +68,7 @@ def days(data, garmin):
             if r['hrv'] is None and g.get('hrv') is not None: r['hrv'] = g['hrv']
             if r['rhr'] is None and g.get('rhr') is not None and not g.get('today'): r['rhr'] = g['rhr']
             if r['sl'] is None and g.get('sleepH') is not None: r['sl'] = g['sleepH']
+            if (g.get('man') or {}).get('rhr') is not None: r['rhr'] = g['man']['rhr']  # typed by hand, wins over sync (same as app parse())
         rows.append(r)
     for i, r in enumerate(rows):
         sl = lambda k, a, b: [x[k] for x in rows[max(0, i - a):i + b]]

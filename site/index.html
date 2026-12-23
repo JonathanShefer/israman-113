@@ -1350,7 +1350,7 @@ function parse(acts,well){
  const rows=well.map(s=>{const f=s.split('|');const n=i=>f[i]===''||f[i]==null?null:+f[i];return{date:fullD(f[0]),ctl:n(1),atl:n(2),hrv:n(3),rhr:n(4),sl:n(5),ss:n(6),w:n(7),vo2:n(8)}}).sort((a,b)=>a.date<b.date?-1:1);
  DAYS=rows;DM={};rows.forEach(r=>{r.L={S:0,B:0,R:0,W:0};if(r.w!=null&&r.w<70)r.w=null;DM[r.date]=r;
   /* Intervals carries Garmin's HRV, resting HR and sleep (plus manual sleep fixes); Garmin only fills a missing day. Today's resting HR is not final */
-  const g=G[r.date];if(g){if(r.hrv==null&&g.hrv!=null)r.hrv=g.hrv;if(r.rhr==null&&g.rhr!=null&&!g.today)r.rhr=g.rhr;if(r.sl==null&&g.sleepH!=null)r.sl=g.sleepH}});
+  const g=G[r.date];if(g){if(r.hrv==null&&g.hrv!=null)r.hrv=g.hrv;if(r.rhr==null&&g.rhr!=null&&!g.today)r.rhr=g.rhr;if(r.sl==null&&g.sleepH!=null)r.sl=g.sleepH;/* 23.12: a night without the watch. man {rhr} typed by hand in garmin/manual wins over the synced daytime value */if(g.man&&g.man.rhr!=null)r.rhr=g.man.rhr}});
  A.forEach(a=>{const d=DM[a.date];if(d)d.L[a.sp]+=a.L});
  rows.forEach((r,i)=>{const sl=(k,a,b)=>rows.slice(Math.max(0,i-a),i+b).map(x=>x[k]);const bw=k=>rows.slice(Math.max(0,i-67),Math.max(0,i-7)).map(x=>x[k]);/* base = 60 days before this week */r.h7=avg(sl('hrv',6,1));const b=bw('hrv');r.bm=avg(b);r.bs=sd(b);r.r7=avg(sl('rhr',6,1));r.rb=avg(bw('rhr'));r.s7=avg(sl('sl',6,1));r.tsb=r.ctl!=null&&r.atl!=null?r.ctl-r.atl:null;r.acwr=r.ctl?r.atl/r.ctl:null});
  // category stats for anomaly / peak marks
