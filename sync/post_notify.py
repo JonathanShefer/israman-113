@@ -78,17 +78,19 @@ def sessions(data):
             continue
         hh = (f[0].split(' ') + [''])[1]
         mins = fnum(f[5])
+        hh, _, mm = hh.partition(':')   # "09", or "09:38" for a second session of the sport in that hour
         if not hh.isdigit() or mins is None:
             continue
         f += [''] * 18
         d = M.full(f[0])
-        s = dict(key='%s %02d|%s' % (d, int(hh), f[1]), date=d, hh='%02d' % int(hh), sp=f[1], v=f[2] == '1', cat=f[3], name=f[4],
+        h = '%02d' % int(hh) + (':' + mm if mm else '')
+        s = dict(key='%s %s|%s' % (d, h, f[1]), ord='%s %s %s' % (d, h, f[1]), date=d, hh='%02d' % int(hh), sp=f[1], v=f[2] == '1', cat=f[3], name=f[4],
                  min=mins, km=fnum(f[6]), elev=fnum(f[7]), load=fnum(f[8]), hr=fnum(f[9]), pace=fnum(f[10]), np=fnum(f[11]),
                  IF=fnum(f[12]), ef=fnum(f[13]), dc=fnum(f[14]), tp=fnum(f[15]), z12=fnum(f[16]), eftp=fnum(f[17]))
-        s['start'] = dt.datetime.fromisoformat(d) + dt.timedelta(hours=int(hh), minutes=30)   # only the hour is known
+        s['start'] = dt.datetime.fromisoformat(d) + dt.timedelta(hours=int(hh), minutes=int(mm or 30))   # usually only the hour is known
         s['end'] = s['start'] + dt.timedelta(minutes=mins)
         m[s['key']] = s
-    return sorted(m.values(), key=lambda s: s['key'])
+    return sorted(m.values(), key=lambda s: s['ord'])
 
 
 def env(s):
@@ -135,6 +137,8 @@ def units(rows):
                 s['start'] <= p['end'] + dt.timedelta(minutes=50) or
                 (s['cat'] == 'brick' and s['start'] - p['end'] <= dt.timedelta(hours=3))):
             out[-1].append(s)
+        elif p and p['sp'] == s['sp'] == 'R' and out[-1][0]['sp'] == 'B' and p['date'] == s['date'] and s['start'] <= p['end'] + dt.timedelta(minutes=50):
+            out[-1].append(s)   # the brick's run in two files
         else:
             out.append([s])
     U = []
@@ -281,7 +285,7 @@ def dcof(s, c):
 
 def candidates(P, c, g):
     lo = M.add(P['date'], -84)
-    out = [s for s in c.rows if s['sp'] == P['sp'] and lo <= s['date'] and s['key'] < P['key'] and s['date'] < P['date']
+    out = [s for s in c.rows if s['sp'] == P['sp'] and lo <= s['date'] and s['ord'] < P['ord'] and s['date'] < P['date']
            and (s['cat'] == 'brick' if g == 'brick' else grp(s) == g) and env(s) == env(P)
            and (P['sp'] == 'S' or env(P) == 'home' or heat_ok(P['tp'], s['tp']))]
     return sorted(out, key=lambda s: s['key'], reverse=True)
@@ -379,7 +383,7 @@ def evaluate(u, c):
                 thr_fail.append('חזרה אחרונה %s מהראשונה' % pct(fade))
             plan = strong_type = 'חזרות %.2f מ-eFTP, פיזור %.1f%%' % (mW / P['eftp'], cv_)
         elif P['cat'] == 'ftp':
-            prev = next((s for s in reversed(c.rows) if s['sp'] == 'B' and s['key'] < P['key'] and s['eftp']), None)
+            prev = next((s for s in reversed(c.rows) if s['sp'] == 'B' and s['ord'] < P['ord'] and s['eftp']), None)
             ev['l1'] = [(dur, 0), (km, 0), (power, 0), (load, 1)]
             fch = chg(P['eftp'], prev['eftp']) if prev and P['eftp'] else None
             ev['l2a'] = ('eFTP %dW מול %dW %s' % (rnd(P['eftp']), rnd(prev['eftp']), pct(fch))) if fch is not None else (
@@ -513,7 +517,7 @@ def evaluate(u, c):
         plan = plan or ('קצב %s/100' % ms(P['pace']) if P['pace'] else '')
 
     # abnormal improvement: >8% better than the median of the last 4 of the type
-    last4 = [s for s in c.rows if s['sp'] == sp and grp(s) == g and s['key'] < P['key'] and (sp == 'S' or env(s) == env(P))][-4:]
+    last4 = [s for s in c.rows if s['sp'] == sp and grp(s) == g and s['ord'] < P['ord'] and (sp == 'S' or env(s) == env(P))][-4:]
     mv = med([E(s) for s in last4 if E(s) is not None])
     if v is not None and mv and len([s for s in last4 if E(s) is not None]) >= 2:
         imp = chg(v, mv) if hi else -chg(v, mv)
@@ -634,7 +638,7 @@ def decide(ev):
 def record(P, c):
     """Highest load of the last 365 days."""
     lo = M.add(P['date'], -365)
-    prev = [s['load'] for s in c.rows if lo <= s['date'] and s['key'] < P['key'] and s['load'] is not None]
+    prev = [s['load'] for s in c.rows if lo <= s['date'] and s['ord'] < P['ord'] and s['load'] is not None]
     return bool(prev) and P['load'] > max(prev)
 
 
@@ -718,7 +722,7 @@ def form(u, c):
     kc_, ka = math.exp(-1 / 42.0), math.exp(-1 / 7.0)
     c0, a0 = p['ctl'] * kc_, p['atl'] * ka
     day = [s for s in c.rows if s['date'] == d and s['sp'] != 'W']
-    upto = [s for s in day if s['key'] <= u['members'][-1]['key']]
+    upto = [s for s in day if s['ord'] <= u['members'][-1]['ord']]
     L = sum(s['load'] or 0 for s in upto)
     c1, a1 = c0 + L * (1 - kc_), a0 + L * (1 - ka)
     r = c.DM.get(d)
@@ -792,7 +796,7 @@ def fit(l1, l2a, l2b, l3, l4, l4_tail, l5, extra='', suffix=''):
 
 
 def sid(key):
-    return '%s_%s_%s' % (key[:10], key[11:13], key[14:])
+    return '%s_%s_%s' % ((key[:10],) + tuple(key[11:].split('|')))
 
 
 def render(u, c):

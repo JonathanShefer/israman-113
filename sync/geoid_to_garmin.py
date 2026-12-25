@@ -10,7 +10,7 @@ Runs on the Mac (launchd, every 30 min) with the venv ~/.venvs/garmin (garmincon
 Garmin login: run sync/garmin_login.py once in a terminal; tokens stay in ~/.config/intervals/garminconnect.
 Intervals key: ~/.config/intervals/.env. State: ~/.config/intervals/geoid_garmin.json.
 """
-import base64, datetime as dt, gzip, json, os, sys, tempfile, urllib.request
+import base64, datetime as dt, gzip, json, os, sys, tempfile, time, urllib.error, urllib.request
 
 CONF = os.path.expanduser('~/.config/intervals')
 ENV = os.path.join(CONF, '.env')
@@ -187,6 +187,18 @@ def intervals(c, path, raw=False, method='GET'):
     return b if raw or method != 'GET' else json.loads(b)
 
 
+def when_online(call, sleep=time.sleep, waits=(10, 20, 40, 80, 150)):
+    """Right after a boot or wake the job can start before the Wi-Fi: wait up to 5 min instead of dropping the run."""
+    for w in waits:
+        try:
+            return call()
+        except urllib.error.HTTPError:
+            raise
+        except (urllib.error.URLError, OSError):
+            sleep(w)
+    return call()
+
+
 def garmin_uploader():
     from garminconnect import Garmin
     g = Garmin()
@@ -206,7 +218,13 @@ def garmin_uploader():
 def main():
     c = env()
     oldest = (dt.date.today() - dt.timedelta(days=DAYS)).isoformat()
-    acts = intervals(c, 'athlete/%s/activities?oldest=%s' % (c['INTERVALS_ATHLETE_ID'], oldest))
+    try:
+        acts = when_online(lambda: intervals(c, 'athlete/%s/activities?oldest=%s' % (c['INTERVALS_ATHLETE_ID'], oldest)))
+    except urllib.error.HTTPError:
+        raise
+    except (urllib.error.URLError, OSError) as e:
+        print('no network, next run in 30 min:', str(e)[:100], file=sys.stderr)
+        return
     done = load_done()
     remove_copies(acts, done, lambda a: intervals(c, 'activity/%s' % a['id'], method='DELETE'))
     today = dt.date.today().isoformat()

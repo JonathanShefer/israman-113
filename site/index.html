@@ -1728,9 +1728,9 @@ const woOld=a=>a.st&&a.st.fam!=='steady'&&a.st.fam!=='swim_cont'?a.st.label.spli
 /* {s: summary or null, wait: its month is still loading} */
 function woEng(a){const p=ENG.m[a.date.slice(0,7)];if(p&&p.L!==undefined)return{s:WOS[a.id]=engPick(p.L,a)};return a.id in WOS?{s:WOS[a.id]}:{s:null,wait:1}}
 /* the part of a merged summary (two files, one ride) that belongs to this card, in seconds from the start */
-function woSpan(a,s){const el=s.el||s.mv||a.min*60;if(!(s.ids&&s.ids.length>1))return[0,el];const L=A.filter(x=>x.date===a.date&&x.sp===a.sp&&engPick([s],x)).sort((x,y)=>x.hour-y.hour),i=L.indexOf(a),d=a.min*60;if(L.length<2||i<0)return[0,el];
+function woSpan(a,s){const el=s.el||s.mv||a.min*60;if(!(s.ids&&s.ids.length>1))return[0,el];const L=A.filter(x=>x.date===a.date&&x.sp===a.sp&&engPick([s],x)).sort((x,y)=>hrN(x.hour)-hrN(y.hour)),i=L.indexOf(a),d=a.min*60;if(L.length<2||i<0)return[0,el];
  const t=i===L.length-1?Math.max(0,el-d):sum(L.slice(0,i).map(x=>x.min*60));return[t,t+d,1]}
-const woPart=(a,s)=>A.filter(x=>x.date===a.date&&x.sp===a.sp&&engPick([s],x)).sort((x,y)=>x.hour-y.hour).indexOf(a);
+const woPart=(a,s)=>A.filter(x=>x.date===a.date&&x.sp===a.sp&&engPick([s],x)).sort((x,y)=>hrN(x.hour)-hrN(y.hour)).indexOf(a);
 /* {t: name, n: rep count when the name states one, b: [start, seconds] of the work blocks, x: [from, to], c: climb} */
 function woName(a,s){const o=woName0(a,s);/* loop N10: two files of one ride always say which part */if(o&&s.sp==='bike'&&o.x[2]&&!/חלק \d/.test(o.t))o.t+=', חלק '+(woPart(a,s)+1);return o}
 function woName0(a,s){const k=s.k,x=woSpan(a,s),part=!!x[2],inn=(t,d)=>!part||t>=x[0]-300&&t+d<=x[1]+300,md=v=>{const m=v.length?avg(v):0;return m&&v.every(q=>Math.abs(q-m)<=m*.1)?m:null},o={x,k},mn=d=>d<60?Math.round(d)+" ש'":d%60<8||d%60>52||d>=300?Math.round(d/60)+" דק'":mmss(d)+" דק'";
@@ -1887,9 +1887,11 @@ function deepHtml(md,img){const S=md.split(/^(?=## )/m),intro=/^## /.test(S[0])?
  const top=B.map(x=>'<h4 class="dph dpt">'+mdInl(x.h)+'</h4>'+mdHtml(clean(x.b,x.h),img,1)).join(''),mid=sec.filter(x=>!isB(x)&&!isS(x)).map((x,i)=>fold(clean(x.h,x.h),mdHtml(clean(x.b,x.h),img),!B.length&&!i)).join('');
  const how=mdHtml(intro,img)+(files.length?mdHtml('**קבצים שמוזכרים בדוח**\n\n'+files.join('\n'),img):'')+src.map(x=>mdHtml('## '+x.h+x.b,img)).join('');return top+mid+(how?fold('איך זה חושב',how):'')}
 const engFor=async a=>engPick(await engMonth(a.date.slice(0,7)),a);
+/* hour of a session: "09", or "09:38" for a second session of the sport in that hour (intervals_sync.py) */
+const hrN=h=>{const p=String(h).split(':');return+p[0]+(+p[1]||0)/60};
 function engPick(L,a){const sp=SPK[a.sp];if(!L||!sp)return null;
- const c=L.filter(x=>x&&x.d===a.date&&x.sp===sp&&!x.merged_into&&x.h),H=+a.hour;
- return c.find(x=>+x.h.slice(0,2)===H)||c.find(x=>{const s=+x.h.slice(0,2)+(+x.h.slice(3,5))/60;return s<=H+.99&&H<s+(x.el||0)/3600+.01})||null}
+ const c=L.filter(x=>x&&x.d===a.date&&x.sp===sp&&!x.merged_into&&x.h).sort((x,y)=>x.h<y.h?-1:1),H=hrN(a.hour),M=String(a.hour).includes(':');
+ return c.find(x=>M?x.h.slice(0,5)===a.hour:+x.h.slice(0,2)===H)||c.find(x=>{const s=hrN(x.h);return s<=H+(M?.01:.99)&&H<s+(x.el||0)/3600+.01})||null}
 /* engine summaries of the last N months before and including a's month (for the compare modes) */
 async function engPool(a,k){const out=[];let y=+a.date.slice(0,4),m=+a.date.slice(5,7);for(let i=0;i<(k||6);i++){const L=await engMonth(y+'-'+String(m).padStart(2,'0'));if(L)out.push(...L);m--;if(m<1){m=12;y--}}return out}
 const eN=(v,u)=>v==null?'':N(v,u);

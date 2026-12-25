@@ -166,6 +166,14 @@ GTYPE = {'virtual_ride': 'VirtualRide', 'indoor_cycling': 'VirtualRide', 'cyclin
          'trail_running': 'TrailRun', 'lap_swimming': 'Swim', 'open_water_swimming': 'OpenWaterSwim', 'strength_training': 'WeightTraining'}
 
 
+def same_start(a, b, tol=180):
+    """Garmin and Intervals can start the same session up to a minute or so apart (GEOID rides)."""
+    try:
+        return abs((dt.datetime.fromisoformat(a[:19]) - dt.datetime.fromisoformat(b[:19])).total_seconds()) <= tol
+    except ValueError:
+        return a[:16] == b[:16]
+
+
 def garmin_fill(old, today, have):
     """Sessions Intervals can't return (Strava-only imports come back empty): take them from Garmin Connect.
     Returns Intervals-shaped dicts tagged _g=(token, activityId). Never fails the sync."""
@@ -180,7 +188,7 @@ def garmin_fill(old, today, have):
     for g in L:
         t = GTYPE.get((g.get('activityType') or {}).get('typeKey'))
         st = (g.get('startTimeLocal') or '').replace(' ', 'T')
-        if not t or not st or st[:16] in have or (g.get('movingDuration') or g.get('duration') or 0) < 480:
+        if not t or not st or any(same_start(st, h) for h in have) or (g.get('movingDuration') or g.get('duration') or 0) < 480:
             continue
         z = [g.get('hrTimeInZone_%d' % i) or 0 for i in range(1, 6)]
         IF = g.get('intensityFactor')
@@ -230,7 +238,7 @@ def main():
     acts = api('activities', oldest=old, newest=today)
     acts = [a for a in acts if a.get('type') in SPORT and (a.get('moving_time') or 0) >= 480]
     ftp_last = next((a.get('icu_rolling_ftp') for a in sorted(acts, key=lambda a: a['start_date_local'], reverse=True) if a.get('icu_rolling_ftp')), None)
-    acts += garmin_fill(old, today, {a['start_date_local'][:16] for a in acts})
+    acts += garmin_fill(old, today, {a['start_date_local'] for a in acts})
     acts.sort(key=lambda a: a['start_date_local'])
 
     # apparent temperature, Tel Aviv, one call for the whole window
@@ -269,7 +277,7 @@ def main():
         except Exception:
             pass
 
-    rows, seen, ride_end, laps, strm, kcal = [], set(), None, {}, {}, {}
+    rows, seen, used, ride_end, laps, strm, kcal = [], set(), set(), None, {}, {}, {}
     for a in acts:
         sp = SPORT[a['type']]
         start = dt.datetime.fromisoformat(a['start_date_local'])
@@ -277,6 +285,11 @@ def main():
         if key in seen:
             continue
         seen.add(key)
+        # session key = date, hour, sport. A second session of the sport in that hour gets "HH:MM", so it doesn't replace the first
+        hh = start.strftime('%H')
+        if (start.date(), hh, sp) in used:
+            hh = start.strftime('%H:%M')
+        used.add((start.date(), hh, sp))
         mins = rint((a.get('moving_time') or 0) / 60.0)
         virt = 1 if (a.get('trainer') or a['type'].startswith('Virtual')) else 0
         ef = dc = None
@@ -284,10 +297,10 @@ def main():
         if a.get('_g'):
             tok, gid = a['_g']
             if a.get('calories'):
-                kcal[start.strftime('%m-%d %H') + '|' + sp] = int(a['calories'])
+                kcal[start.strftime('%m-%d ') + hh + '|' + sp] = int(a['calories'])
             s10 = garmin_streams(tok, gid, a.get('elapsed_time'))
             if s10:
-                strm[start.strftime('%m-%d %H') + '|' + sp] = s10
+                strm[start.strftime('%m-%d ') + hh + '|' + sp] = s10
                 # EF and decoupling like Intervals: output (W, or m/min) per beat, first half vs second half
                 h, o = s10.get('h') or [], (s10.get('w') if sp == 'B' else [v * 0.6 if v else v for v in s10.get('v') or []]) or []
                 pr = [(x, y) for x, y in zip(o, h) if x and y]
@@ -310,17 +323,17 @@ def main():
             # laps / intervals: T sec,m,speed cm/s,hr,maxhr,cad,watts
             iv = [x for x in (d.get('icu_intervals') or []) if x.get('type') == 'WORK' or (x.get('elapsed_time') or 0) >= 30][:40]
             if iv:
-              laps[start.strftime('%m-%d %H') + '|' + sp] = ';'.join(
+              laps[start.strftime('%m-%d ') + hh + '|' + sp] = ';'.join(
                 ('W' if x.get('type') == 'WORK' else 'R') + ','.join([
                     str(x.get('elapsed_time') or 0), str(rint(x.get('distance') or 0)), str(rint((x.get('average_speed') or 0) * 100)),
                     num(x.get('average_heartrate')) if x.get('average_heartrate') else '', num(x.get('max_heartrate')) if x.get('max_heartrate') else '',
                     str(rint(x['average_cadence'])) if x.get('average_cadence') else '', num(x.get('average_watts')) if x.get('average_watts') else ''])
                 for x in iv)
             if (d.get('calories') or a.get('calories')):
-                kcal[start.strftime('%m-%d %H') + '|' + sp] = int(d.get('calories') or a.get('calories'))
+                kcal[start.strftime('%m-%d ') + hh + '|' + sp] = int(d.get('calories') or a.get('calories'))
             s10 = streams10(a['id'])
             if s10:
-                strm[start.strftime('%m-%d %H') + '|' + sp] = s10
+                strm[start.strftime('%m-%d ') + hh + '|' + sp] = s10
             a = dict(a, **{k: v for k, v in d.items() if v is not None and a.get(k) is None})
         IF = a.get('icu_intensity')
         IF = IF / 100.0 if IF is not None else None
@@ -342,7 +355,7 @@ def main():
             t = temps.get(mid.strftime('%Y-%m-%dT%H:00'))
             tp = num(t, 1) if t is not None else ''
         km = (a.get('distance') or 0) / 1000.0
-        f = [start.strftime('%Y-%m-%d %H'), sp, str(virt), cat(sp, a, mins, IF, z, ride_end), (a.get('name') or '').replace('|', '/'),
+        f = [start.strftime('%Y-%m-%d ') + hh, sp, str(virt), cat(sp, a, mins, IF, z, ride_end), (a.get('name') or '').replace('|', '/'),
              str(mins), num(km, 1) if km else '', num(a.get('total_elevation_gain')) if sp in 'RB' else '',
              num(a.get('icu_training_load')), num(a.get('average_heartrate')), pace,
              num(a.get('icu_weighted_avg_watts')) if sp == 'B' else '', num(IF, 2) if IF is not None else '',

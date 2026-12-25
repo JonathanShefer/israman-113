@@ -204,7 +204,7 @@ def acts(data):
             mins = float(f[5])
         except ValueError:
             continue
-        m[d + ' ' + h + '|' + f[1]] = {'date': d, 'hour': int(h) if h.isdigit() else None, 'sp': f[1], 'v': f[2] == '1', 'cat': f[3], 'min': mins}
+        m[d + ' ' + h + '|' + f[1]] = {'date': d, 'hour': int(h[:2]) if h[:2].isdigit() else None, 'sp': f[1], 'v': f[2] == '1', 'cat': f[3], 'min': mins}
     return list(m.values())
 
 

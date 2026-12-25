@@ -27,6 +27,8 @@ def merge_row(old, new):
     a, b = old.split('|'), new.split('|')
     n = max(len(a), len(b))
     a += [''] * (n - len(a)); b += [''] * (n - len(b))
+    if a[5:7] != b[5:7]:  # other minutes or km: another session under this key, its values must not fill this one's blanks
+        return new
     return '|'.join(y if y != '' else x for x, y in zip(a, b))
 def full(row, ref):
     # MM-DD rows from before the switch to YYYY-MM-DD: year from ref date (a later month = last year)
