@@ -3483,6 +3483,17 @@ const PUSHPY='aW1wb3J0IGJhc2U2NCxqc29uLG9zLHN5cyx1cmxsaWIucmVxdWVzdAplbnY9e30KZm
 async function saveFix(add,pend,clear){const r=await db.doc('fix/main').get().catch(()=>null);const o=(r&&r.data?r.data():r)||{};const sl=Object.assign({},o.sleep||{},add||{}),pd=Object.assign({},o.pending||{},pend||{});(clear||[]).forEach(d=>delete pd[d]);await db.doc('fix/main').set({sleep:sl,pending:pd,at:new Date().toISOString()})}
 async function pushFix(){await getDesk();if(VIEW||!db||!DESK||!DESK.childProcess)return null;const r0=await db.doc('fix/main').get().catch(()=>null);const o=(r0&&r0.data?r0.data():r0)||{};const P={};Object.keys(o.pending||{}).forEach(d=>{if((o.sleep||{})[d]!=null)P[d]=o.sleep[d]});if(!Object.keys(P).length)return 0;
  const r=await DESK.childProcess.exec("$([ -x /opt/homebrew/bin/python3 ] && echo /opt/homebrew/bin/python3 || echo /usr/bin/python3) -I -c \"import base64;exec(base64.b64decode('"+PUSHPY+"'))\" '"+JSON.stringify(P)+"'",{cwd:'~/Developer/israman-app',timeout:60000});let j=null;try{j=JSON.parse(String(r.stdout||'').trim().split('\n').pop())}catch(e){}const done=j&&j.r?Object.keys(j.r).filter(d=>j.r[d]===true):[];if(done.length)await saveFix(null,null,done);return done.length}
+/*gsync*/
+/* Garmin days: a later source wins field by field, an empty field never wipes a value */
+function gMerge(...L){const o={};L.forEach(x=>Object.entries(x||{}).forEach(([d,v])=>{o[d]=o[d]||{};Object.entries(v||{}).forEach(([k,q])=>{if(q!=null)o[d][k]=q})}));return o}
+/* garmin/live = the days already there + the site's last 60 days (it syncs every 30 min) + the last 3 days straight from Garmin. Before 27.12 every sync left only 3 days, and a failed one left a hole with no trace; now the reason is kept in err */
+async function garminSync(exec,db,now){const err=[];let web=null,fresh=null;
+ try{const r=await exec('curl -sf --max-time 15 https://jonathanshefer.github.io/israman-113/garmin.json',{timeout:20000}),from=addS(ymd(today),-60);web=Object.fromEntries(Object.entries(JSON.parse(String(r.stdout||'')).d||{}).filter(([d])=>d>=from))}catch(e){err.push('site: '+(e.message||e))}
+ try{const g=await exec('$([ -x /opt/homebrew/bin/python3 ] && echo /opt/homebrew/bin/python3 || echo /usr/bin/python3) -I sync/garmin_sync.py 3',{cwd:'~/Developer/israman-app',timeout:60000}),o=JSON.parse(String(g.stdout||'').trim().split('\n').pop());if(!o.ok||!o.d)throw new Error(o.error||'no data');fresh=o.d}catch(e){err.push('garmin: '+(e.message||e))}
+ if(err.length)console.warn('garmin sync',err);if(!web&&!fresh)throw new Error(err.join('; '));
+ const p=await db.doc('garmin/live').get(),v=p&&p.exists!==false&&(p.data?p.data():p);
+ await db.doc('garmin/live').set({d:gMerge(v&&v.d,web,fresh),at:now.toISOString(),...(err.length?{err:err.join('; ').slice(0,300)}:{})})}
+/*/gsync*/
 /* live sync: only in the installed Mac app, which can run sync/intervals_sync.py (key stays on disk) */
 async function liveSync(){
  await getDesk();
@@ -3502,7 +3513,7 @@ async function liveSync(){
   if(ho&&ho.ok&&(ho.acts||[]).length){const hw=String(ho.well||'').split(';').filter(Boolean).map(x=>{const f=x.split('|'),p=old[fullD(f[0])];return p?f.map((v,i)=>v===''&&p[i]!=null?p[i]:v).join('|'):x}).join(';');await db.doc('inc/hist').set({date:yd,acts:ho.acts,well:[hw],syncedAt:now.toISOString()})}}}catch(e){console.warn('hist',e)}
  if(o.streams)for(const [k,v] of Object.entries(o.streams)){try{await db.doc('streams/'+k.replace(/[^0-9A-Za-z]/g,'_')).set({k,h:v.h||null,v:v.v||null,w:v.w||null,syncedAt:now.toISOString()})}catch(e){console.warn('streams write',e)}}
  if(o.kcal&&Object.keys(o.kcal).length){try{await db.doc('kcal/'+ymd(today)).set({m:o.kcal,at:now.toISOString()})}catch(e){console.warn('kcal write',e)}}
- try{const g=await DESK.childProcess.exec('$([ -x /opt/homebrew/bin/python3 ] && echo /opt/homebrew/bin/python3 || echo /usr/bin/python3) -I sync/garmin_sync.py 3',{cwd:'~/Developer/israman-app',timeout:60000});const go=JSON.parse(String(g.stdout||'').trim().split('\n').pop());if(go&&go.ok&&go.d)await db.doc('garmin/live').set({d:go.d,at:now.toISOString()})}catch(e){}
+ try{await garminSync((c,o)=>DESK.childProcess.exec(c,o),db,now)}catch(e){console.warn('garmin',e)}
  /* engine docs (sync/engine/pipeline.py --sync): own try, own 90 s limit; any failure leaves everything as before */
  try{const py=await DESK.childProcess.exec('[ -x /opt/anaconda3/bin/python3 ] && /opt/anaconda3/bin/python3 -I sync/engine/pipeline.py --sync 10',{cwd:'~/Developer/israman-app',timeout:90000});const eo=JSON.parse(String(py.stdout||'').trim().split('\n').pop());
   if(eo&&eo.ok){const at=now.toISOString();for(const[ym,list]of Object.entries(eo.months||{}))await db.doc(engP('engine/m/'+ym)).set({s:list,at});if(eo.thr)await db.doc('engine/thr').set(eo.thr);for(const[id,sr]of Object.entries(eo.series||{}))await db.doc(engP('engine/s/'+id)).set(sr);ENG.m={};ENG.s={};ENG.thr=undefined}}catch(e){}
