@@ -44,31 +44,28 @@ The interface is in Hebrew.
 
 ```mermaid
 flowchart LR
-  subgraph SRC[Sources]
-    IV[Intervals.icu API]
-    GA[Garmin API]
-    OM[Open-Meteo]
-  end
-  subgraph GH[GitHub Actions, about every 30 min]
-    RV[rouvy_to_intervals.py]
-    BU[build.py]
-    NO[morning_notify.py<br>post_notify.py<br>watch_json.py]
-  end
-  subgraph MAC[My Mac, every 30 min]
-    GE[geoid_to_garmin.py]
-    EN[Analysis engine]
-  end
+  IV["Intervals.icu"]
+  GA["Garmin"]
+  OM["Open-Meteo"]
+  RV["ROUVY ride copy"]
+  GE["GEOID ride copy (Mac)"]
+  BU["GitHub Actions: build.py"]
+  EN["Analysis engine (Mac)"]
+  DATA[("Merged JSON")]
+  RES[("Session analysis")]
+  NO["Notifications and watch data"]
+  WEB["Dashboard on GitHub Pages"]
   GA --> RV --> IV
+  IV --> GE --> GA
   IV --> BU
   GA --> BU
   OM --> BU
-  BU --> DATA[(site/*.json)]
+  BU --> DATA
+  IV --> EN
+  EN --> RES
+  DATA --> WEB
+  RES --> WEB
   DATA --> NO
-  IV --> GE --> GA
-  IV --> EN --> ENG[(site/eng, site/analysis)]
-  DATA --> WEB[Dashboard on GitHub Pages]
-  ENG --> WEB
-  NO --> PH[Phone notifications, watch face data]
 ```
 
 1. **Collect.** GitHub Actions first copies indoor ROUVY rides from Garmin to Intervals.icu, where they would
