@@ -1512,7 +1512,7 @@ function readyNow(d){const r=readyScore(d);/* 22.12: a day row with load only (n
 function home(){
  try{pushCard()}catch(e){console.warn('pushCard',e)}
  const t=DAYS[DAYS.length-1]||null;$('#h-days').textContent=Math.max(0,days(today,RACE));
- $('#h-sub').innerHTML=T(`יעד: מתחת ל-6 שעות${C.goal&&C.goal.total?', תכנון '+C.goal.total:''}. ${Math.max(0,days(today,CAMP))} ימים למחנה באילת.`);
+ $('#h-sub').innerHTML=T(`יעד: מתחת ל-6 שעות${C.goal&&C.goal.total?', תכנון '+C.goal.total:''}.${days(today,CAMP)>0?` ${days(today,CAMP)} ימים למחנה באילת.`:''}`);
  {/* stale data: the last sync is more than 26 h old (the Mac app sync stopped for days in 12.2026 and nothing said so) */const h=SYNC_AT&&!isNaN(SYNC_AT)?(Date.now()-SYNC_AT)/36e5:null;if(h!=null&&h>26)$('#h-sub').insertAdjacentHTML('beforeend',` <span class="stale" role="status">${T('הסנכרון האחרון לפני '+(h<48?Math.round(h)+' שעות':Math.round(h/24)+' ימים')+', ייתכן שחסרים אימונים')}</span>`)}
  const e=lastDay(),cw=win(e),pw=win(addS(e,-7));const D42=DAYS.slice(-42);
  const rollH=D42.map(d=>win(d.date).H);
