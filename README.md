@@ -43,7 +43,7 @@ The interface is in Hebrew.
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
   IV["Intervals.icu"]
   GA["Garmin"]
   OM["Open-Meteo"]
