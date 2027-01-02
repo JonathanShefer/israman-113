@@ -1,1 +1,1 @@
-{"at":"2027-01-02T09:02:42.549024Z","intervals":[true,null],"acts":13,"garmin":[false,"token: HTTP Error 504: Gateway Timeout"]}
+{"at":"2027-01-02T09:30:00.871860Z","intervals":[true,null],"acts":13,"garmin":[false,"token: HTTP Error 429: Too Many Requests"]}
